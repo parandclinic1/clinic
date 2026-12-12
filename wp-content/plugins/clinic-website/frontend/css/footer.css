@@ -1,0 +1,282 @@
+/* =========================================
+   Clinic Website - Footer
+========================================= */
+
+.cw-footer {
+  --cw-footer-bg: #101d35;
+  --cw-footer-bg-light: #172945;
+  --cw-footer-gold: #c9a45c;
+  --cw-footer-text: #e8edf5;
+  --cw-footer-muted: #aebbd0;
+
+  position: relative;
+  width: 100%;
+  background: var(--cw-footer-bg);
+  color: var(--cw-footer-text);
+  font-family: inherit;
+  overflow: hidden;
+}
+
+.cw-footer,
+.cw-footer * {
+  box-sizing: border-box;
+}
+
+.cw-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--cw-footer-gold),
+    transparent
+  );
+}
+
+.cw-footer-container {
+  width: min(1200px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.cw-footer-main {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 0.9fr 0.8fr;
+  gap: 45px;
+  padding: 65px 0 45px;
+}
+
+/* معرفی درمانگاه */
+
+.cw-footer-about {
+  min-width: 0;
+}
+
+.cw-footer-logo {
+  margin-bottom: 18px;
+}
+
+.cw-footer-logo img {
+  display: block;
+  width: auto;
+  max-width: 190px;
+  max-height: 85px;
+  object-fit: contain;
+}
+
+.cw-footer-title {
+  color: #fff;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.8;
+  margin: 0 0 14px;
+}
+
+.cw-footer-description {
+  color: var(--cw-footer-muted);
+  font-size: 14px;
+  line-height: 2.2;
+  margin: 0;
+}
+
+/* عنوان ستون‌ها */
+
+.cw-footer-heading {
+  position: relative;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 0 28px;
+  padding-bottom: 13px;
+}
+
+.cw-footer-heading::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 42px;
+  height: 2px;
+  background: var(--cw-footer-gold);
+}
+
+.cw-footer[dir="ltr"] .cw-footer-heading::after {
+  right: auto;
+  left: 0;
+}
+
+/* اطلاعات تماس */
+
+.cw-footer-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 17px;
+  color: var(--cw-footer-muted);
+  font-size: 13px;
+  line-height: 2;
+  overflow-wrap: anywhere;
+}
+
+.cw-footer-info-label {
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cw-footer-info a {
+  color: var(--cw-footer-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.cw-footer-info a:hover {
+  color: var(--cw-footer-gold);
+}
+
+/* لینک‌های سریع */
+
+.cw-footer-links ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.cw-footer-links li {
+  margin-bottom: 13px;
+}
+
+.cw-footer-links a {
+  display: inline-block;
+  color: var(--cw-footer-muted);
+  font-size: 14px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.cw-footer-links a::before {
+  content: "›";
+  color: var(--cw-footer-gold);
+  margin-left: 8px;
+}
+
+.cw-footer[dir="ltr"] .cw-footer-links a::before {
+  content: "‹";
+  margin-left: 0;
+  margin-right: 8px;
+}
+
+.cw-footer-links a:hover {
+  color: var(--cw-footer-gold);
+  transform: translateX(-3px);
+}
+
+.cw-footer[dir="ltr"] .cw-footer-links a:hover {
+  transform: translateX(3px);
+}
+
+/* شبکه‌های اجتماعی */
+
+.cw-footer-social-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.cw-footer-social-item {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: auto;
+  min-width: 0;
+  min-height: 42px;
+  padding: 7px 10px;
+  background: var(--cw-footer-bg-light);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 10px;
+  color: var(--cw-footer-text);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.cw-footer-social-item:hover {
+  color: var(--cw-footer-bg);
+  background: var(--cw-footer-gold);
+  border-color: var(--cw-footer-gold);
+  transform: translateY(-3px);
+}
+
+.cw-footer-social-logo {
+  display: block;
+  width: 27px;
+  height: 27px;
+  object-fit: contain;
+  border-radius: 7px;
+  background: #fff;
+  padding: 3px;
+  flex-shrink: 0;
+}
+
+.cw-footer-social-item span {
+  line-height: 1.5;
+}
+
+/* نوار پایینی */
+
+.cw-footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 20px 0;
+  text-align: center;
+}
+
+.cw-footer-bottom p {
+  color: var(--cw-footer-muted);
+  font-size: 12px;
+  line-height: 2;
+  margin: 0;
+}
+
+/* واکنش‌گرایی */
+
+@media (max-width: 1024px) {
+  .cw-footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .cw-footer-container {
+    width: calc(100% - 36px);
+  }
+
+  .cw-footer-main {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 45px 0 30px;
+  }
+
+  .cw-footer-title {
+    font-size: 19px;
+  }
+
+  .cw-footer-heading {
+    margin-bottom: 20px;
+  }
+
+  .cw-footer-social-list {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    width: 100%;
+}
+}

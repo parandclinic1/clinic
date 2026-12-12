@@ -1,0 +1,889 @@
+
+/* =====================================
+   Clinic Website - Homepage Hero
+===================================== */
+
+.cw-homepage {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.cw-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 560px;
+    overflow: hidden;
+    background: #142b49;
+    isolation: isolate;
+}
+
+.cw-hero-background {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+}
+
+.cw-hero-background img {
+    width: 100%;
+    height: 100%;
+    min-height: 560px;
+    object-fit: cover;
+    object-position: center;
+}
+
+.cw-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        90deg,
+        rgba(10, 29, 52, 0.82),
+        rgba(10, 29, 52, 0.58),
+        rgba(10, 29, 52, 0.25)
+    );
+}
+
+.cw-hero-content {
+    position: relative;
+    width: min(1200px, 90%);
+    margin: 0 auto;
+    padding: 80px 0;
+    color: #fff;
+    text-align: right;
+}
+
+.cw-hero-content h1 {
+    max-width: 750px;
+    margin: 0 0 24px;
+    color: #fff;
+    font-size: clamp(30px, 4vw, 54px);
+    font-weight: 800;
+    line-height: 1.6;
+}
+
+.cw-hero-content p {
+    max-width: 650px;
+    margin: 0 0 32px;
+    color: #f1f4f8;
+    font-size: 18px;
+    line-height: 2.1;
+}
+
+.cw-hero-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    padding: 12px 32px;
+    border-radius: 8px;
+    background: #c9a45c;
+    color: #142b49;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+.cw-hero-button:hover {
+    background: #e0bd78;
+    color: #142b49;
+    transform: translateY(-2px);
+}
+
+/* English direction */
+.cw-homepage[dir="ltr"] .cw-hero-content {
+    text-align: left;
+}
+
+.cw-homepage[dir="ltr"] .cw-hero::before {
+    background: linear-gradient(
+        270deg,
+        rgba(10, 29, 52, 0.82),
+        rgba(10, 29, 52, 0.58),
+        rgba(10, 29, 52, 0.25)
+    );
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .cw-hero {
+        min-height: 430px;
+    }
+
+    .cw-hero-background img {
+        min-height: 430px;
+    }
+
+    .cw-hero-content {
+        width: 88%;
+        padding: 60px 0;
+    }
+
+    .cw-hero-content h1 {
+        font-size: 30px;
+    }
+
+    .cw-hero-content p {
+        font-size: 15px;
+        line-height: 1.9;
+    }
+}
+
+
+/* =====================================
+   Clinic Website - About Section
+===================================== */
+
+.cw-about {
+    width: 100%;
+    padding: 90px 0;
+    background: #f5f7fa;
+}
+
+.cw-about-container {
+    width: min(1200px, 90%);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 65px;
+}
+
+/* About Image */
+
+.cw-about-image {
+    flex: 0 0 45%;
+    overflow: hidden;
+    border-radius: 18px;
+    box-shadow: 0 15px 40px rgba(20, 43, 73, 0.14);
+}
+
+.cw-about-image img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.cw-about-image:hover img {
+    transform: scale(1.04);
+}
+
+/* About Content */
+
+.cw-about-content {
+    flex: 1;
+}
+
+.cw-about-content h2 {
+    position: relative;
+    margin: 0 0 28px;
+    padding-bottom: 18px;
+    color: #142b49;
+    font-size: clamp(25px, 3vw, 36px);
+    font-weight: 800;
+    line-height: 1.7;
+}
+
+.cw-about-content h2::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 75px;
+    height: 4px;
+    border-radius: 5px;
+    background: #c9a45c;
+}
+
+.cw-about-description {
+    color: #526174;
+    font-size: 16px;
+    line-height: 2.3;
+    text-align: justify;
+}
+
+.cw-about-description p {
+    margin: 0 0 15px;
+}
+
+/* English Direction */
+
+.cw-homepage[dir="ltr"] .cw-about-content {
+    text-align: left;
+}
+
+.cw-homepage[dir="ltr"] .cw-about-content h2::after {
+    right: auto;
+    left: 0;
+}
+
+.cw-homepage[dir="ltr"] .cw-about-description {
+    text-align: left;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .cw-about {
+        padding: 55px 0;
+    }
+
+    .cw-about-container {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .cw-about-image {
+        flex: auto;
+        width: 100%;
+    }
+
+    .cw-about-content {
+        width: 100%;
+    }
+
+    .cw-about-content h2 {
+        font-size: 25px;
+        margin-bottom: 20px;
+    }
+
+    .cw-about-description {
+        font-size: 14px;
+        line-height: 2.1;
+    }
+}
+
+/* =====================================
+   Clinic Website - Services Section
+===================================== */
+
+.cw-services {
+    width: 100%;
+    padding: 90px 0;
+    background: #ffffff;
+}
+
+.cw-services-container {
+    width: min(1200px, 90%);
+    margin: 0 auto;
+}
+
+.cw-services-header {
+    margin-bottom: 45px;
+    text-align: center;
+}
+
+.cw-services-header h2 {
+    margin: 0 0 15px;
+    color: #142b49;
+    font-size: clamp(26px, 3vw, 36px);
+    font-weight: 800;
+    line-height: 1.7;
+}
+
+.cw-services-header p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: #687789;
+    font-size: 16px;
+    line-height: 2;
+}
+
+.cw-services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.cw-service-card {
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e8edf3;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(20, 43, 73, 0.07);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cw-service-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 16px 35px rgba(20, 43, 73, 0.13);
+}
+
+.cw-service-image {
+    width: 100%;
+    overflow: hidden;
+    background: #f1f4f8;
+}
+
+.cw-service-image img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.cw-service-card:hover .cw-service-image img {
+    transform: scale(1.05);
+}
+
+.cw-service-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px;
+}
+
+.cw-service-content h3 {
+    margin: 0 0 12px;
+    color: #142b49;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.8;
+}
+
+.cw-service-description {
+    margin-bottom: 20px;
+    color: #687789;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.cw-service-description p {
+    margin: 0;
+}
+
+.cw-service-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    margin-top: auto;
+    padding: 9px 22px;
+    border-radius: 7px;
+    background: #142b49;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+.cw-service-link:hover {
+    background: #c9a45c;
+    color: #142b49;
+}
+
+.cw-services-footer {
+    margin-top: 45px;
+    text-align: center;
+}
+
+.cw-services-footer a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 11px 30px;
+    border: 1px solid #c9a45c;
+    border-radius: 8px;
+    color: #142b49;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+.cw-services-footer a:hover {
+    background: #c9a45c;
+    color: #142b49;
+}
+
+/* English Direction */
+
+.cw-homepage[dir="ltr"] .cw-service-content {
+    align-items: flex-start;
+}
+
+/* Responsive */
+
+@media (max-width: 992px) {
+    .cw-services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+    }
+}
+
+@media (max-width: 600px) {
+    .cw-services {
+        padding: 55px 0;
+    }
+
+    .cw-services-header {
+        margin-bottom: 30px;
+    }
+
+    .cw-services-header p {
+        font-size: 14px;
+    }
+
+    .cw-services-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .cw-service-content {
+        padding: 20px;
+    }
+
+    .cw-service-content h3 {
+        font-size: 18px;
+    }
+
+    .cw-services-footer {
+        margin-top: 30px;
+    }
+}
+
+/* =====================================
+   Clinic Image Slider
+===================================== */
+
+.cw-slider {
+    width: 100%;
+    padding: 65px 0;
+    background: #f5f7fa;
+}
+
+.cw-slider-container {
+    position: relative;
+    width: min(1200px, 90%);
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #142b49;
+    box-shadow: 0 12px 35px rgba(20, 43, 73, 0.14);
+}
+
+.cw-slider-track {
+    position: relative;
+    width: 100%;
+}
+
+.cw-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 420px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.cw-slide:first-child {
+    position: relative;
+}
+
+.cw-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 2;
+}
+
+.cw-slide-image {
+    display: block;
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+}
+
+.cw-slide::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(10, 25, 45, 0.08) 0%,
+        rgba(10, 25, 45, 0.25) 40%,
+        rgba(10, 25, 45, 0.82) 100%
+    );
+}
+
+.cw-slide-content {
+    position: absolute;
+    z-index: 3;
+    top: 50%;
+    right: 7%;
+    transform: translateY(-50%);
+    width: min(480px, 75%);
+    color: #ffffff;
+}
+
+.cw-slide-content h2 {
+    margin: 0 0 18px;
+    color: #ffffff;
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 800;
+    line-height: 1.7;
+}
+
+.cw-slide-content p {
+    margin: 0 0 24px;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 16px;
+    line-height: 2;
+}
+
+.cw-slide-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 26px;
+    border-radius: 7px;
+    background: #c9a45c;
+    color: #142b49;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+.cw-slide-button:hover {
+    background: #ffffff;
+    color: #142b49;
+}
+
+/* Slider Arrows */
+
+.cw-slider-arrow {
+    position: absolute;
+    z-index: 5;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    background: rgba(20, 43, 73, 0.7);
+    color: #ffffff;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.cw-slider-arrow:hover {
+    background: #c9a45c;
+    color: #142b49;
+}
+
+.cw-slider-prev {
+    left: 18px;
+}
+
+.cw-slider-next {
+    right: 18px;
+}
+
+/* Slider Dots */
+
+.cw-slider-dots {
+    position: absolute;
+    z-index: 5;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.cw-slider-dot {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: 0;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.55);
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.cw-slider-dot.is-active {
+    width: 28px;
+    background: #c9a45c;
+}
+
+/* English Direction */
+
+.cw-homepage[dir="ltr"] .cw-slide-content {
+    right: auto;
+    left: 7%;
+    text-align: left;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .cw-slider {
+        padding: 40px 0;
+    }
+
+    .cw-slider-container {
+        border-radius: 12px;
+    }
+
+    .cw-slide,
+    .cw-slide-image {
+        height: 320px;
+    }
+
+    .cw-slide-content {
+        right: 7%;
+        width: 72%;
+    }
+
+    .cw-slide-content h2 {
+        font-size: 22px;
+        margin-bottom: 10px;
+    }
+
+    .cw-slide-content p {
+        font-size: 13px;
+        line-height: 1.8;
+        margin-bottom: 15px;
+    }
+
+    .cw-slide-button {
+        min-height: 38px;
+        padding: 8px 18px;
+        font-size: 12px;
+    }
+
+    .cw-slider-arrow {
+        width: 34px;
+        height: 34px;
+        font-size: 16px;
+    }
+
+    .cw-slider-prev {
+        left: 8px;
+    }
+
+    .cw-slider-next {
+        right: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .cw-slide,
+    .cw-slide-image {
+        height: 270px;
+    }
+
+    .cw-slide-content h2 {
+        font-size: 19px;
+    }
+
+    .cw-slide-content p {
+        font-size: 12px;
+    }
+
+    .cw-slider-dots {
+        bottom: 12px;
+    }
+}
+
+
+/* =====================================
+   Homepage Slider - Final Adjustments
+===================================== */
+
+/* تصویر افقی با نسبت دقیق 4:3 */
+.cw-slider-track {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+}
+
+.cw-slide,
+.cw-slide-image {
+    height: 100%;
+}
+
+.cw-slide-image {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+
+/* Slider - Smaller 4:3 layout */
+
+.cw-slider-container {
+    width: min(950px, 85%) !important;
+    margin: 0 auto;
+}
+
+.cw-slider-track {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+}
+
+.cw-slide,
+.cw-slide-image {
+    width: 100%;
+    height: 100%;
+}
+
+.cw-slide-image {
+    object-fit: cover;
+    object-position: center;
+}
+
+@media (max-width: 768px) {
+    .cw-slider-container {
+        width: 92% !important;
+    }
+}
+
+
+/* نشانگرهای مینیمال */
+
+/* Slider dots - Glass circular style */
+.cw-slider-container {
+    position: relative;
+}
+
+.cw-slider-dots {
+    position: absolute;
+    z-index: 10;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 8px 12px;
+    border-radius: 30px;
+    background: rgba(15, 30, 50, 0.38);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.cw-slider-dot {
+    width: 12px !important;
+    height: 12px !important;
+    min-width: 12px !important;
+    min-height: 12px !important;
+    padding: 0 !important;
+    border: 1px solid rgba(255,255,255,.5) !important;
+    border-radius: 50% !important;
+    background: rgba(255,255,255,.2) !important;
+}
+
+.cw-slider-dot.is-active {
+    width: 16px !important;
+    height: 16px !important;
+    min-width: 16px !important;
+    min-height: 16px !important;
+    border: 2px solid #fff !important;
+    border-radius: 50% !important;
+    background: #d6ad61c6 !important;
+}
+
+.cw-slider-dot:hover {
+    opacity: 1;
+    transform: scale(1.25);
+}
+
+@media (max-width: 768px) {
+    .cw-slider-dots {
+        bottom: 12px;
+        gap: 7px;
+        padding: 6px 9px;
+    }
+
+    .cw-slider-dot {
+        width: 6px;
+        height: 6px;
+        min-width: 6px;
+    }
+
+    .cw-slider-dot.is-active {
+        width: 8px;
+        height: 8px;
+        min-width: 8px;
+    }
+}
+
+
+/* جابه‌جایی فلش‌ها در نسخه فارسی */
+.cw-slider-prev {
+    right: 18px;
+    left: auto;
+}
+
+.cw-slider-next {
+    left: 18px;
+    right: auto;
+}
+
+/* جهت استاندارد فلش‌ها در نسخه انگلیسی */
+.cw-homepage[dir="ltr"] .cw-slider-prev {
+    left: 18px;
+    right: auto;
+}
+
+.cw-homepage[dir="ltr"] .cw-slider-next {
+    right: 18px;
+    left: auto;
+}
+
+/* نمایش در موبایل */
+@media (max-width: 768px) {
+    .cw-slider-prev {
+        right: 8px;
+        left: auto;
+    }
+
+    .cw-slider-next {
+        left: 8px;
+        right: auto;
+    }
+
+    .cw-homepage[dir="ltr"] .cw-slider-prev {
+        left: 8px;
+        right: auto;
+    }
+
+    .cw-homepage[dir="ltr"] .cw-slider-next {
+        right: 8px;
+        left: auto;
+    }
+}
+
+
+/* یکسان‌سازی تصاویر کارت خدمات صفحه اصلی */
+.cw-services .cw-service-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #edf1f5;
+}
+
+.cw-services .cw-service-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}

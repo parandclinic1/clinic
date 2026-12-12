@@ -1,0 +1,334 @@
+
+/* =====================================
+   Clinic Website - Header
+===================================== */
+
+.cw-site-header {
+    width: 100%;
+    position: relative;
+    z-index: 100;
+    background: var(--cw-white);
+    border-bottom: 1px solid var(--cw-border);
+    box-shadow: 0 3px 18px rgba(20, 43, 73, 0.05);
+}
+
+.cw-header-container {
+    width: min(1200px, calc(100% - 40px));
+    min-height: 86px;
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+/* Logo */
+
+.cw-header-brand {
+    flex: 0 0 auto;
+}
+
+.cw-header-logo {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.cw-header-logo-image {
+    display: block;
+    width: auto;
+    max-width: 230px;
+    max-height: 65px;
+    object-fit: contain;
+}
+
+.cw-header-site-name {
+    color: var(--cw-primary);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+/* Navigation */
+
+.cw-primary-navigation {
+    display: flex;
+    align-items: center;
+}
+
+.cw-primary-menu {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.cw-primary-menu li {
+    position: relative;
+    list-style: none;
+}
+
+.cw-primary-menu a {
+    display: block;
+    padding: 12px 14px;
+    color: var(--cw-text);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: var(--cw-radius-small);
+    transition: var(--cw-transition);
+}
+
+.cw-primary-menu a:hover,
+.cw-primary-menu .current-menu-item > a,
+.cw-primary-menu .current_page_item > a {
+    color: var(--cw-primary);
+    background: rgba(20, 43, 73, 0.07);
+}
+
+/* Submenu */
+
+.cw-primary-menu .sub-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    min-width: 190px;
+    padding: 8px;
+    margin: 0;
+    list-style: none;
+    background: var(--cw-white);
+    border: 1px solid var(--cw-border);
+    border-radius: var(--cw-radius-small);
+    box-shadow: var(--cw-shadow);
+}
+
+.cw-primary-menu li:hover > .sub-menu,
+.cw-primary-menu li:focus-within > .sub-menu {
+    display: block;
+}
+
+.cw-primary-menu .sub-menu a {
+    white-space: nowrap;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .cw-header-container {
+        width: calc(100% - 28px);
+        min-height: auto;
+        padding-block: 16px;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .cw-header-logo-image {
+        max-width: 190px;
+        max-height: 55px;
+    }
+
+    .cw-primary-navigation {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .cw-primary-menu {
+        justify-content: center;
+        gap: 3px;
+    }
+
+    .cw-primary-menu a {
+        padding: 9px 10px;
+        font-size: 13px;
+    }
+
+    .cw-primary-menu .sub-menu {
+        right: 0;
+    }
+}
+
+/* Language Switch */
+.cw-language-switch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 48px;
+    height: 38px;
+    padding: 0 14px;
+    margin-inline-start: 18px;
+
+    border: 1px solid var(--cw-gold);
+    border-radius: 10px;
+
+    color: var(--cw-primary);
+    background: transparent;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: all 0.25s ease;
+}
+
+.cw-language-switch:hover {
+    color: #fff;
+    background: var(--cw-primary);
+    border-color: var(--cw-primary);
+}
+
+
+/* =====================================
+   Header - Three Section Layout
+===================================== */
+
+.cw-header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    width: min(1200px, calc(100% - 40px));
+    margin-inline: auto;
+    min-height: 86px;
+}
+
+/* بخش اول: لوگو */
+.cw-header-brand {
+    flex: 0 0 auto;
+}
+
+/* بخش دوم: منو */
+.cw-primary-navigation {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+}
+
+.cw-primary-menu {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.cw-primary-navigation[dir="rtl"] .cw-primary-menu {
+    direction: rtl;
+    justify-content: flex-start;
+}
+
+.cw-primary-navigation[dir="ltr"] .cw-primary-menu {
+    direction: ltr;
+    justify-content: flex-start;
+}
+
+/* بخش سوم: دکمه‌های کنترل */
+.cw-header-actions {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+/* دکمه تغییر زبان */
+.cw-header-actions .cw-language-switch {
+    margin: 0;
+}
+
+/* =====================================
+   Theme Toggle - Visual Only
+===================================== */
+
+.cw-theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    flex: 0 0 auto;
+}
+
+.cw-theme-toggle input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.cw-theme-toggle-track {
+    width: 48px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    padding: 3px;
+    border-radius: 30px;
+    background: #cbd5e1;
+    transition: background 0.25s ease;
+}
+
+.cw-theme-toggle-thumb {
+    width: 20px;
+    height: 20px;
+    display: block;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    transition: transform 0.25s ease;
+}
+
+.cw-theme-toggle input:checked + .cw-theme-toggle-track {
+    background: var(--cw-primary);
+}
+
+.cw-theme-toggle input:checked + .cw-theme-toggle-track
+.cw-theme-toggle-thumb {
+    transform: translateX(22px);
+}
+
+.cw-theme-toggle input:focus-visible + .cw-theme-toggle-track {
+    outline: 2px solid var(--cw-gold);
+    outline-offset: 3px;
+}
+
+/* =====================================
+   Responsive Header
+===================================== */
+
+@media (max-width: 768px) {
+
+    .cw-header-container {
+        flex-wrap: wrap;
+        gap: 14px;
+        padding-block: 14px;
+    }
+
+    .cw-header-brand {
+        flex: 1 1 auto;
+    }
+
+    .cw-header-actions {
+        flex: 0 0 auto;
+    }
+
+    .cw-primary-navigation {
+        flex: 1 0 100%;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .cw-primary-menu {
+        justify-content: center !important;
+        gap: 3px;
+    }
+
+    .cw-primary-menu a {
+        padding: 9px 10px;
+        font-size: 13px;
+    }
+}

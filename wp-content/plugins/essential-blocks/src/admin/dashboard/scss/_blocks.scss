@@ -1,0 +1,367 @@
+// Templates intro styles live in _templates.scss.
+
+.eb-block-box {
+	background: var(--eb-surface);
+	box-shadow: var(--eb-shadow-sm);
+	border-radius: 5px;
+	padding: 18px 15px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	position: relative;
+
+	@media all and (max-width: 767px) {
+		margin-bottom: 20px !important;
+	}
+
+	.block-title {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+
+		.block-icon {
+			margin-right: 10px;
+			width: 20px;
+		}
+	}
+
+	h4 {
+		font-weight: 500;
+		font-size: 14px;
+		line-height: 18px;
+		color: var(--eb-text);
+		padding: 0;
+		margin: 0;
+	}
+
+	.block-content {
+		display: flex;
+		align-items: center;
+
+		gap: 5px;
+
+		a {
+			background: var(--eb-surface-subtle);
+			border-radius: 5px;
+			width: 22px;
+			height: 22px;
+			text-align: center;
+			position: relative;
+			transition: all 0.3s ease-in-out 0s;
+
+			svg {
+				width: 14px;
+				top: 50%;
+				position: relative;
+				transform: translateY(-50%);
+			}
+
+			&:hover {
+				.tooltip-text {
+					opacity: 1;
+				}
+			}
+
+			.tooltip-text {
+				position: absolute;
+				top: -28px;
+				left: 50%;
+				-webkit-transform: translateX(-50%);
+				transform: translateX(-50%);
+				background: var(--eb-badge-new-bg);
+				border-radius: 5px;
+				font-weight: 500;
+				font-size: 12px;
+				line-height: 16px;
+				color: var(--eb-on-accent);
+				padding: 3px 8px;
+				-webkit-transition: opacity 0.3s ease;
+				transition: opacity 0.3s ease;
+				opacity: 0;
+				z-index: 1;
+				width: max-content;
+
+				&::before {
+					position: absolute;
+					top: 100%;
+					left: 50%;
+					-webkit-transform: translateX(-50%);
+					transform: translateX(-50%);
+					border-top: 5px solid var(--eb-badge-new-bg);
+					border-right: 5px solid transparent;
+					border-left: 5px solid transparent;
+					content: "";
+				}
+			}
+		}
+	}
+}
+
+.eb-admin-checkbox-label {
+	padding: 0;
+	margin-left: 5px;
+
+	// Switch styles live in _ui.scss (shared by every toggle).
+}
+
+.eb-admin-checkbox {
+	margin: 0;
+}
+
+// "Unlock the PRO features" dialog (components/ProUpgradeModal.js).
+.eb-pro-upgrade-modal .eb-dash-modal__content {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--eb-space-4);
+	padding-bottom: var(--eb-space-2);
+	text-align: center;
+
+	.eb-pro-upgrade-modal__icon {
+		display: inline-flex;
+		padding: var(--eb-space-4);
+		border-radius: 50%;
+		background: var(--eb-pro-soft);
+	}
+
+	p {
+		margin: 0;
+		color: var(--eb-text-muted);
+		font-size: var(--eb-fs-md);
+	}
+}
+
+// Blocks / Extensions tab ----------------------------------------------
+
+// Search + filters. Sticks under the WP admin bar and the page header.
+.eb-dash-toolbar {
+	position: sticky;
+	top: calc(32px + var(--eb-header-offset, 0px));
+	z-index: 10;
+	display: flex;
+	flex-direction: column;
+	gap: var(--eb-space-3);
+	margin: 0 0 var(--eb-space-6);
+	padding: var(--eb-space-3) 0;
+	background: var(--eb-bg);
+	box-shadow: 0 1px 0 var(--eb-border);
+
+	&__row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--eb-space-3);
+
+		.eb-search {
+			flex: 0 1 360px;
+		}
+	}
+
+	// Category chips: one row that scrolls inside itself, so the pinned
+	// toolbar stays short. Padding keeps the focus ring from being clipped.
+	.eb-chips {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		margin: -3px;
+		padding: 3px;
+		scroll-snap-type: x proximity;
+		scrollbar-width: thin;
+		mask-image: linear-gradient(to right, #000 92%, transparent);
+
+		> * {
+			flex: none;
+			scroll-snap-align: start;
+		}
+	}
+
+	// ≤782px: scrolls with the page, like the page header. Pinned under the
+	// admin bar and the shell top bar it took about a third of the screen.
+	@media all and (max-width: 782px) {
+		position: static;
+
+		.eb-chips {
+			scrollbar-width: none;
+			mask-image: linear-gradient(to right, #000 85%, transparent);
+
+			&::-webkit-scrollbar {
+				display: none;
+			}
+		}
+	}
+
+	@include eb-mobile {
+		&__row {
+			align-items: stretch;
+			flex-direction: column;
+
+			.eb-search {
+				flex-basis: auto;
+			}
+		}
+
+		.eb-segmented {
+			display: flex;
+
+			.eb-segmented__option {
+				flex: 1;
+			}
+		}
+	}
+}
+
+// Cards fill the main column (now beside the sidebar): as many ≥280px
+// columns as fit, so titles have room instead of a fixed column count.
+.eb-card-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+	gap: var(--eb-space-4);
+
+	@include eb-mobile {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+// Block cards keep name + actions on one line, so they need ≥320px.
+.eb-card-grid.eb-card-grid--blocks {
+	grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+
+	@include eb-mobile {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.eb-block-card {
+	flex-direction: row;
+	flex-wrap: nowrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--eb-space-3);
+	padding: var(--eb-space-3);
+	box-shadow: none;
+
+	&:hover {
+		border-color: var(--eb-border-strong);
+	}
+
+	// One line: the name takes the remaining width (up to two lines,
+	// see __title) and the actions never wrap below it.
+	&__main {
+		display: flex;
+		flex: 1 1 0;
+		align-items: center;
+		gap: var(--eb-space-3);
+		min-width: 0;
+	}
+
+	&__icon {
+		display: inline-flex;
+		flex-shrink: 0;
+		align-items: center;
+		justify-content: center;
+		width: 36px;
+		height: 36px;
+		border-radius: var(--eb-radius-sm);
+		background: var(--eb-new-soft);
+
+		img {
+			width: 22px;
+			height: 22px;
+		}
+	}
+
+	&__text {
+		min-width: 0;
+	}
+
+	// Up to two lines, so names aren't cut to a few letters in narrow cards.
+	&__title {
+		display: -webkit-box;
+		overflow: hidden;
+		color: var(--eb-text);
+		font-size: var(--eb-fs-md);
+		font-weight: var(--eb-fw-medium);
+		line-height: 1.3;
+		overflow-wrap: break-word;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+	}
+
+	&__meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--eb-space-1) 6px;
+		margin-top: 2px;
+	}
+
+	&__status {
+		color: var(--eb-text-muted);
+		font-size: var(--eb-fs-xs);
+	}
+
+	&.is-enabled &__status {
+		color: var(--eb-success-text);
+	}
+
+	&__actions {
+		display: flex;
+		flex-shrink: 0;
+		margin-left: auto;
+		align-items: center;
+		gap: 2px;
+
+		.rc-switch,
+		.eb-block-card__unlock {
+			margin-left: var(--eb-space-2);
+		}
+	}
+
+	&.is-locked {
+		background: var(--eb-surface-subtle);
+
+		.eb-block-card__icon {
+			opacity: 0.6;
+		}
+	}
+}
+
+// Square icon-only link/button (demo, docs).
+.eb-icon-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	border-radius: var(--eb-radius-sm);
+	color: var(--eb-text-muted);
+	text-decoration: none;
+	transition: background-color var(--eb-transition), color var(--eb-transition);
+
+	&:hover {
+		background: var(--eb-surface-hover);
+		color: var(--eb-primary-strong);
+	}
+
+	&:focus-visible {
+		@include eb-focus-ring;
+	}
+
+	@include eb-tablet {
+		width: 40px;
+		height: 40px;
+	}
+}
+
+.eb-bulk-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--eb-space-2);
+}
+
+// Fallback when a block icon is missing or fails to load.
+.eb-block-card__icon-fallback {
+	color: var(--eb-new);
+	font-size: var(--eb-fs-md);
+	font-weight: var(--eb-fw-bold);
+}

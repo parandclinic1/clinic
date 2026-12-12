@@ -1,0 +1,391 @@
+// Dashboard home ------------------------------------------------------
+
+.eb-home {
+	&__main,
+	&__aside {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eb-space-6);
+	}
+
+	&__aside {
+		gap: var(--eb-space-4);
+	}
+}
+
+.eb-status-card {
+	padding: var(--eb-space-6);
+
+	&__title {
+		color: var(--eb-text);
+		font-size: var(--eb-fs-lg);
+		font-weight: var(--eb-fw-bold);
+	}
+
+	&__grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--eb-space-4);
+
+		@include eb-mobile {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	&__item {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		padding: var(--eb-space-4);
+		border-radius: var(--eb-radius-sm);
+		background: var(--eb-surface-subtle);
+	}
+
+	&__value {
+		color: var(--eb-text);
+		font-size: var(--eb-fs-2xl);
+		font-weight: var(--eb-fw-bold);
+		line-height: 1.2;
+	}
+
+	&__label {
+		color: var(--eb-text-muted);
+		font-size: var(--eb-fs-sm);
+	}
+
+	&__link {
+		margin-top: var(--eb-space-2);
+		color: var(--eb-primary-strong);
+		font-size: var(--eb-fs-sm);
+		font-weight: var(--eb-fw-medium);
+		text-decoration: none;
+
+		&:hover {
+			text-decoration: underline;
+		}
+
+		&:focus-visible {
+			border-radius: 2px;
+			@include eb-focus-ring;
+		}
+	}
+}
+
+.eb-intro-block {
+	display: flex;
+	flex-direction: column;
+	gap: var(--eb-space-5);
+
+	&__header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: var(--eb-space-4);
+	}
+
+	&__text {
+		margin-top: var(--eb-space-1);
+		color: var(--eb-text-muted);
+	}
+
+	&__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eb-space-2);
+	}
+}
+
+// 16:9 video instead of a fixed height (also used by the Templates tab).
+.eb-admin-video-block {
+	aspect-ratio: 16 / 9;
+	overflow: hidden;
+	border-radius: var(--eb-radius-sm);
+
+	.react-player__preview {
+		border-radius: var(--eb-radius-sm);
+
+		img {
+			width: 24px;
+			height: 24px;
+			padding: 20px;
+			border-radius: 50%;
+			background: var(--eb-surface);
+		}
+	}
+
+	iframe {
+		border-radius: var(--eb-radius-sm);
+	}
+}
+
+.eb-resource-card {
+	padding: var(--eb-space-5);
+}
+
+.changelog-block {
+	// Sits after .eb-home (outside the column grid), full width.
+	.eb-home-page > & {
+		margin-top: var(--eb-space-6);
+	}
+
+	.changelog-heading {
+		margin: 0;
+	}
+
+	.changelog-header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--eb-space-4);
+		width: 100%;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		color: var(--eb-text);
+		font-family: inherit;
+		font-size: var(--eb-fs-lg);
+		font-weight: var(--eb-fw-medium);
+		line-height: var(--eb-lh-heading);
+		text-align: left;
+		cursor: pointer;
+
+		&:focus-visible {
+			border-radius: var(--eb-radius-sm);
+			@include eb-focus-ring;
+		}
+	}
+
+	.changelog-toggle-icon {
+		display: inline-flex;
+		flex-shrink: 0;
+		align-items: center;
+		justify-content: center;
+		width: 36px;
+		height: 36px;
+		border: 1px solid var(--eb-primary);
+		border-radius: var(--eb-radius-sm);
+		background: var(--eb-primary-soft);
+		color: var(--eb-primary-strong);
+		font-size: 20px;
+		line-height: 1;
+	}
+
+	.changelog-details[hidden] {
+		display: none;
+	}
+
+	.changelog-details {
+		display: flex;
+		margin-top: var(--eb-space-4);
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 20px;
+
+		.changelog-wrapper {
+			width: calc(50% - 10px);
+			min-width: min(350px, 100%);
+		}
+
+		.eb_all_changelog_btn {
+			width: 100%;
+			text-align: center;
+		}
+
+
+	}
+
+	.changelog-title {
+		color: var(--eb-text);
+		font-size: 16px;
+		line-height: 28px;
+		font-weight: 600;
+		letter-spacing: 0.5px;
+		text-transform: uppercase;
+		margin-top: 15px;
+		margin-bottom: 10px;
+	}
+
+	.changelog-date {
+		margin-left: 10px;
+		background: var(--eb-surface-subtle);
+		color: var(--eb-text-secondary);
+		padding: 2px 10px;
+		line-height: 1;
+		font-size: 14px;
+		border-radius: 3px;
+	}
+
+	.changelog-content {
+		list-style: disc;
+		margin-left: 15px;
+		color: var(--eb-text-muted);
+		font-size: 15px;
+		line-height: 26px;
+		font-weight: 400;
+		margin-top: 0;
+		margin-bottom: 30px;
+
+		li:not(:last-child) {
+			margin-bottom: 12px;
+		}
+	}
+}
+
+.eb-install-button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	.eb-install-loader {
+		height: 25px;
+		margin-right: 10px;
+	}
+}
+
+.pro-teaser-block {
+	gap: 20px;
+	// align-items: center;
+	position: relative;
+
+	.pro-teaser-icon {
+		width: 71px;
+		height: 71px;
+		background: var(--eb-pro-soft);
+		border-radius: 50%;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		flex: 0 0 71px;
+	}
+
+	.pro-teaser-content {
+		width: 80%;
+	}
+
+	.pro-teaser-title {
+		font-weight: 700;
+		font-size: 24px;
+		line-height: 1.5rem;
+		color: var(--eb-text);
+		margin-bottom: 8px;
+	}
+
+	.pro-teaser-description {
+		line-height: 1.5rem;
+		color: var(--eb-text-muted);
+		font-weight: 400;
+		font-size: 16px;
+		margin-bottom: 20px;
+		padding-right: 20%;
+
+		@media all and (max-width: 767px) {
+			padding-right: 0;
+		}
+	}
+
+	.teaser-box {
+		display: flex;
+
+		.teaser-img {
+			height: auto;
+		}
+
+		.teaser-img--dark {
+			display: none;
+		}
+
+		@media all and (max-width: 767px) {
+			flex-direction: column;
+			gap: 20px;
+		}
+
+		img {
+			max-width: 100%;
+			margin: 0;
+		}
+	}
+
+	.teaser-cta {
+		display: inline-grid;
+		position: absolute;
+		bottom: 38px;
+		right: 38px;
+
+		@media all and (max-width: 767px) {
+			position: relative;
+			right: 0;
+			bottom: 0;
+
+			img {
+				display: none;
+			}
+		}
+
+		img {
+			margin: 0 auto 30px 10px;
+		}
+	}
+}
+
+// Pro teaser artwork: swap to the dark version in dark mode.
+.eb-settings-wrap[data-eb-theme="dark"] .pro-teaser-block .teaser-box {
+	.teaser-img--light {
+		display: none;
+	}
+
+	.teaser-img--dark {
+		display: block;
+	}
+}
+
+// Dashboard: one column (≤1280px), sections in plan order.
+// Dashboard: one column; from 1600px a main column plus a sticky side
+// column with the help links, so wide screens have no empty strip.
+.eb-home.eb-home--stack {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--eb-space-6);
+	align-items: start;
+
+	@media all and (min-width: 1600px) {
+		grid-template-columns: minmax(0, 1fr) 320px;
+
+		.eb-home__aside {
+			position: sticky;
+			top: calc(var(--wp-admin--admin-bar--height, 32px) + var(--eb-header-offset, 0px) + var(--eb-space-6));
+		}
+
+		.eb-home__aside .eb-home__resources {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.eb-home__aside .eb-resource-card {
+			padding: var(--eb-space-4);
+		}
+	}
+
+	.eb-home__resources {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+		gap: var(--eb-space-4);
+	}
+
+	.eb-dash-license-slot {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eb-space-4);
+
+		&:empty {
+			display: none;
+		}
+
+		> .mb30 {
+			margin-bottom: 0;
+		}
+
+		> :empty {
+			display: none;
+		}
+	}
+}

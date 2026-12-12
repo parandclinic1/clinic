@@ -1,0 +1,723 @@
+// Page-level rules are scoped to the EB dashboard screen only.
+// body[data-eb-theme] is set by views/admin.php + theme.js; the token
+// variables live on .eb-settings-wrap, so the page background is set here
+// with the literal token values.
+body.toplevel_page_essential-blocks {
+	background-color: $eb-page-bg-light;
+
+	#wpcontent,
+	#wpfooter {
+		background-color: $eb-page-bg-light;
+	}
+
+	// The admin menu's "current item" arrow points into the content area,
+	// so it takes the page background color.
+	ul#adminmenu a.wp-has-current-submenu::after,
+	ul#adminmenu > li.current > a.current::after {
+		border-right-color: $eb-page-bg-light;
+	}
+
+	&[data-eb-theme="dark"] {
+		background-color: $eb-page-bg-dark;
+
+		#wpcontent,
+		#wpfooter {
+			background-color: $eb-page-bg-dark;
+		}
+
+		ul#adminmenu a.wp-has-current-submenu::after,
+		ul#adminmenu > li.current > a.current::after {
+			border-right-color: $eb-page-bg-dark;
+		}
+
+		#wpfooter {
+			color: $eb-page-muted-dark;
+		}
+	}
+
+	#adminmenuwrap {
+		z-index: 9990 !important;
+	}
+
+	#adminmenuback {
+		z-index: 9980 !important;
+	}
+}
+
+// The legacy css/admin.css pads the wrapper; the container owns gutters now.
+.essential-blocks-admin-page-wrapper.eb-settings-wrap {
+	padding: 0;
+}
+
+// Page container: same gutters on every tab (#wpcontent adds 20px on the left).
+.eb-settings-container {
+	font-family: $dm-sans;
+	max-width: 1600px;
+	margin: var(--eb-space-5) var(--eb-space-5) var(--eb-space-8) 0;
+	color: var(--eb-text-secondary);
+	font-size: var(--eb-fs-md);
+	line-height: var(--eb-lh-body);
+
+	// WP admin drops #wpcontent's left padding to 10px below 782px.
+	@media all and (max-width: 782px) {
+		margin: var(--eb-space-4) var(--eb-space-4) var(--eb-space-6) 6px;
+	}
+
+	// Default link colors. :where() keeps them overridable by component
+	// classes (icon buttons, card links) while still beating wp-admin's
+	// `a` / `a:hover` rules.
+	:where(a) {
+		color: $eb-admin-link-color;
+	}
+
+	:where(a):hover {
+		color: $eb-admin-link-hover-color;
+	}
+
+	// Reset wp-admin's element margins. :where() keeps this at class-level
+	// specificity so component classes defined later can set their own.
+	:where(h1, h2, h3, h4, h5, h6, p) {
+		margin: 0;
+		padding: 0;
+	}
+}
+
+// Legacy card used by several tabs and by Pro-injected panels (license).
+.eb-admin-block {
+	padding: var(--eb-space-6);
+	border: 1px solid var(--eb-border);
+	border-radius: var(--eb-radius-md);
+	background: var(--eb-surface);
+	box-shadow: var(--eb-shadow-sm);
+	color: var(--eb-text-secondary);
+
+	&.block-flex {
+		display: flex;
+		flex-direction: row;
+		justify-content: flex-start;
+		align-items: flex-start;
+
+		img {
+			margin-right: 20px;
+		}
+	}
+
+	h2 {
+		color: var(--eb-text);
+		font-size: var(--eb-fs-xl);
+		font-weight: var(--eb-fw-bold);
+		line-height: var(--eb-lh-heading);
+	}
+
+	.eb-admin-block__title {
+		display: flex;
+		align-items: center;
+		gap: var(--eb-space-2);
+		margin-bottom: var(--eb-space-2);
+		color: var(--eb-text);
+		font-size: var(--eb-fs-lg);
+		font-weight: var(--eb-fw-bold);
+		line-height: var(--eb-lh-heading);
+
+		img {
+			margin: 0;
+		}
+	}
+
+	.eb-admin-block__text {
+		margin-bottom: var(--eb-space-3);
+		color: var(--eb-text-muted);
+		font-size: var(--eb-fs-md);
+		line-height: var(--eb-lh-body);
+	}
+
+	.eb-admin-block__link {
+		color: var(--eb-primary-strong);
+		font-size: var(--eb-fs-sm);
+		font-weight: var(--eb-fw-medium);
+		text-decoration: none;
+
+		&:hover {
+			text-decoration: underline;
+		}
+
+		&:focus-visible {
+			border-radius: 2px;
+			@include eb-focus-ring;
+		}
+	}
+
+	@include eb-mobile {
+		padding: var(--eb-space-5);
+	}
+}
+
+//
+
+.p0 {
+	padding: 0 !important;
+}
+
+.mb30 {
+	margin-bottom: $eb-gap;
+}
+
+.mb20 {
+	margin-bottom: 20px !important;
+}
+
+.mt10 {
+	margin-top: 10px;
+}
+
+.eb-admin-block-title {
+	font-weight: 700;
+	font-size: 21px;
+	line-height: 27px;
+	margin: 0 0 16px 0 !important;
+	padding: 0;
+	color: var(--eb-text);
+}
+
+.eb-admin-checkboxes-group-wrapper {
+
+	.eb-group-title-wrapper {
+		margin: 30px 0;
+
+		.eb-block-group-title {
+
+			font-weight: 500;
+			font-size: 20px;
+			line-height: 26px;
+			margin: 0 0 15px 0;
+			padding: 0;
+			color: var(--eb-text);
+			border-bottom: 1px solid var(--eb-border);
+			padding-bottom: 10px;
+			text-transform: capitalize;
+		}
+	}
+
+	.eb-admin-checkboxes-wrapper {
+		margin-bottom: 60px;
+	}
+}
+
+//
+.eb-admin-grid {
+	display: grid;
+	grid-template-columns: repeat(12, 1fr);
+	gap: $eb-gap;
+	margin-bottom: 30px;
+
+	.eb-admin-inner-grid {
+		background-color: var(--eb-surface-subtle);
+		padding: 24px;
+		border-radius: 4px;
+	}
+
+	// &>div>div {
+	// 	height: 100%;
+	// 	box-sizing: border-box;
+	// }
+
+	@media all and (max-width: 767px) {
+		display: block;
+
+		// .eb-col-12,
+		// .eb-col-8,
+		// .eb-col-7,
+		// .eb-col-6,
+		// .eb-col-5,
+		// .eb-col-4,
+		// .eb-col-3 {
+		// 	margin-bottom: 20px;
+		// }
+	}
+}
+
+@media (min-width: 768px) {
+	.eb-admin-grid {
+		.eb-col-12 {
+			grid-column: span 12;
+		}
+
+		.eb-col-8 {
+			grid-column: span 8;
+		}
+
+		.eb-col-7 {
+			grid-column: span 7;
+		}
+
+		.eb-col-6 {
+			grid-column: span 6;
+		}
+
+		.eb-col-5 {
+			grid-column: span 5;
+		}
+
+		.eb-col-4 {
+			grid-column: span 4;
+		}
+
+		.eb-col-3 {
+			grid-column: span 3;
+		}
+	}
+}
+
+.embed-responsive {
+	position: relative;
+	display: block;
+	width: 100%;
+	padding: 0;
+	overflow: hidden;
+
+	&::before {
+		display: block;
+		content: "";
+	}
+}
+
+.embed-responsive-16by9::before {
+	padding-top: 56.25%;
+}
+
+.embed-responsive .embed-responsive-item,
+.embed-responsive embed,
+.embed-responsive iframe,
+.embed-responsive object,
+.embed-responsive video {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	border: 0;
+}
+
+// Button
+
+// Buttons. Legacy class names are kept (free + Pro markup use them);
+// components/ui/Button.js composes them.
+.eb-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--eb-space-2);
+	min-height: 40px;
+	padding: 0 var(--eb-space-5);
+	border: 1px solid transparent;
+	border-radius: var(--eb-radius-sm);
+	background-color: transparent;
+	font-family: inherit;
+	font-size: var(--eb-fs-md);
+	font-weight: var(--eb-fw-medium);
+	line-height: 1.2;
+	text-align: center;
+	text-decoration: none;
+	white-space: nowrap;
+	vertical-align: middle;
+	user-select: none;
+	cursor: pointer;
+	transition: color var(--eb-transition), background-color var(--eb-transition),
+		border-color var(--eb-transition), box-shadow var(--eb-transition);
+
+	&:focus-visible {
+		@include eb-focus-ring;
+	}
+
+	&:disabled,
+	&[aria-disabled="true"] {
+		opacity: 0.5;
+		cursor: not-allowed;
+		pointer-events: none;
+	}
+
+	&[aria-busy="true"] {
+		cursor: progress;
+	}
+
+	&-primary {
+		color: var(--eb-on-primary) !important;
+		background-color: var(--eb-primary-strong);
+		border-color: var(--eb-primary-strong);
+
+		&:hover,
+		&:focus {
+			background-color: var(--eb-primary-hover);
+			border-color: var(--eb-primary-hover);
+		}
+	}
+
+	// "secondary"
+	&-border {
+		border-color: var(--eb-primary);
+		color: var(--eb-primary-strong);
+		background-color: transparent;
+
+		&:hover {
+			color: var(--eb-on-primary) !important;
+			background-color: var(--eb-primary-strong);
+			border-color: var(--eb-primary-strong);
+		}
+	}
+
+	&-ghost {
+		color: var(--eb-text-secondary);
+
+		&:hover {
+			color: var(--eb-text);
+			background-color: var(--eb-surface-hover);
+		}
+	}
+
+	&-link {
+		min-height: auto;
+		padding: 0;
+		color: var(--eb-primary-strong);
+
+		&:hover {
+			color: var(--eb-primary-hover);
+			text-decoration: underline;
+		}
+	}
+
+	&-danger {
+		color: var(--eb-danger);
+		border-color: var(--eb-danger);
+
+		&:hover {
+			color: var(--eb-surface) !important;
+			background-color: var(--eb-danger);
+		}
+	}
+
+	&-sm {
+		min-height: 32px;
+		padding: 0 var(--eb-space-3);
+		font-size: var(--eb-fs-sm);
+	}
+
+	&-md {
+		min-height: 40px;
+		padding: 0 var(--eb-space-4);
+		font-size: var(--eb-fs-md);
+	}
+
+	&-center {
+		display: flex;
+		width: max-content;
+		margin: 0 auto !important;
+	}
+
+	&-reset {
+		margin: 0 15px;
+		color: var(--eb-danger);
+		background-color: var(--eb-danger-soft);
+	}
+
+	.eb-install-loader {
+		width: 18px;
+		margin-right: 5px;
+	}
+
+	&__spinner {
+		width: 14px;
+		height: 14px;
+		border: 2px solid currentColor;
+		border-right-color: transparent;
+		border-radius: 50%;
+		animation: eb-btn-spin 0.7s linear infinite;
+	}
+
+	@include eb-reduced-motion {
+		transition: none;
+
+		&__spinner {
+			animation-duration: 2s;
+		}
+	}
+}
+
+@keyframes eb-btn-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+// form
+
+.eb-form-control {
+	margin-bottom: 20px;
+
+	label {
+		display: inline-block;
+		margin-bottom: var(--eb-space-1);
+		color: var(--eb-text);
+		font-size: var(--eb-fs-md);
+		font-weight: var(--eb-fw-medium);
+		line-height: 24px;
+	}
+
+	.eb-input-control {
+		display: block;
+		width: 100%;
+		min-height: 40px;
+		padding: 8px 12px;
+		border: 1px solid var(--eb-border-strong);
+		border-radius: var(--eb-radius-sm);
+		background-color: var(--eb-input-bg);
+		color: var(--eb-text);
+		font-family: inherit;
+		font-size: var(--eb-fs-md);
+		line-height: 1.5;
+		box-shadow: none;
+		transition: border-color var(--eb-transition), box-shadow var(--eb-transition);
+
+		&::placeholder {
+			color: var(--eb-text-muted);
+			font-size: var(--eb-fs-sm);
+		}
+
+		&:focus {
+			border-color: var(--eb-primary);
+			@include eb-focus-ring;
+		}
+
+		&[aria-invalid="true"] {
+			border-color: var(--eb-danger);
+		}
+	}
+
+	.eb-form-radio-wrapper {
+		display: flex;
+		align-items: center;
+		justify-content: flex-start;
+		gap: 20px;
+		font-size: .85rem;
+		line-height: 1.5;
+		color: var(--eb-text-muted);
+	}
+}
+
+.mp0 {
+	padding: 0;
+	margin: 0;
+}
+
+.eb-alert-error {
+	font-size: 12px;
+	line-height: 1.2em;
+	color: var(--eb-danger);
+	margin-top: 5px;
+	display: inline-block;
+}
+
+.eb-alert {
+	padding: 0.5rem 0.7rem;
+	margin-bottom: 1rem;
+	border: 1px solid transparent;
+	// border-radius: 0.25rem;
+
+	&.eb-alert-success {
+		color: var(--eb-success-text);
+		background-color: var(--eb-success-soft);
+		border-color: var(--eb-success);
+		font-size: 14px;
+		line-height: 1.2rem;
+	}
+
+	.eb-alert-warning {
+		color: var(--eb-danger);
+		font-size: 12px;
+		line-height: 1.2rem;
+		font-weight: 400;
+		text-transform: capitalize;
+		display: inline-block;
+		margin-top: 5px;
+	}
+}
+
+// responsive
+
+@media all and (max-width: 1024px) {
+	.eb-block-md {
+		display: block;
+	}
+
+	.eb-block-md {
+		display: block;
+	}
+
+	.eb-col-4-md {
+		grid-column: span 4 !important;
+	}
+}
+
+@media all and (max-width: 767px) {
+	.eb-block-xs {
+		display: block !important;
+	}
+}
+// Page header (title + description + actions) and section pattern.
+
+// Height of the sticky page header on desktop (0 on mobile, where it scrolls
+// away); other sticky bars and in-page jumps sit below it.
+.eb-settings-wrap {
+	--eb-header-offset: 0px;
+
+	@include eb-up-783 {
+		--eb-header-offset: var(--eb-page-header-h, 0px);
+
+		.eb-dash-main [id] {
+			scroll-margin-top: calc(var(--wp-admin--admin-bar--height, 32px) + var(--eb-header-offset) + var(--eb-space-4));
+		}
+	}
+}
+.eb-dash-page-header {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto auto;
+	grid-template-areas:
+		"title actions theme"
+		"desc desc desc";
+	align-items: center;
+	column-gap: var(--eb-space-4);
+	margin-bottom: var(--eb-space-6);
+
+	// Stays under the admin bar while the tab scrolls. The negative top
+	// margin cancels the main column's top padding so the resting layout
+	// is unchanged; PageHeader.js adds .is-stuck once it is pinned.
+	@include eb-up-783 {
+		position: sticky;
+		top: var(--wp-admin--admin-bar--height, 32px);
+		z-index: var(--eb-z-sticky);
+		margin-top: calc(-1 * var(--eb-space-6));
+		margin-bottom: var(--eb-space-2);
+		padding: var(--eb-space-6) 0 var(--eb-space-4);
+		background: var(--eb-bg);
+		transition: box-shadow var(--eb-transition);
+
+		// Pinned: a compact bar (title row only). The bottom margin absorbs
+		// the lost height, measured in PageHeader.js, so nothing shifts.
+		&.is-stuck {
+			margin-bottom: var(--eb-page-header-stuck-mb, var(--eb-space-2));
+			padding-block: var(--eb-space-2);
+			box-shadow: 0 1px 0 var(--eb-border);
+
+			.eb-dash-page-header__title {
+				font-size: var(--eb-fs-xl);
+			}
+
+			.eb-dash-page-header__description {
+				display: none;
+			}
+		}
+	}
+
+	&__title {
+		grid-area: title;
+		min-width: 0;
+		color: var(--eb-text);
+		font-size: var(--eb-fs-2xl);
+		font-weight: var(--eb-fw-bold);
+		line-height: var(--eb-lh-heading);
+
+		// Focused programmatically on tab switch; not interactive.
+		&:focus {
+			outline: none;
+		}
+	}
+
+	// Light/dark toggle: always the right end of the title row. With page
+	// actions next to it, a divider separates the two.
+	&__theme {
+		grid-area: theme;
+		display: flex;
+		align-items: center;
+	}
+
+	&.has-actions &__theme {
+		padding-left: var(--eb-space-4);
+		border-left: 1px solid var(--eb-border);
+	}
+
+	&__doclink {
+		display: inline-flex;
+		align-items: center;
+		min-height: 40px;
+		color: var(--eb-primary-strong);
+		font-weight: var(--eb-fw-medium);
+
+		&:focus-visible {
+			@include eb-focus-ring;
+		}
+	}
+
+	&__description {
+		grid-area: desc;
+		max-width: 680px;
+		margin-top: var(--eb-space-1);
+		color: var(--eb-text-muted);
+		font-size: var(--eb-fs-md);
+	}
+
+	&__actions {
+		grid-area: actions;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		gap: var(--eb-space-2);
+	}
+
+	@include eb-mobile {
+		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-areas:
+			"title theme"
+			"desc desc"
+			"actions actions";
+
+		&.has-actions &__theme {
+			padding-left: 0;
+			border-left: 0;
+		}
+
+		&__actions {
+			justify-content: flex-start;
+			margin-top: var(--eb-space-4);
+		}
+	}
+}
+
+.eb-dash-section {
+	& + & {
+		margin-top: var(--eb-space-8);
+	}
+
+	&__header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--eb-space-3);
+		margin-bottom: var(--eb-space-4);
+	}
+
+	&__title {
+		display: flex;
+		align-items: center;
+		gap: var(--eb-space-2);
+		color: var(--eb-text);
+		font-size: var(--eb-fs-xl);
+		font-weight: var(--eb-fw-bold);
+		line-height: var(--eb-lh-heading);
+	}
+
+	&__count {
+		color: var(--eb-text-muted);
+		font-size: var(--eb-fs-sm);
+		font-weight: var(--eb-fw-medium);
+	}
+}

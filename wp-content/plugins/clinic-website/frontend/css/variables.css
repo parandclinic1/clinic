@@ -1,0 +1,93 @@
+
+/* =====================================
+   Clinic Website - Design System
+===================================== */
+
+:root {
+    /* Brand Colors */
+    --cw-primary: #142B49;
+    --cw-gold: #C6A15B;
+    --cw-background: #F5F7FA;
+
+    /* Neutral Colors */
+    --cw-white: #ffffff;
+    --cw-text: #263447;
+    --cw-muted: #718096;
+
+    /* Glassmorphism */
+    --cw-glass: rgba(255, 255, 255, 0.72);
+    --cw-glass-dark: rgba(20, 43, 73, 0.82);
+    --cw-glass-border: rgba(255, 255, 255, 0.45);
+    --cw-glass-blur: 16px;
+
+    /* Borders */
+    --cw-border: rgba(20, 43, 73, 0.10);
+
+    /* Shadows */
+    --cw-shadow: 0 8px 30px rgba(20, 43, 73, 0.08);
+    --cw-shadow-hover: 0 14px 38px rgba(20, 43, 73, 0.14);
+
+    /* Radius */
+    --cw-radius: 16px;
+    --cw-radius-small: 10px;
+    --cw-radius-large: 24px;
+
+    /* Transitions */
+    --cw-transition: 0.25s ease;
+}
+
+/* Glass Panel */
+.cw-glass {
+    background: var(--cw-glass);
+    backdrop-filter: blur(var(--cw-glass-blur));
+    -webkit-backdrop-filter: blur(var(--cw-glass-blur));
+    border: 1px solid var(--cw-glass-border);
+    border-radius: var(--cw-radius);
+    box-shadow: var(--cw-shadow);
+}
+
+/* Primary Button */
+.cw-button-primary {
+    background: var(--cw-primary);
+    color: var(--cw-white);
+    border: none;
+    border-radius: var(--cw-radius-small);
+    padding: 12px 24px;
+    transition: var(--cw-transition);
+}
+
+.cw-button-primary:hover {
+    box-shadow: var(--cw-shadow-hover);
+}
+
+/* Gold Button */
+.cw-button-gold {
+    background: var(--cw-gold);
+    color: var(--cw-primary);
+    border: none;
+    border-radius: var(--cw-radius-small);
+    padding: 12px 24px;
+    transition: var(--cw-transition);
+}
+
+/* Section */
+.cw-section {
+    padding: 60px 0;
+}
+
+/* Container */
+.cw-container {
+    width: min(1200px, calc(100% - 40px));
+    margin-inline: auto;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .cw-section {
+        padding: 36px 0;
+    }
+
+    .cw-container {
+        width: calc(100% - 28px);
+    }
+}
