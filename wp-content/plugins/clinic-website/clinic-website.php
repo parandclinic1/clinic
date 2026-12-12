@@ -48,7 +48,8 @@ foreach ($clinic_website_files as $file) {
 /**
  * اجرای اولیه افزونه
  */
-function clinic_website_init() {
+function clinic_website_init()
+{
 
     // آماده‌سازی ترجمه‌های افزونه
     load_plugin_textdomain(
@@ -56,7 +57,6 @@ function clinic_website_init() {
         false,
         dirname(plugin_basename(__FILE__)) . '/languages'
     );
-
 }
 
 add_action('plugins_loaded', 'clinic_website_init');
@@ -66,7 +66,8 @@ add_action('plugins_loaded', 'clinic_website_init');
 /**
  * بارگذاری استایل‌های بخش کاربری
  */
-function clinic_website_enqueue_frontend_styles() {
+function clinic_website_enqueue_frontend_styles()
+{
 
     // استایل فوتر
     wp_enqueue_style(
@@ -86,6 +87,16 @@ function clinic_website_enqueue_frontend_styles() {
         );
     }
 
+
+    // استایل صفحه جزئیات خدمت
+    if (is_singular('clinic_service')) {
+        wp_enqueue_style(
+            'clinic-website-single-service',
+            CLINIC_WEBSITE_URL . 'frontend/css/single-service.css',
+            [],
+            CLINIC_WEBSITE_VERSION
+        );
+    }
 }
 
 add_action('wp_enqueue_scripts', 'clinic_website_enqueue_frontend_styles');
@@ -98,7 +109,8 @@ add_action('wp_enqueue_scripts', 'clinic_website_enqueue_frontend_styles');
  */
 add_action('wp_enqueue_scripts', 'clinic_website_home_styles');
 
-function clinic_website_home_styles() {
+function clinic_website_home_styles()
+{
     if (!is_front_page()) {
         return;
     }
@@ -114,7 +126,8 @@ function clinic_website_home_styles() {
 
 add_action('wp_enqueue_scripts', 'clinic_website_slider_scripts');
 
-function clinic_website_slider_scripts() {
+function clinic_website_slider_scripts()
+{
     if (!is_front_page()) {
         return;
     }

@@ -1,0 +1,445 @@
+
+/* =========================================
+   Single Service Page
+========================================= */
+
+.cw-single-service {
+    --cw-navy: #173653;
+    --cw-navy-dark: #10243e;
+    --cw-gold: #bd9440;
+    --cw-text: #263449;
+    --cw-muted: #68778a;
+    --cw-border: #e8edf3;
+
+    background: #f5f7fa;
+    color: var(--cw-text);
+    min-height: 60vh;
+    direction: rtl;
+}
+
+.cw-single-service *,
+.cw-single-service *::before,
+.cw-single-service *::after {
+    box-sizing: border-box;
+}
+
+.cw-single-service-container {
+    width: min(1200px, 92%);
+    margin: 0 auto;
+}
+
+/* Hero */
+
+.cw-single-service-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 75px 20px;
+    text-align: center;
+    color: #fff;
+    background: linear-gradient(135deg, #10243e 0%, #1d3858 100%);
+}
+
+.cw-single-service-hero::before,
+.cw-single-service-hero::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(212, 175, 85, .2);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.cw-single-service-hero::before {
+    width: 280px;
+    height: 280px;
+    top: -150px;
+    right: -70px;
+}
+
+.cw-single-service-hero::after {
+    width: 360px;
+    height: 360px;
+    bottom: -240px;
+    left: -100px;
+}
+
+.cw-single-service-hero .cw-single-service-container {
+    position: relative;
+    z-index: 1;
+}
+
+.cw-single-service-eyebrow {
+    display: inline-block;
+    margin-bottom: 15px;
+    color: #e2bd68;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.cw-single-service-hero h1 {
+    margin: 0 0 15px;
+    color: #fff;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 800;
+    line-height: 1.7;
+}
+
+.cw-single-service-hero p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: rgba(255,255,255,.82);
+    font-size: 16px;
+    line-height: 2;
+}
+
+/* Main Content */
+
+.cw-single-service-content {
+    padding: 60px 0 80px;
+}
+
+.cw-service-detail {
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--cw-border);
+    border-radius: 18px;
+    box-shadow: 0 6px 25px rgba(20, 42, 68, .06);
+}
+
+.cw-service-detail-image {
+    width: 100%;
+    max-height: 520px;
+    overflow: hidden;
+    background: #e9eef4;
+}
+
+.cw-service-detail-image img {
+    display: block;
+    width: 100%;
+    max-height: 520px;
+    object-fit: cover;
+    object-position: center;
+}
+
+.cw-service-detail-body {
+    padding: 35px 40px 40px;
+}
+
+.cw-service-detail-body h2 {
+    position: relative;
+    margin: 0 0 25px;
+    padding-bottom: 15px;
+    color: var(--cw-navy);
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.cw-service-detail-body h2::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 55px;
+    height: 3px;
+    background: var(--cw-gold);
+    border-radius: 5px;
+}
+
+.cw-service-detail-description {
+    color: #526174;
+    font-size: 15px;
+    line-height: 2.3;
+    overflow-wrap: anywhere;
+}
+
+.cw-service-detail-description p {
+    margin: 0 0 18px;
+}
+
+.cw-service-detail-description p:last-child {
+    margin-bottom: 0;
+}
+
+.cw-service-detail-description img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+}
+
+.cw-service-detail-description h2,
+.cw-service-detail-description h3,
+.cw-service-detail-description h4 {
+    color: var(--cw-navy);
+    font-weight: 800;
+    margin: 25px 0 12px;
+}
+
+/* Categories */
+
+.cw-service-categories {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid var(--cw-border);
+    color: var(--cw-muted);
+    font-size: 13px;
+}
+
+.cw-service-category {
+    display: inline-flex;
+    padding: 7px 13px;
+    color: var(--cw-navy);
+    background: #edf2f7;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+/* Related Doctors */
+
+.cw-related-doctors {
+    margin-top: 55px;
+}
+
+.cw-related-doctors-heading {
+    margin-bottom: 25px;
+}
+
+.cw-related-doctors-heading > span {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--cw-gold);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.cw-related-doctors-heading h2 {
+    margin: 0;
+    color: var(--cw-navy);
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1.8;
+}
+
+.cw-related-doctors-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.cw-related-doctor-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--cw-border);
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(20, 42, 68, .05);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.cw-related-doctor-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(20, 42, 68, .11);
+}
+
+.cw-related-doctor-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #e9eef4;
+}
+
+.cw-related-doctor-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transition: transform .4s ease;
+}
+
+.cw-related-doctor-card:hover .cw-related-doctor-image img {
+    transform: scale(1.05);
+}
+
+.cw-doctor-no-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: var(--cw-gold);
+    font-size: 55px;
+    background: linear-gradient(135deg, #edf2f7, #dce5ef);
+}
+
+.cw-related-doctor-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+}
+
+.cw-related-doctor-info h3 {
+    margin: 0 0 12px;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.8;
+}
+
+.cw-related-doctor-info h3 a {
+    color: var(--cw-navy);
+    text-decoration: none;
+}
+
+.cw-related-doctor-info h3 a:hover {
+    color: var(--cw-gold);
+}
+
+.cw-related-doctor-info p {
+    margin: 0 0 8px;
+    color: var(--cw-muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.cw-related-doctor-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 15px;
+    color: var(--cw-navy);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.cw-related-doctor-link:hover {
+    color: var(--cw-gold);
+}
+
+/* Back to Services */
+
+.cw-service-back {
+    margin-top: 40px;
+    text-align: center;
+}
+
+.cw-service-back a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    color: #fff;
+    background: var(--cw-navy);
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.cw-service-back a:hover {
+    color: #fff;
+    background: var(--cw-gold);
+    transform: translateY(-2px);
+}
+
+/* English Direction */
+
+.cw-single-service[dir="ltr"] {
+    direction: ltr;
+}
+
+.cw-single-service[dir="ltr"] .cw-service-detail-body h2::after {
+    right: auto;
+    left: 0;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .cw-related-doctors-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cw-single-service-hero {
+        padding: 60px 20px;
+    }
+
+    .cw-service-detail-body {
+        padding: 30px;
+    }
+}
+
+@media (max-width: 600px) {
+    .cw-single-service-hero {
+        padding: 48px 15px;
+    }
+
+    .cw-single-service-hero p {
+        font-size: 14px;
+    }
+
+    .cw-single-service-content {
+        padding: 30px 0 50px;
+    }
+
+    .cw-service-detail-body {
+        padding: 23px 20px 28px;
+    }
+
+    .cw-service-detail-body h2 {
+        font-size: 21px;
+    }
+
+    .cw-service-detail-description {
+        font-size: 14px;
+        line-height: 2.2;
+    }
+
+    .cw-related-doctors {
+        margin-top: 40px;
+    }
+
+    .cw-related-doctors-heading h2 {
+        font-size: 21px;
+    }
+
+    .cw-related-doctors-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .cw-related-doctor-card {
+        display: grid;
+        grid-template-columns: 115px minmax(0, 1fr);
+        align-items: stretch;
+    }
+
+    .cw-related-doctor-image {
+        height: 100%;
+        min-height: 145px;
+        aspect-ratio: auto;
+    }
+
+    .cw-related-doctor-info {
+        padding: 15px;
+    }
+
+    .cw-related-doctor-info h3 {
+        font-size: 16px;
+    }
+
+    .cw-related-doctor-link {
+        padding-top: 10px;
+    }
+}
