@@ -1,0 +1,331 @@
+
+/* =========================================
+   Doctors Archive
+   Clinic 20 Ramezan
+========================================= */
+
+.cw-doctors-archive {
+    min-height: 60vh;
+    background: #f5f7fa;
+    color: #263449;
+    direction: rtl;
+}
+
+/* Archive Header */
+
+.cw-doctors-archive-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 75px 20px;
+    text-align: center;
+    color: #fff;
+    background: linear-gradient(135deg, #10243e 0%, #1d3858 100%);
+}
+
+.cw-doctors-archive-hero::before,
+.cw-doctors-archive-hero::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(212, 175, 85, .2);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.cw-doctors-archive-hero::before {
+    width: 280px;
+    height: 280px;
+    top: -150px;
+    right: -70px;
+}
+
+.cw-doctors-archive-hero::after {
+    width: 360px;
+    height: 360px;
+    bottom: -240px;
+    left: -100px;
+}
+
+.cw-doctors-archive-inner {
+    width: min(1200px, 92%);
+    margin: 0 auto;
+}
+
+.cw-doctors-archive-hero .cw-doctors-archive-inner {
+    position: relative;
+    z-index: 1;
+}
+
+.cw-doctors-archive-eyebrow {
+    display: inline-block;
+    margin-bottom: 15px;
+    color: #e2bd68;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.cw-doctors-archive-hero h1 {
+    margin: 0 0 15px;
+    color: #fff;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 800;
+}
+
+.cw-doctors-archive-hero p {
+    max-width: 700px;
+    margin: 0 auto;
+    color: rgba(255,255,255,.82);
+    font-size: 16px;
+    line-height: 2;
+}
+
+/* Doctors Grid */
+
+.cw-doctors-archive-content {
+    padding: 65px 0 80px;
+}
+
+.cw-doctors-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+}
+
+/* Doctor Card */
+
+.cw-doctor-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e8edf3;
+    border-radius: 16px;
+    box-shadow: 0 5px 22px rgba(20, 42, 68, .06);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.cw-doctor-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 32px rgba(20, 42, 68, .12);
+}
+
+/* Doctor Image */
+
+.cw-doctor-card-image {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background: #e9eef4;
+}
+
+.cw-doctor-card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transition: transform .45s ease;
+}
+
+.cw-doctor-card:hover .cw-doctor-card-image img {
+    transform: scale(1.06);
+}
+
+.cw-doctor-card-no-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: #d2ad5b;
+    font-size: 65px;
+    background: linear-gradient(135deg, #edf2f7, #dce5ef);
+}
+
+/* Card Body */
+
+.cw-doctor-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px;
+}
+
+.cw-doctor-card-body h2 {
+    width: 100%;
+    margin: 0 0 13px;
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.8;
+}
+
+.cw-doctor-card-body h2 a {
+    color: #172f4b;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.cw-doctor-card-body h2 a:hover {
+    color: #bd9440;
+}
+
+/* Specialties */
+
+.cw-doctor-card-specialties {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 15px;
+}
+
+.cw-doctor-card-specialties span {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    color: #315477;
+    background: #edf3f9;
+    border: 1px solid #e1eaf3;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.7;
+}
+
+/* Excerpt */
+
+.cw-doctor-card-excerpt {
+    width: 100%;
+    margin-bottom: 22px;
+    color: #68778a;
+    font-size: 14px;
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+/* Profile Button */
+
+.cw-doctor-card-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: auto;
+    padding: 10px 19px;
+    color: #fff !important;
+    background: #173653;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none !important;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.cw-doctor-card-button:hover {
+    color: #fff !important;
+    background: #bd9440;
+    transform: translateY(-2px);
+}
+
+/* Pagination */
+
+.cw-doctors-pagination {
+    margin-top: 45px;
+    text-align: center;
+}
+
+.cw-doctors-pagination .page-numbers {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    min-height: 40px;
+    margin: 4px;
+    padding: 5px 12px;
+    color: #173653;
+    background: #fff;
+    border: 1px solid #e1e7ee;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all .2s ease;
+}
+
+.cw-doctors-pagination .page-numbers.current,
+.cw-doctors-pagination .page-numbers:hover {
+    color: #fff;
+    background: #173653;
+    border-color: #173653;
+}
+
+/* Empty State */
+
+.cw-doctors-empty {
+    padding: 60px 20px;
+    text-align: center;
+    background: #fff;
+    border-radius: 16px;
+}
+
+.cw-doctors-empty h2 {
+    margin-bottom: 12px;
+    color: #173653;
+    font-size: 22px;
+}
+
+.cw-doctors-empty p {
+    color: #68778a;
+    font-size: 14px;
+    line-height: 2;
+}
+
+/* English / LTR */
+
+.cw-doctors-archive[dir="ltr"] {
+    direction: ltr;
+}
+
+.cw-doctors-archive[dir="ltr"] .cw-doctor-card-body {
+    align-items: flex-start;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .cw-doctors-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .cw-doctors-archive-hero {
+        padding: 60px 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .cw-doctors-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .cw-doctors-archive-content {
+        padding: 35px 0 50px;
+    }
+
+    .cw-doctors-archive-hero {
+        padding: 48px 15px;
+    }
+
+    .cw-doctors-archive-hero p {
+        font-size: 14px;
+    }
+
+    .cw-doctor-card-body {
+        padding: 20px;
+    }
+
+    .cw-doctor-card-body h2 {
+        font-size: 17px;
+    }
+}

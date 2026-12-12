@@ -108,6 +108,18 @@ function clinic_website_enqueue_frontend_styles()
             CLINIC_WEBSITE_VERSION
         );
     }
+
+
+    // استایل آرشیو پزشکان
+    if (is_post_type_archive('clinic_doctor')) {
+        wp_enqueue_style(
+            'clinic-website-doctors',
+            CLINIC_WEBSITE_URL . 'frontend/css/doctors.css',
+            [],
+            CLINIC_WEBSITE_VERSION
+        );
+    }
+
 }
 
 add_action('wp_enqueue_scripts', 'clinic_website_enqueue_frontend_styles');
