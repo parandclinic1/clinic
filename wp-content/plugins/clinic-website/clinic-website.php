@@ -97,6 +97,17 @@ function clinic_website_enqueue_frontend_styles()
             CLINIC_WEBSITE_VERSION
         );
     }
+
+
+    // استایل صفحه پروفایل پزشک
+    if (is_singular('clinic_doctor')) {
+        wp_enqueue_style(
+            'clinic-website-single-doctor',
+            CLINIC_WEBSITE_URL . 'frontend/css/single-doctor.css',
+            [],
+            CLINIC_WEBSITE_VERSION
+        );
+    }
 }
 
 add_action('wp_enqueue_scripts', 'clinic_website_enqueue_frontend_styles');
