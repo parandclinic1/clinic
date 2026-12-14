@@ -117,7 +117,7 @@ function clinic_website_get_post_type_archive_url($post_type, $language = null) 
         return home_url('/en/' . $archive_slugs[$post_type] . '/');
     }
 
-    return get_post_type_archive_link($post_type);
+    return home_url('/' . $archive_slugs[$post_type] . '/');
 }
 
 /**
@@ -148,7 +148,9 @@ function clinic_website_get_post_url($post_id, $language = null) {
         );
     }
 
-    return get_permalink($post->ID);
+    return home_url(
+        '/' . $archive_slugs[$post->post_type] . '/' . $post->post_name . '/'
+    );
 }
 
 /**
