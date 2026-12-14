@@ -9,27 +9,31 @@ if (!defined('ABSPATH')) {
  */
 function clinic_website_get_current_language() {
 
-    if (!is_page()) {
-        return 'fa';
+    // زبان مسیرهای اختصاصی انگلیسی (آرشیو و پروفایل پزشکان و خدمات)
+    if (get_query_var('cw_lang') === 'en') {
+        return 'en';
     }
 
-    $page_id = get_queried_object_id();
+    // زبان برگه‌های معمولی که زیر برگه والد en قرار دارند.
+    if (is_page()) {
 
-    if (!$page_id) {
-        return 'fa';
-    }
+        $page_id = get_queried_object_id();
 
-    $page_ids = array_merge(
-        [$page_id],
-        get_post_ancestors($page_id)
-    );
+        if ($page_id) {
 
-    foreach ($page_ids as $current_page_id) {
+            $page_ids = array_merge(
+                [$page_id],
+                get_post_ancestors($page_id)
+            );
 
-        $slug = get_post_field('post_name', $current_page_id);
+            foreach ($page_ids as $current_page_id) {
 
-        if ($slug === 'en') {
-            return 'en';
+                $slug = get_post_field('post_name', $current_page_id);
+
+                if ($slug === 'en') {
+                    return 'en';
+                }
+            }
         }
     }
 
@@ -112,6 +116,29 @@ function clinic_website_get_language_switch_url($target_language = '') {
         $target_language = ($current_language === 'fa') ? 'en' : 'fa';
     }
 
+    // حفظ صفحه فعلی هنگام جابه‌جایی زبان در آرشیو پزشکان و خدمات
+    if (is_post_type_archive(['clinic_doctor', 'clinic_service'])) {
+        $post_type = get_query_var('post_type');
+
+        if (is_array($post_type)) {
+            $post_type = reset($post_type);
+        }
+
+        if (function_exists('clinic_website_get_post_type_archive_url')) {
+            return clinic_website_get_post_type_archive_url($post_type, $target_language);
+        }
+    }
+
+    // حفظ پروفایل پزشک یا جزئیات خدمت هنگام تغییر زبان
+    if (is_singular(['clinic_doctor', 'clinic_service'])) {
+        $post_id = get_queried_object_id();
+
+        if (function_exists('clinic_website_get_post_url')) {
+            return clinic_website_get_post_url($post_id, $target_language);
+        }
+    }
+
+    // صفحات عادی دارای شناسه ترجمه‌شده
     $page_id = get_queried_object_id();
 
     if ($page_id) {
