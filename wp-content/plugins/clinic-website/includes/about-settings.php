@@ -30,10 +30,19 @@ function clinic_website_sanitize_about_settings($input) {
         'history' => 'تاریخچه',
         'mission' => 'مأموریت و اهداف',
         'facilities' => 'امکانات و تجهیزات',
-        'infrastructure' => 'زیرساخت و فضای درمانی',
-        'insurance' => 'بیمه‌های طرف قرارداد',
+               'insurance' => 'بیمه‌های طرف قرارداد',
         'achievements' => 'دستاوردها و مزیت‌ها',
     ];
+    foreach ((array)($input['insurance_logos'] ?? []) as $insurance) {
+        if (!is_array($insurance)) continue;
+        $image_id = absint($insurance['image_id'] ?? 0);
+        $out['insurance_logos'][] = [
+            'name_fa' => sanitize_text_field($insurance['name_fa'] ?? ''),
+            'name_en' => sanitize_text_field($insurance['name_en'] ?? ''),
+            'image_id' => ($image_id && wp_attachment_is_image($image_id)) ? $image_id : 0,
+        ];
+    }
+
     foreach ($labels as $key => $label) {
         $s = $input['sections'][$key] ?? [];
         $out['sections'][$key] = [
@@ -52,10 +61,10 @@ add_action('admin_menu', function () {
 
 function clinic_website_render_about_settings() {
     if (!current_user_can('manage_options')) return;
-    $s = wp_parse_args(get_option('clinic_website_about_settings', []), ['map_image'=>0,'map_url'=>'','phones'=>[],'sections'=>[]]);
+    $s = wp_parse_args(get_option('clinic_website_about_settings', []), ['map_image'=>0,'map_url'=>'','phones'=>[],'sections'=>[],'insurance_logos'=>[]]);
     $labels = [
         'intro'=>'معرفی درمانگاه','history'=>'تاریخچه','mission'=>'مأموریت و اهداف',
-        'facilities'=>'امکانات و تجهیزات','infrastructure'=>'زیرساخت و فضای درمانی',
+        'facilities'=>'امکانات و تجهیزات',
         'insurance'=>'بیمه‌های طرف قرارداد','achievements'=>'دستاوردها و مزیت‌ها'
     ];
     $map_preview = $s['map_image'] ? wp_get_attachment_image_url($s['map_image'], 'large') : '';
@@ -81,6 +90,25 @@ function clinic_website_render_about_settings() {
           <?php endforeach; ?>
           </div>
           <button type="button" class="button" id="cw-about-add-phone">افزودن شماره تلفن</button>
+        </div>
+
+        <div class="cws-settings-panel">
+          <h2>لوگوهای بیمه‌های طرف قرارداد</h2>
+          <p>برای هر بیمه نام فارسی و انگلیسی و لوگوی مربعی آن را ثبت کنید. فقط مواردی را اضافه کنید که قرارداد فعال آن‌ها تأیید شده است.</p>
+          <div id="cw-about-insurances">
+          <?php foreach ((array)($s['insurance_logos'] ?? []) as $i=>$insurance): $logo_url = !empty($insurance['image_id']) ? wp_get_attachment_image_url($insurance['image_id'], 'thumbnail') : ''; ?>
+            <div class="cw-about-insurance-row">
+              <label>نام بیمه فارسی<input type="text" name="clinic_website_about_settings[insurance_logos][<?php echo esc_attr($i); ?>][name_fa]" value="<?php echo esc_attr($insurance['name_fa']??''); ?>" placeholder="نام بیمه"></label>
+              <label>نام بیمه انگلیسی<input dir="ltr" type="text" name="clinic_website_about_settings[insurance_logos][<?php echo esc_attr($i); ?>][name_en]" value="<?php echo esc_attr($insurance['name_en']??''); ?>" placeholder="Insurance name"></label>
+              <input type="hidden" class="cw-about-insurance-image-id" name="clinic_website_about_settings[insurance_logos][<?php echo esc_attr($i); ?>][image_id]" value="<?php echo esc_attr($insurance['image_id']??0); ?>">
+              <div class="cw-about-insurance-image"><?php if ($logo_url): ?><img src="<?php echo esc_url($logo_url); ?>" alt=""><?php else: ?><span>بدون لوگو</span><?php endif; ?></div>
+              <button type="button" class="button cw-about-select-insurance-image">انتخاب لوگو</button>
+              <button type="button" class="button cw-about-remove-insurance-image">حذف لوگو</button>
+              <button type="button" class="button cw-about-remove-insurance">حذف بیمه</button>
+            </div>
+          <?php endforeach; ?>
+          </div>
+          <button type="button" class="button" id="cw-about-add-insurance">افزودن بیمه</button>
         </div>
 
         <div class="cws-settings-panel">
