@@ -13,6 +13,9 @@ $lang = function_exists('clinic_website_get_current_language')
 $is_rtl = ($lang !== 'en');
 
 $doctor_id = get_the_ID();
+$doctor_name = function_exists('clinic_website_get_doctor_name')
+    ? clinic_website_get_doctor_name($doctor_id, $lang)
+    : get_the_title($doctor_id);
 
 // اطلاعات پزشک
 $license = get_post_meta($doctor_id, '_clinic_doctor_license', true);
@@ -133,7 +136,7 @@ if (!empty($service_ids)) {
                         <?php if (has_post_thumbnail()) : ?>
 
                             <?php the_post_thumbnail('large', [
-                                'alt' => get_the_title(),
+                                'alt' => $doctor_name,
                             ]); ?>
 
                         <?php else : ?>
@@ -155,7 +158,7 @@ if (!empty($service_ids)) {
                             ); ?>
                         </span>
 
-                        <h1><?php the_title(); ?></h1>
+                        <h1><?php echo esc_html($doctor_name); ?></h1>
 
                         <?php if ($specialties && !is_wp_error($specialties)) : ?>
 
@@ -164,7 +167,11 @@ if (!empty($service_ids)) {
                                 <?php foreach ($specialties as $specialty) : ?>
 
                                     <span class="cw-doctor-specialty">
-                                        <?php echo esc_html($specialty->name); ?>
+                                        <?php echo esc_html(
+                                            function_exists('clinic_website_get_specialty_name')
+                                                ? clinic_website_get_specialty_name($specialty, $lang)
+                                                : $specialty->name
+                                        ); ?>
                                     </span>
 
                                 <?php endforeach; ?>
