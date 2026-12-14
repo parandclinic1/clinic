@@ -10,7 +10,7 @@ $order = ['intro','history','mission','facilities','insurance','achievements'];
 $defaults = [
  'intro'=>['معرفی درمانگاه','About the Clinic'],'history'=>['تاریخچه','Our History'],
  'mission'=>['مأموریت و اهداف','Mission & Goals'],'facilities'=>['امکانات و تجهیزات','Facilities & Equipment'],
- 'infrastructure'=>['زیرساخت و فضای درمانی','Infrastructure'],'insurance'=>['بیمه‌های طرف قرارداد','Insurance'],
+ 'insurance'=>['بیمه‌های طرف قرارداد','Insurance'],
  'achievements'=>['دستاوردها و مزیت‌ها','Achievements']
 ];
 $phones = is_array($s['phones']??null) ? $s['phones'] : [];
