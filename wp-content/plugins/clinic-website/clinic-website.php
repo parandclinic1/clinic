@@ -72,6 +72,12 @@ function clinic_website_register_english_cpt_rewrite_rules()
         );
     }
 
+    $routes = [
+        'doctors' => 'clinic_doctor',
+        'clinic-services' => 'clinic_service',
+    ];
+
+    foreach ($routes as $slug => $post_type) {
         // صفحه‌بندی آرشیو انگلیسی
         add_rewrite_rule(
             '^en/' . $slug . '/page/([0-9]+)/?$',
