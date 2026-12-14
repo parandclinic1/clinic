@@ -91,3 +91,101 @@ function clinic_website_get_specialty_name($specialty, $language = null) {
 
     return $specialty->name;
 }
+
+
+/**
+ * دریافت آدرس آرشیو پزشکان یا خدمات در زبان موردنظر.
+ */
+function clinic_website_get_post_type_archive_url($post_type, $language = null) {
+
+    if ($language === null) {
+        $language = function_exists('clinic_website_get_current_language')
+            ? clinic_website_get_current_language()
+            : 'fa';
+    }
+
+    $archive_slugs = [
+        'clinic_doctor'  => 'doctors',
+        'clinic_service' => 'clinic-services',
+    ];
+
+    if (!isset($archive_slugs[$post_type])) {
+        return '';
+    }
+
+    if ($language === 'en') {
+        return home_url('/en/' . $archive_slugs[$post_type] . '/');
+    }
+
+    return get_post_type_archive_link($post_type);
+}
+
+/**
+ * دریافت آدرس پروفایل پزشک یا جزئیات خدمت در زبان موردنظر.
+ */
+function clinic_website_get_post_url($post_id, $language = null) {
+
+    $post = get_post($post_id);
+
+    if (!$post || !in_array($post->post_type, ['clinic_doctor', 'clinic_service'], true)) {
+        return '';
+    }
+
+    if ($language === null) {
+        $language = function_exists('clinic_website_get_current_language')
+            ? clinic_website_get_current_language()
+            : 'fa';
+    }
+
+    if ($language === 'en') {
+        $archive_slugs = [
+            'clinic_doctor'  => 'doctors',
+            'clinic_service' => 'clinic-services',
+        ];
+
+        return home_url(
+            '/en/' . $archive_slugs[$post->post_type] . '/' . $post->post_name . '/'
+        );
+    }
+
+    return get_permalink($post->ID);
+}
+
+/**
+ * تبدیل خودکار لینک‌های داخلی CPT به نسخه انگلیسی در صفحات انگلیسی.
+ */
+function clinic_website_filter_post_type_link($permalink, $post, $leavename, $sample) {
+
+    if (
+        is_admin() ||
+        !function_exists('clinic_website_is_english') ||
+        !clinic_website_is_english()
+    ) {
+        return $permalink;
+    }
+
+    if (in_array($post->post_type, ['clinic_doctor', 'clinic_service'], true)) {
+        return clinic_website_get_post_url($post->ID, 'en');
+    }
+
+    return $permalink;
+}
+add_filter('post_type_link', 'clinic_website_filter_post_type_link', 10, 4);
+
+/**
+ * تبدیل خودکار لینک آرشیو CPT به نسخه انگلیسی.
+ */
+function clinic_website_filter_post_type_archive_link($link, $post_type) {
+
+    if (
+        !is_admin() &&
+        function_exists('clinic_website_is_english') &&
+        clinic_website_is_english() &&
+        in_array($post_type, ['clinic_doctor', 'clinic_service'], true)
+    ) {
+        return clinic_website_get_post_type_archive_url($post_type, 'en');
+    }
+
+    return $link;
+}
+add_filter('post_type_archive_link', 'clinic_website_filter_post_type_archive_link', 10, 2);
