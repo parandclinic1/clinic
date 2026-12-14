@@ -163,3 +163,69 @@ function clinic_website_slider_scripts()
         true
     );
 }
+
+
+/**
+ * تشخیص صفحه برنامه پزشکان
+ */
+function clinic_website_is_schedules_page() {
+
+    if (!is_page()) {
+        return false;
+    }
+
+    $page = get_queried_object();
+
+    if (!$page) {
+        return false;
+    }
+
+    $schedule_titles = [
+        'برنامه پزشکان',
+        'برنامه پزشکان درمانگاه',
+        'Doctors Schedule',
+        'Doctor Schedule',
+    ];
+
+    return in_array($page->post_title, $schedule_titles, true)
+        || $page->post_name === 'schedules';
+}
+
+/**
+ * بارگذاری قالب اختصاصی برنامه پزشکان
+ */
+function clinic_website_schedules_template($template) {
+
+    if (!clinic_website_is_schedules_page()) {
+        return $template;
+    }
+
+    $custom_template = CLINIC_WEBSITE_PATH . 'frontend/templates/schedules.php';
+
+    if (file_exists($custom_template)) {
+        return $custom_template;
+    }
+
+    return $template;
+}
+
+add_filter('template_include', 'clinic_website_schedules_template', 99);
+
+/**
+ * بارگذاری استایل برنامه پزشکان
+ */
+function clinic_website_schedules_styles() {
+
+    if (!clinic_website_is_schedules_page()) {
+        return;
+    }
+
+    wp_enqueue_style(
+        'clinic-website-schedules',
+        CLINIC_WEBSITE_URL . 'frontend/css/schedules.css',
+        [],
+        CLINIC_WEBSITE_VERSION
+    );
+}
+
+add_action('wp_enqueue_scripts', 'clinic_website_schedules_styles');
