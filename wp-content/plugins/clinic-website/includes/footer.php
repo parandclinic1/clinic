@@ -49,24 +49,10 @@ if ( ! function_exists( 'clinic_website_render_footer' ) ) {
             $website = 'https://' . $website;
         }
 
-        // شبکه‌های اجتماعی همراه با لوگو
-        $socials = [
-            'eitaa' => [
-                'label'   => 'ایتا',
-                'url'     => $settings['footer_eitaa'] ?? '',
-                'logo_id' => absint( $settings['footer_eitaa_logo'] ?? 0 ),
-            ],
-            'rubika' => [
-                'label'   => 'روبیکا',
-                'url'     => $settings['footer_rubika'] ?? '',
-                'logo_id' => absint( $settings['footer_rubika_logo'] ?? 0 ),
-            ],
-            'bale' => [
-                'label'   => 'بله',
-                'url'     => $settings['footer_bale'] ?? '',
-                'logo_id' => absint( $settings['footer_bale_logo'] ?? 0 ),
-            ],
-        ];
+        // شبکه‌های اجتماعی از منبع مشترک تنظیمات عمومی سایت
+        $socials = function_exists( 'clinic_website_get_social_links' )
+            ? clinic_website_get_social_links()
+            : [];
 
         // لینک‌های سریع
         $links_key = $is_english ? 'footer_links_en' : 'footer_links_fa';
