@@ -44,7 +44,7 @@ function clinic_website_sanitize_about_settings($input) {
             'label_fa'=>$label_fa,
             'label_en'=>$label_en,
         ];
-        if (implode('', $item) !== '') $legacy_groups[$key]['extensions'][] = $item;
+        if ($item['extension'] !== '') $legacy_groups[$key]['extensions'][] = $item;
     }
     foreach ($legacy_groups as $group) $out['phones'][] = $group
 
@@ -84,7 +84,7 @@ add_action('admin_menu', function () {
 
 function clinic_website_render_about_settings() {
     if (!current_user_can('manage_options')) return;
-    $s = wp_parse_args(get_option('clinic_website_about_settings', []), ['map_image'=>0,'map_url'=>'','phones'=>[],'sections'=>[],'insurance_logos'=>[]]);
+    $s = clinic_website_sanitize_about_settings(get_option('clinic_website_about_settings', []));
     $labels = [
         'intro'=>'معرفی درمانگاه','history'=>'تاریخچه','mission'=>'مأموریت و اهداف',
         'facilities'=>'امکانات و تجهیزات',
