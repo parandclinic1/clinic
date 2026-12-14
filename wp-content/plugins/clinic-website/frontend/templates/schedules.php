@@ -76,7 +76,9 @@ if ($doctors_query->have_posts()) {
 
         if ($specialties && !is_wp_error($specialties)) {
             foreach ($specialties as $specialty) {
-                $specialty_names[] = $specialty->name;
+                $specialty_names[] = function_exists('clinic_website_get_specialty_name')
+                    ? clinic_website_get_specialty_name($specialty, $lang)
+                    : $specialty->name;
             }
         }
 
@@ -95,7 +97,9 @@ if ($doctors_query->have_posts()) {
             }
 
             $grouped_schedule[$day][$doctor_id]['id'] = $doctor_id;
-            $grouped_schedule[$day][$doctor_id]['name'] = get_the_title();
+            $grouped_schedule[$day][$doctor_id]['name'] = function_exists('clinic_website_get_doctor_name')
+                ? clinic_website_get_doctor_name($doctor_id, $lang)
+                : get_the_title();
             $grouped_schedule[$day][$doctor_id]['url'] = get_permalink();
             $grouped_schedule[$day][$doctor_id]['image'] = get_the_post_thumbnail_url(
                 $doctor_id,
