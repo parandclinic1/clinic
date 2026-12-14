@@ -37,6 +37,32 @@ function clinic_website_is_core_active() {
 
 
 /**
+ * دریافت فهرست یکپارچه شبکه‌های اجتماعی از تنظیمات عمومی سایت.
+ * این داده در فوتر و سایر صفحات، از جمله درباره ما، مشترک استفاده می‌شود.
+ */
+function clinic_website_get_social_links() {
+    $settings = clinic_website_get_settings();
+
+    return [
+        'eitaa' => [
+            'label' => 'ایتا',
+            'url' => $settings['footer_eitaa'] ?? '',
+            'logo_id' => absint($settings['footer_eitaa_logo'] ?? 0),
+        ],
+        'rubika' => [
+            'label' => 'روبیکا',
+            'url' => $settings['footer_rubika'] ?? '',
+            'logo_id' => absint($settings['footer_rubika_logo'] ?? 0),
+        ],
+        'bale' => [
+            'label' => 'بله',
+            'url' => $settings['footer_bale'] ?? '',
+            'logo_id' => absint($settings['footer_bale_logo'] ?? 0),
+        ],
+    ];
+}
+
+/**
  * دریافت نام پزشک متناسب با زبان فعلی؛ در نبود ترجمه، نام فارسی نمایش داده می‌شود.
  */
 function clinic_website_get_doctor_name($doctor_id = 0, $language = null) {
