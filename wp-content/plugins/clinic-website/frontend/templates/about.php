@@ -59,9 +59,30 @@ $map_link = $s['map_url']??'';
    <div class="cw-about-contact-grid">
     <div class="cw-about-contact-card"><h3><?php echo $en?'Phone Numbers':'تلفن‌های درمانگاه'; ?></h3>
      <?php if ($phones): ?><div class="cw-about-phone-list">
-      <?php foreach ($phones as $p): $number=trim($p['number']??''); if($number==='') continue; $label=$en?(($p['label_en']??'')?:($p['label_fa']??'')):($p['label_fa']??''); $tel=preg_replace('/[^0-9+]/','',$number); ?>
-       <div class="cw-about-phone"><span class="cw-about-phone-label"><?php echo esc_html($label); ?></span><a dir="ltr" href="<?php echo esc_attr('tel:'.$tel); ?>"><?php echo esc_html($number); ?></a>
-       <?php if(!empty($p['extension'])): ?><small><?php echo $en?'Ext.':'داخلی'; ?> <?php echo esc_html($p['extension']); ?></small><?php endif; ?></div>
+      <?php foreach ($phones as $p):
+        $number=trim($p['number']??''); if($number==='') continue;
+        $label=$en?(($p['label_en']??'')?:($p['label_fa']??'')):($p['label_fa']??'');
+        $tel=preg_replace('/[^0-9+]/','',$number);
+      ?>
+       <div class="cw-about-phone-group">
+        <div class="cw-about-phone-main">
+         <?php if($label!==''): ?><span class="cw-about-phone-label"><?php echo esc_html($label); ?></span><?php endif; ?>
+         <a dir="ltr" href="<?php echo esc_attr('tel:'.$tel); ?>"><?php echo esc_html($number); ?></a>
+        </div>
+        <?php if(!empty($p['extensions']) && is_array($p['extensions'])): ?>
+         <ul class="cw-about-extension-list">
+          <?php foreach($p['extensions'] as $extension):
+            $ext=trim($extension['extension']??'');
+            $ext_label=$en?(($extension['label_en']??'')?:($extension['label_fa']??'')):($extension['label_fa']??'');
+            if($ext==='' && $ext_label==='') continue;
+          ?>
+           <li><?php if($ext_label!==''): ?><span><?php echo esc_html($ext_label); ?></span><?php endif; ?>
+            <?php if($ext!==''): ?><strong><?php echo $en?'Ext.':'داخلی'; ?> <?php echo esc_html($ext); ?></strong><?php endif; ?>
+           </li>
+          <?php endforeach; ?>
+         </ul>
+        <?php endif; ?>
+       </div>
       <?php endforeach; ?>
      </div><?php endif; ?>
     </div>
