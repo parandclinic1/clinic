@@ -106,6 +106,12 @@ function clinic_core_doctor_meta_box_html($post) {
         true
     );
 
+    $name_en = get_post_meta(
+        $post->ID,
+        '_clinic_doctor_name_en',
+        true
+    );
+
     $status = get_post_meta(
         $post->ID,
         '_clinic_doctor_status',
@@ -154,6 +160,28 @@ function clinic_core_doctor_meta_box_html($post) {
                     class="regular-text"
                     dir="ltr"
                 >
+            </td>
+        </tr>
+
+        <tr>
+            <th>
+                <label for="clinic_doctor_name_en">
+                    نام انگلیسی پزشک
+                </label>
+            </th>
+            <td>
+                <input
+                    type="text"
+                    id="clinic_doctor_name_en"
+                    name="clinic_doctor_name_en"
+                    value="<?php echo esc_attr($name_en); ?>"
+                    class="regular-text"
+                    dir="ltr"
+                    placeholder="Dr. John Smith"
+                >
+                <p class="description">
+                    در نسخه انگلیسی سایت نمایش داده می‌شود.
+                </p>
             </td>
         </tr>
 
@@ -232,8 +260,9 @@ function clinic_core_save_doctor_meta($post_id) {
     }
 
     $fields = [
-        'clinic_doctor_license' => '_clinic_doctor_license',
-        'clinic_doctor_phone'   => '_clinic_doctor_phone',
+        'clinic_doctor_license'  => '_clinic_doctor_license',
+        'clinic_doctor_phone'    => '_clinic_doctor_phone',
+        'clinic_doctor_name_en'  => '_clinic_doctor_name_en',
     ];
 
     foreach ($fields as $input => $meta_key) {
