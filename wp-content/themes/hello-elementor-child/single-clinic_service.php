@@ -73,7 +73,7 @@ if (!empty($doctor_ids)) {
                     <?php echo esc_html($lang === 'en' ? 'CLINIC SERVICES' : 'درمانگاه ۲۰ رمضان'); ?>
                 </span>
 
-                <h1><?php the_title(); ?></h1>
+                <h1><?php echo esc_html(clinic_website_get_service_title($service_id, $lang)); ?></h1>
 
                 <p>
                     <?php echo esc_html(
@@ -119,7 +119,7 @@ if (!empty($doctor_ids)) {
                         </h2>
 
                         <div class="cw-service-detail-description">
-                            <?php the_content(); ?>
+                            <?php echo clinic_website_get_service_content($service_id, $lang); ?>
                         </div>
 
                         <?php
@@ -142,7 +142,7 @@ if (!empty($doctor_ids)) {
                                 <?php foreach ($categories as $category) : ?>
 
                                     <span class="cw-service-category">
-                                        <?php echo esc_html($category->name); ?>
+                                        <?php echo esc_html(clinic_website_get_service_category_name($category, $lang)); ?>
                                     </span>
 
                                 <?php endforeach; ?>
