@@ -18,3 +18,9 @@
 .cw-about-social-list{display:flex;flex-wrap:wrap;gap:12px}.cw-about-social-list a{display:inline-flex;align-items:center;gap:9px;padding:10px 15px;color:#244662;background:#f4f7fa;border:1px solid #e6edf3;border-radius:10px;text-decoration:none;font-size:13px;font-weight:700;transition:.2s}
 .cw-about-social-list a:hover{border-color:#c6a15b;transform:translateY(-2px)}.cw-about-social-logo{width:28px;height:28px;object-fit:contain}.cw-about-page[dir=ltr] .cw-about-phone{direction:ltr}
 @media(max-width:700px){.cw-about-hero{padding:55px 16px}.cw-about-content{padding:28px 0 48px}.cw-about-section{padding:22px 19px}.cw-about-section-heading h2{font-size:18px}.cw-about-section-text{font-size:14px}.cw-about-contact-grid{grid-template-columns:1fr}.cw-about-contact-card,.cw-about-social-card{padding:20px}.cw-about-phone{grid-template-columns:1fr auto;gap:5px 10px}.cw-about-phone-label{grid-column:1/-1}.cw-about-phone small{justify-self:end}}
+
+.cw-about-insurance-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:16px;margin:18px 0 26px}
+.cw-about-insurance-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-width:0;padding:16px 12px;background:#fff;border:1px solid #e6ebf1;border-radius:13px;text-align:center;box-shadow:0 4px 16px rgba(20,42,68,.035)}
+.cw-about-insurance-logo{display:block;width:92px;height:92px;object-fit:contain}
+.cw-about-insurance-item span{color:#40556b;font-size:13px;font-weight:700;line-height:1.7}
+@media(max-width:480px){.cw-about-insurance-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cw-about-insurance-item{padding:12px 8px}.cw-about-insurance-logo{width:76px;height:76px}}
