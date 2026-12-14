@@ -24,3 +24,13 @@
 .cw-about-insurance-logo{display:block;width:92px;height:92px;object-fit:contain}
 .cw-about-insurance-item span{color:#40556b;font-size:13px;font-weight:700;line-height:1.7}
 @media(max-width:480px){.cw-about-insurance-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cw-about-insurance-item{padding:12px 8px}.cw-about-insurance-logo{width:76px;height:76px}}
+
+.cw-about-phone-list{display:flex;flex-direction:column;gap:12px}
+.cw-about-phone-group{padding:14px 16px;background:#f7f9fc;border:1px solid #e7edf4;border-radius:11px}
+.cw-about-phone-main{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cw-about-phone-label{color:#64748b;font-size:13px;font-weight:700}
+.cw-about-phone-main>a{color:#173653;font-weight:800;text-decoration:none;direction:ltr}
+.cw-about-extension-list{list-style:none;margin:12px 0 0;padding:10px 0 0;border-top:1px solid #e5ebf2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
+.cw-about-extension-list li{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#536477;font-size:13px}
+.cw-about-extension-list strong{color:#bd9440;white-space:nowrap;font-size:12px}
+@media(max-width:480px){.cw-about-extension-list{grid-template-columns:1fr}}
