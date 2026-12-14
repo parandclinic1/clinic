@@ -62,17 +62,13 @@ $page_description = ($lang === 'en')
 
                                 <h2>
                                     <a href="<?php the_permalink(); ?>">
-                                        <?php the_title(); ?>
+                                        <?php echo esc_html(clinic_website_get_service_title(get_the_ID(), $lang)); ?>
                                     </a>
                                 </h2>
 
                                 <div class="cw-service-card-excerpt">
                                     <?php
-                                    if (has_excerpt()) {
-                                        the_excerpt();
-                                    } else {
-                                        echo esc_html(wp_trim_words(get_the_content(), 22));
-                                    }
+                                    echo esc_html(wp_trim_words(clinic_website_get_service_excerpt(get_the_ID(), $lang), 22));
                                     ?>
                                 </div>
 
