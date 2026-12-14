@@ -30,6 +30,7 @@ $clinic_website_files = [
     'includes/admin-menu.php',
     'includes/pages-manager.php',
     'includes/site-settings.php',
+    'includes/about-settings.php',
     'includes/theme-settings.php',
     'includes/header.php',
     'includes/footer.php',
@@ -139,6 +140,11 @@ function clinic_website_enqueue_frontend_styles()
         CLINIC_WEBSITE_VERSION
     );
 
+    // استایل صفحه درباره ما
+    if (function_exists('clinic_website_is_about_page') && clinic_website_is_about_page()) {
+        wp_enqueue_style('clinic-website-about', CLINIC_WEBSITE_URL . 'frontend/css/about.css', [], CLINIC_WEBSITE_VERSION);
+    }
+
     // استایل آرشیو خدمات
     if (is_post_type_archive('clinic_service')) {
         wp_enqueue_style(
@@ -217,6 +223,25 @@ function clinic_website_slider_scripts()
     );
 }
 add_action('wp_enqueue_scripts', 'clinic_website_slider_scripts');
+
+/** تشخیص صفحه درباره ما در هر دو زبان */
+function clinic_website_is_about_page()
+{
+    if (!is_page()) return false;
+    $page = get_queried_object();
+    if (!$page) return false;
+    return in_array($page->post_title, ['درباره ما', 'About Us', 'About'], true)
+        || in_array($page->post_name, ['about', 'about-us'], true);
+}
+
+/** بارگذاری قالب اختصاصی صفحه درباره ما */
+function clinic_website_about_template($template)
+{
+    if (!clinic_website_is_about_page()) return $template;
+    $custom = CLINIC_WEBSITE_PATH . 'frontend/templates/about.php';
+    return file_exists($custom) ? $custom : $template;
+}
+add_filter('template_include', 'clinic_website_about_template', 98);
 
 /**
  * تشخیص صفحه برنامه پزشکان
