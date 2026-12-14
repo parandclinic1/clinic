@@ -200,12 +200,12 @@ function clinic_website_get_post_url($post_id, $language = null) {
             : 'fa';
     }
 
-    if ($language === 'en') {
-        $archive_slugs = [
-            'clinic_doctor'  => 'doctors',
-            'clinic_service' => 'clinic-services',
-        ];
+    $archive_slugs = [
+        'clinic_doctor'  => 'doctors',
+        'clinic_service' => 'clinic-services',
+    ];
 
+    if ($language === 'en') {
         return home_url(
             '/en/' . $archive_slugs[$post->post_type] . '/' . $post->post_name . '/'
         );
