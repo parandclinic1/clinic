@@ -6,7 +6,7 @@ $en = $lang === 'en';
 $dir = $en ? 'ltr' : 'rtl';
 $s = get_option('clinic_website_about_settings', []);
 $sections = $s['sections'] ?? [];
-$order = ['intro','history','mission','facilities','infrastructure','insurance','achievements'];
+$order = ['intro','history','mission','facilities','insurance','achievements'];
 $defaults = [
  'intro'=>['معرفی درمانگاه','About the Clinic'],'history'=>['تاریخچه','Our History'],
  'mission'=>['مأموریت و اهداف','Mission & Goals'],'facilities'=>['امکانات و تجهیزات','Facilities & Equipment'],
@@ -39,6 +39,20 @@ $map_link = $s['map_url']??'';
     <div class="cw-about-section-heading"><span class="cw-about-section-mark"></span><h2><?php echo esc_html($title); ?></h2></div>
     <div class="cw-about-section-text"><?php echo wp_kses_post(wpautop($body)); ?></div>
    </section>
+   <?php if ($key === 'insurance' && !empty($s['insurance_logos']) && is_array($s['insurance_logos'])): ?>
+    <div class="cw-about-insurance-grid">
+     <?php foreach ($s['insurance_logos'] as $insurance):
+       $logo_id = absint($insurance['image_id'] ?? 0);
+       if (!$logo_id || !wp_attachment_is_image($logo_id)) continue;
+       $insurance_name = $en ? (($insurance['name_en'] ?? '') ?: ($insurance['name_fa'] ?? '')) : ($insurance['name_fa'] ?? '');
+     ?>
+      <div class="cw-about-insurance-item">
+       <?php echo wp_get_attachment_image($logo_id, 'medium', false, ['class'=>'cw-about-insurance-logo','alt'=>esc_attr($insurance_name)]); ?>
+       <?php if ($insurance_name !== ''): ?><span><?php echo esc_html($insurance_name); ?></span><?php endif; ?>
+      </div>
+     <?php endforeach; ?>
+    </div>
+   <?php endif; ?>
   <?php endforeach; ?>
   <section class="cw-about-contact">
    <div class="cw-about-contact-heading"><span class="cw-about-eyebrow"><?php echo $en?'GET IN TOUCH':'راه‌های ارتباطی'; ?></span><h2><?php echo $en?'Contact & Location':'تماس و موقعیت درمانگاه'; ?></h2></div>
