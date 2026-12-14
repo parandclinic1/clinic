@@ -26,7 +26,7 @@ $map_link = $s['map_url']??'';
  <section class="cw-about-hero"><div class="cw-about-container">
   <span class="cw-about-eyebrow"><?php echo $en?'SHAHID SOLEIMANI CLINIC':'درمانگاه ۲۰ رمضان'; ?></span>
   <h1><?php echo $en?'About Us':'درباره درمانگاه'; ?></h1>
-  <p><?php echo $en?'Learn more about our clinic, facilities and commitment to care.':'آشنایی با درمانگاه، امکانات و زیرساخت‌های ارائه خدمات سلامت'; ?></p>
+  <p><?php echo $en?'Learn more about our clinic, facilities and commitment to care.':'آشنایی با مجموعه، امکانات و رویکرد ما در ارائه خدمات سلامت'; ?></p>
  </div></section>
  <div class="cw-about-container cw-about-content">
   <?php foreach ($order as $key):
