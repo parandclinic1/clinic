@@ -80,19 +80,6 @@ function clinic_website_get_translated_page_id($page_id = 0) {
 function clinic_website_get_language_home_url($language = 'fa') {
 
     if ($language === 'en') {
-
-        $english_home = get_page_by_path('en/home', OBJECT, 'page');
-
-        if ($english_home && $english_home->post_status === 'publish') {
-            return get_permalink($english_home->ID);
-        }
-
-        $english_root = get_page_by_path('en', OBJECT, 'page');
-
-        if ($english_root) {
-            return get_permalink($english_root->ID);
-        }
-
         return home_url('/en/');
     }
 
