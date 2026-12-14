@@ -255,7 +255,7 @@ $services_query = new WP_Query([
 
                                     <?php
                                     the_post_thumbnail('medium_large', [
-                                        'alt' => get_the_title(),
+                                        'alt' => clinic_website_get_service_title(get_the_ID(), $lang),
                                     ]);
                                     ?>
 
@@ -263,7 +263,7 @@ $services_query = new WP_Query([
 
                                     <img
                                         src="<?php echo esc_url(home_url('/wp-content/uploads/2026/12/default.png')); ?>"
-                                        alt="<?php echo esc_attr(get_the_title()); ?>"
+                                        alt="<?php echo esc_attr(clinic_website_get_service_title(get_the_ID(), $lang)); ?>"
                                         loading="lazy">
 
                                 <?php endif; ?>
@@ -274,7 +274,7 @@ $services_query = new WP_Query([
 
                                 <h3>
                                     <a href="<?php the_permalink(); ?>">
-                                        <?php the_title(); ?>
+                                        <?php echo esc_html(clinic_website_get_service_title(get_the_ID(), $lang)); ?>
                                     </a>
                                 </h3>
 
@@ -282,7 +282,7 @@ $services_query = new WP_Query([
                                     <?php
                                     echo esc_html(
                                         wp_trim_words(
-                                            get_the_excerpt(),
+                                            clinic_website_get_service_excerpt(get_the_ID(), $lang),
                                             20,
                                             '...'
                                         )
