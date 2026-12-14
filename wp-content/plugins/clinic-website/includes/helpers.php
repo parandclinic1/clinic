@@ -93,6 +93,69 @@ function clinic_website_get_specialty_name($specialty, $language = null) {
 }
 
 
+
+/** Return translated service title, falling back to Persian. */
+function clinic_website_get_service_title($service_id=0,$language=null) {
+    $service_id=$service_id?absint($service_id):get_the_ID();
+    if (!$service_id) return '';
+    if ($language===null) $language=function_exists('clinic_website_get_current_language')?clinic_website_get_current_language():'fa';
+    if ($language==='en') {
+        $title=get_post_meta($service_id,'_clinic_service_title_en',true);
+        if ($title) return $title;
+    }
+    return get_the_title($service_id);
+}
+
+/** Return translated service excerpt, falling back to Persian. */
+function clinic_website_get_service_excerpt($service_id=0,$language=null) {
+    $service_id=$service_id?absint($service_id):get_the_ID();
+    if (!$service_id) return '';
+    if ($language===null) $language=function_exists('clinic_website_get_current_language')?clinic_website_get_current_language():'fa';
+    if ($language==='en') {
+        $excerpt=get_post_meta($service_id,'_clinic_service_excerpt_en',true);
+        if ($excerpt) return $excerpt;
+    }
+    $excerpt=get_post_field('post_excerpt',$service_id);
+    if ($excerpt) return $excerpt;
+    return wp_trim_words(wp_strip_all_tags(get_post_field('post_content',$service_id)),30);
+}
+
+/** Return translated service body, falling back to Persian. */
+function clinic_website_get_service_content($service_id=0,$language=null) {
+    $service_id=$service_id?absint($service_id):get_the_ID();
+    if (!$service_id) return '';
+    if ($language===null) $language=function_exists('clinic_website_get_current_language')?clinic_website_get_current_language():'fa';
+    if ($language==='en') {
+        $content=get_post_meta($service_id,'_clinic_service_content_en',true);
+        if ($content) return apply_filters('the_content',$content);
+    }
+    return apply_filters('the_content',get_post_field('post_content',$service_id));
+}
+
+/** Return translated service category name, falling back to Persian. */
+function clinic_website_get_service_category_name($category,$language=null) {
+    if (is_numeric($category)) $category=get_term(absint($category),'clinic_service_category');
+    if (!$category || is_wp_error($category)) return '';
+    if ($language===null) $language=function_exists('clinic_website_get_current_language')?clinic_website_get_current_language():'fa';
+    if ($language==='en') {
+        $name=get_term_meta($category->term_id,'_clinic_service_category_name_en',true);
+        if ($name) return $name;
+    }
+    return $category->name;
+}
+
+/** Return translated service category description, falling back to Persian. */
+function clinic_website_get_service_category_description($category,$language=null) {
+    if (is_numeric($category)) $category=get_term(absint($category),'clinic_service_category');
+    if (!$category || is_wp_error($category)) return '';
+    if ($language===null) $language=function_exists('clinic_website_get_current_language')?clinic_website_get_current_language():'fa';
+    if ($language==='en') {
+        $description=get_term_meta($category->term_id,'_clinic_service_category_description_en',true);
+        if ($description) return $description;
+    }
+    return $category->description;
+}
+
 /**
  * دریافت آدرس آرشیو پزشکان یا خدمات در زبان موردنظر.
  */
