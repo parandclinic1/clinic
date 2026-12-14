@@ -66,7 +66,12 @@ function clinic_website_register_english_cpt_rewrite_rules()
 
     if ($front_page_id) {
         add_rewrite_rule(
-            '^en/?
+            '^en/?$',
+            'index.php?page_id=' . $front_page_id . '&cw_lang=en',
+            'top'
+        );
+    }
+
         // صفحه‌بندی آرشیو انگلیسی
         add_rewrite_rule(
             '^en/' . $slug . '/page/([0-9]+)/?$',
