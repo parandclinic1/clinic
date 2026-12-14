@@ -105,6 +105,87 @@ add_action(
 );
 
 
+
+/*
+|--------------------------------------------------------------------------
+| English Service Fields
+|--------------------------------------------------------------------------
+*/
+function clinic_core_service_english_metabox() {
+    add_meta_box('clinic_service_english','اطلاعات انگلیسی خدمت','clinic_core_service_english_metabox_html','clinic_service','normal','high');
+}
+add_action('add_meta_boxes_clinic_service','clinic_core_service_english_metabox');
+
+function clinic_core_service_english_metabox_html($post) {
+    wp_nonce_field('clinic_service_english_save','clinic_service_english_nonce');
+    $title=get_post_meta($post->ID,'_clinic_service_title_en',true);
+    $excerpt=get_post_meta($post->ID,'_clinic_service_excerpt_en',true);
+    $content=get_post_meta($post->ID,'_clinic_service_content_en',true);
+    ?>
+    <p><label for="clinic_service_title_en"><strong>عنوان انگلیسی خدمت</strong></label>
+    <input type="text" id="clinic_service_title_en" name="clinic_service_title_en" value="<?php echo esc_attr($title); ?>" class="widefat" dir="ltr"></p>
+    <p><label for="clinic_service_excerpt_en"><strong>توضیحات کوتاه انگلیسی</strong></label>
+    <textarea id="clinic_service_excerpt_en" name="clinic_service_excerpt_en" rows="3" class="widefat" dir="ltr"><?php echo esc_textarea($excerpt); ?></textarea></p>
+    <p><label for="clinic_service_content_en"><strong>توضیحات کامل انگلیسی</strong></label>
+    <textarea id="clinic_service_content_en" name="clinic_service_content_en" rows="10" class="widefat" dir="ltr"><?php echo esc_textarea($content); ?></textarea>
+    <span class="description">برای قالب‌بندی متن می‌توانی از تگ‌های HTML مجاز استفاده کنی.</span></p>
+    <?php
+}
+function clinic_core_save_service_english_fields($post_id) {
+    if (!isset($_POST['clinic_service_english_nonce']) ||
+        !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['clinic_service_english_nonce'])),'clinic_service_english_save')) return;
+    if ((defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) || wp_is_post_revision($post_id) || !current_user_can('edit_post',$post_id)) return;
+
+    foreach ([
+        'clinic_service_title_en'=>'_clinic_service_title_en',
+        'clinic_service_excerpt_en'=>'_clinic_service_excerpt_en'
+    ] as $input=>$meta_key) {
+        if (isset($_POST[$input])) update_post_meta($post_id,$meta_key,sanitize_text_field(wp_unslash($_POST[$input])));
+    }
+    if (isset($_POST['clinic_service_content_en'])) {
+        update_post_meta($post_id,'_clinic_service_content_en',wp_kses_post(wp_unslash($_POST['clinic_service_content_en'])));
+    }
+}
+add_action('save_post_clinic_service','clinic_core_save_service_english_fields');
+
+/*
+|--------------------------------------------------------------------------
+| English Service Category Fields
+|--------------------------------------------------------------------------
+*/
+function clinic_core_service_category_add_english_fields() {
+    ?>
+    <div class="form-field"><label for="clinic_service_category_name_en">نام انگلیسی دسته‌بندی</label>
+    <input type="text" name="clinic_service_category_name_en" id="clinic_service_category_name_en" value="" dir="ltr"></div>
+    <div class="form-field"><label for="clinic_service_category_description_en">توضیحات انگلیسی دسته‌بندی</label>
+    <textarea name="clinic_service_category_description_en" id="clinic_service_category_description_en" rows="4" dir="ltr"></textarea></div>
+    <?php
+}
+add_action('clinic_service_category_add_form_fields','clinic_core_service_category_add_english_fields');
+
+function clinic_core_service_category_edit_english_fields($term) {
+    $name=get_term_meta($term->term_id,'_clinic_service_category_name_en',true);
+    $description=get_term_meta($term->term_id,'_clinic_service_category_description_en',true);
+    ?>
+    <tr class="form-field"><th scope="row"><label for="clinic_service_category_name_en">نام انگلیسی دسته‌بندی</label></th>
+    <td><input type="text" name="clinic_service_category_name_en" id="clinic_service_category_name_en" value="<?php echo esc_attr($name); ?>" dir="ltr"></td></tr>
+    <tr class="form-field"><th scope="row"><label for="clinic_service_category_description_en">توضیحات انگلیسی دسته‌بندی</label></th>
+    <td><textarea name="clinic_service_category_description_en" id="clinic_service_category_description_en" rows="4" dir="ltr"><?php echo esc_textarea($description); ?></textarea></td></tr>
+    <?php
+}
+add_action('clinic_service_category_edit_form_fields','clinic_core_service_category_edit_english_fields');
+
+function clinic_core_save_service_category_english_fields($term_id) {
+    if (isset($_POST['clinic_service_category_name_en'])) {
+        update_term_meta($term_id,'_clinic_service_category_name_en',sanitize_text_field(wp_unslash($_POST['clinic_service_category_name_en'])));
+    }
+    if (isset($_POST['clinic_service_category_description_en'])) {
+        update_term_meta($term_id,'_clinic_service_category_description_en',sanitize_textarea_field(wp_unslash($_POST['clinic_service_category_description_en'])));
+    }
+}
+add_action('created_clinic_service_category','clinic_core_save_service_category_english_fields');
+add_action('edited_clinic_service_category','clinic_core_save_service_category_english_fields');
+
 /*
 |--------------------------------------------------------------------------
 | Doctor Relationship Meta Box in Service
