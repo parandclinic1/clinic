@@ -51,7 +51,7 @@ function clinic_website_render_header()
 
         <!-- بخش اول: لوگو -->
         <div class="cw-header-brand">
-            <a href="<?php echo esc_url(home_url('/')); ?>"
+            <a href="<?php echo esc_url(clinic_website_get_language_home_url(clinic_website_is_english() ? 'en' : 'fa')); ?>"
                class="cw-header-logo"
                aria-label="<?php echo esc_attr($site_name); ?>">
 
