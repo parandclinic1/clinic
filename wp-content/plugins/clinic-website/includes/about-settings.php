@@ -14,16 +14,39 @@ function clinic_website_sanitize_about_settings($input) {
     $map = absint($input['map_image'] ?? 0);
     $out['map_image'] = ($map && wp_attachment_is_image($map)) ? $map : 0;
 
+    $legacy_groups = [];
     foreach ((array)($input['phones'] ?? []) as $phone) {
         if (!is_array($phone)) continue;
-        $row = [
-            'label_fa' => sanitize_text_field($phone['label_fa'] ?? ''),
-            'label_en' => sanitize_text_field($phone['label_en'] ?? ''),
-            'number' => sanitize_text_field($phone['number'] ?? ''),
-            'extension' => sanitize_text_field($phone['extension'] ?? ''),
+        $number = sanitize_text_field($phone['number'] ?? '');
+        $label_fa = sanitize_text_field($phone['label_fa'] ?? '');
+        $label_en = sanitize_text_field($phone['label_en'] ?? '');
+        if (isset($phone['extensions']) && is_array($phone['extensions'])) {
+            $group = ['label_fa'=>$label_fa, 'label_en'=>$label_en, 'number'=>$number, 'extensions'=>[]];
+            foreach ($phone['extensions'] as $extension) {
+                if (!is_array($extension)) continue;
+                $item = [
+                    'extension'=>sanitize_text_field($extension['extension'] ?? ''),
+                    'label_fa'=>sanitize_text_field($extension['label_fa'] ?? ''),
+                    'label_en'=>sanitize_text_field($extension['label_en'] ?? ''),
+                ];
+                if (implode('', $item) !== '') $group['extensions'][] = $item;
+            }
+            if ($number !== '' || $label_fa !== '' || $label_en !== '' || $group['extensions']) $out['phones'][] = $group;
+            continue;
+        }
+        // Merge legacy rows that share the same phone number.
+        $key = $number !== '' ? $number : 'legacy-' . count($legacy_groups);
+        if (!isset($legacy_groups[$key])) {
+            $legacy_groups[$key] = ['label_fa'=>$label_fa, 'label_en'=>$label_en, 'number'=>$number, 'extensions'=>[]];
+        }
+        $item = [
+            'extension'=>sanitize_text_field($phone['extension'] ?? ''),
+            'label_fa'=>$label_fa,
+            'label_en'=>$label_en,
         ];
-        if (implode('', $row) !== '') $out['phones'][] = $row;
+        if (implode('', $item) !== '') $legacy_groups[$key]['extensions'][] = $item;
     }
+    foreach ($legacy_groups as $group) $out['phones'][] = $group
 
     $labels = [
         'intro' => 'معرفی درمانگاه',
@@ -68,7 +91,7 @@ function clinic_website_render_about_settings() {
         'insurance'=>'بیمه‌های طرف قرارداد','achievements'=>'دستاوردها و مزیت‌ها'
     ];
     $map_preview = $s['map_image'] ? wp_get_attachment_image_url($s['map_image'], 'large') : '';
-    $phones = $s['phones'] ?: [['label_fa'=>'','label_en'=>'','number'=>'','extension'=>'']];
+    $phones = $s['phones'] ?: [['label_fa'=>'','label_en'=>'','number'=>'','extensions'=>[]]];
     ?>
     <div class="wrap clinic-website-settings" dir="rtl">
       <h1>تنظیم صفحه درباره ما</h1>
@@ -77,19 +100,33 @@ function clinic_website_render_about_settings() {
         <?php settings_fields('clinic_website_about_group'); ?>
         <div class="cws-settings-panel">
           <h2>تلفن‌های درمانگاه</h2>
-          <p>برای هر شماره عنوان، شماره تلفن و در صورت نیاز داخلی ثبت کنید.</p>
+          <p>هر شماره تلفن را فقط یک‌بار ثبت کنید و داخلی‌های مربوط به آن را در همان کادر اضافه کنید.</p>
           <div id="cw-about-phones">
           <?php foreach ($phones as $i=>$p): ?>
-            <div class="cw-about-phone-row">
-              <label>عنوان فارسی<input type="text" name="clinic_website_about_settings[phones][<?php echo esc_attr($i); ?>][label_fa]" value="<?php echo esc_attr($p['label_fa']??''); ?>" placeholder="پذیرش"></label>
-              <label>عنوان انگلیسی<input dir="ltr" type="text" name="clinic_website_about_settings[phones][<?php echo esc_attr($i); ?>][label_en]" value="<?php echo esc_attr($p['label_en']??''); ?>" placeholder="Reception"></label>
-              <label>شماره تلفن<input dir="ltr" type="text" name="clinic_website_about_settings[phones][<?php echo esc_attr($i); ?>][number]" value="<?php echo esc_attr($p['number']??''); ?>" placeholder="02191693053"></label>
-              <label>داخلی (اختیاری)<input dir="ltr" type="text" name="clinic_website_about_settings[phones][<?php echo esc_attr($i); ?>][extension]" value="<?php echo esc_attr($p['extension']??''); ?>" placeholder="4"></label>
-              <button type="button" class="button cw-about-remove-phone">حذف</button>
+            <div class="cw-about-phone-group" data-index="<?php echo esc_attr($i); ?>">
+              <div class="cw-about-phone-main">
+                <label>عنوان تلفن<input type="text" name="clinic_website_about_settings[phones][<?php echo esc_attr($i); ?>][label_fa]" value="<?php echo esc_attr($p['label_fa']??''); ?>" placeholder="تلفن گویای درمانگاه"></label>
+                <label>عنوان انگلیسی<input dir="ltr" type="text" name="clinic_website_about_settings[phones][<?php echo esc_attr($i); ?>][label_en]" value="<?php echo esc_attr($p['label_en']??''); ?>" placeholder="Clinic Phone"></label>
+                <label>شماره تلفن<input dir="ltr" type="text" name="clinic_website_about_settings[phones][<?php echo esc_attr($i); ?>][number]" value="<?php echo esc_attr($p['number']??''); ?>" placeholder="02191693053"></label>
+                <button type="button" class="button cw-about-remove-phone">حذف تلفن</button>
+              </div>
+              <div class="cw-about-extensions"><strong>داخلی‌های این شماره</strong>
+                <div class="cw-about-extension-list">
+                <?php foreach ((array)($p['extensions']??[]) as $x=>$extension): ?>
+                  <div class="cw-about-extension-row">
+                    <label>عنوان داخلی<input type="text" name="clinic_website_about_settings[phones][<?php echo esc_attr($i); ?>][extensions][<?php echo esc_attr($x); ?>][label_fa]" value="<?php echo esc_attr($extension['label_fa']??''); ?>" placeholder="پذیرش"></label>
+                    <label>عنوان انگلیسی<input dir="ltr" type="text" name="clinic_website_about_settings[phones][<?php echo esc_attr($i); ?>][extensions][<?php echo esc_attr($x); ?>][label_en]" value="<?php echo esc_attr($extension['label_en']??''); ?>" placeholder="Reception"></label>
+                    <label>شماره داخلی<input dir="ltr" type="text" name="clinic_website_about_settings[phones][<?php echo esc_attr($i); ?>][extensions][<?php echo esc_attr($x); ?>][extension]" value="<?php echo esc_attr($extension['extension']??''); ?>" placeholder="1"></label>
+                    <button type="button" class="button cw-about-remove-extension">حذف داخلی</button>
+                  </div>
+                <?php endforeach; ?>
+                </div>
+                <button type="button" class="button cw-about-add-extension">افزودن داخلی</button>
+              </div>
             </div>
           <?php endforeach; ?>
           </div>
-          <button type="button" class="button" id="cw-about-add-phone">افزودن شماره تلفن</button>
+          <button type="button" class="button button-primary" id="cw-about-add-phone">افزودن شماره تلفن</button>
         </div>
 
         <div class="cws-settings-panel">
