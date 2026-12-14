@@ -83,6 +83,10 @@ $doctors_query = new WP_Query([
                         <?php
                         $doctor_id = get_the_ID();
 
+                        $doctor_name = function_exists('clinic_website_get_doctor_name')
+                            ? clinic_website_get_doctor_name($doctor_id, $lang)
+                            : get_the_title($doctor_id);
+
                         $specialties = get_the_terms(
                             $doctor_id,
                             'doctor_specialty'
@@ -108,7 +112,7 @@ $doctors_query = new WP_Query([
                                 <?php if (has_post_thumbnail()) : ?>
 
                                     <?php the_post_thumbnail('large', [
-                                        'alt' => get_the_title(),
+                                        'alt' => $doctor_name,
                                     ]); ?>
 
                                 <?php else : ?>
@@ -126,7 +130,7 @@ $doctors_query = new WP_Query([
 
                                 <h2>
                                     <a href="<?php the_permalink(); ?>">
-                                        <?php the_title(); ?>
+                                        <?php echo esc_html($doctor_name); ?>
                                     </a>
                                 </h2>
 
@@ -137,7 +141,11 @@ $doctors_query = new WP_Query([
                                         <?php foreach ($specialties as $specialty) : ?>
 
                                             <span>
-                                                <?php echo esc_html($specialty->name); ?>
+                                                <?php echo esc_html(
+                                                    function_exists('clinic_website_get_specialty_name')
+                                                        ? clinic_website_get_specialty_name($specialty, $lang)
+                                                        : $specialty->name
+                                                ); ?>
                                             </span>
 
                                         <?php endforeach; ?>
