@@ -128,6 +128,27 @@ function clinic_website_flush_english_cpt_rewrite_rules()
 add_action('admin_init', 'clinic_website_flush_english_cpt_rewrite_rules');
 
 /**
+ * بارگذاری استایل اختصاصی داشبورد افزونه
+ */
+function clinic_website_enqueue_dashboard_styles($hook)
+{
+    if (
+        !isset($_GET['page']) ||
+        sanitize_key(wp_unslash($_GET['page'])) !== 'clinic-website'
+    ) {
+        return;
+    }
+
+    wp_enqueue_style(
+        'clinic-website-admin-dashboard',
+        CLINIC_WEBSITE_URL . 'admin/css/dashboard.css',
+        [],
+        CLINIC_WEBSITE_VERSION
+    );
+}
+add_action('admin_enqueue_scripts', 'clinic_website_enqueue_dashboard_styles');
+
+/**
  * بارگذاری استایل‌های بخش کاربری
  */
 function clinic_website_enqueue_frontend_styles()
