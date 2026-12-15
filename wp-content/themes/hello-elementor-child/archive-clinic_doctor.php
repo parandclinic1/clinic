@@ -104,7 +104,15 @@ $doctors_query = new WP_Query([
                             );
                         ?>
 
-                        <?php $doctor_search_text = $doctor_name . ' ' . (is_array($specialties) ? implode(' ', wp_list_pluck($specialties, 'name')) : ''); $doctor_specialty_ids = ($specialties && !is_wp_error($specialties)) ? wp_list_pluck($specialties, 'term_id') : []; ?>
+                        <?php $doctor_specialty_search_names = [];
+                        if ($specialties && !is_wp_error($specialties)) {
+                            foreach ($specialties as $specialty_item) {
+                                $doctor_specialty_search_names[] = function_exists('clinic_website_get_specialty_name')
+                                    ? clinic_website_get_specialty_name($specialty_item, $lang)
+                                    : $specialty_item->name;
+                            }
+                        }
+                        $doctor_search_text = $doctor_name . ' ' . implode(' ', $doctor_specialty_search_names); $doctor_specialty_ids = ($specialties && !is_wp_error($specialties)) ? wp_list_pluck($specialties, 'term_id') : []; ?>
                         <article class="cw-doctor-card" data-filter-item data-search-text="<?php echo esc_attr($doctor_search_text); ?>" data-category-ids="<?php echo esc_attr(implode(',', array_map('absint', $doctor_specialty_ids))); ?>">
 
                             <!-- تصویر پزشک -->
