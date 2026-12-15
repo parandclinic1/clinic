@@ -353,3 +353,32 @@ body {
         min-height: 0;
     }
 }
+
+/* Final desktop fixed-header positioning override */
+html body .cw-site-header {
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    left: 0 !important;
+    bottom: auto !important;
+    margin: 0 !important;
+    transform: none !important;
+    z-index: 99999 !important;
+    width: 100% !important;
+    overflow: visible !important;
+}
+
+html body.admin-bar .cw-site-header {
+    top: 32px !important;
+}
+
+html body .cw-site-header .cw-header-container {
+    min-height: 86px;
+    box-sizing: border-box;
+}
+
+@media (max-width: 782px) {
+    html body.admin-bar .cw-site-header {
+        top: 46px !important;
+    }
+}
