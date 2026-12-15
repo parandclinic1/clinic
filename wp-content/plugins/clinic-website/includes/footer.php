@@ -51,8 +51,6 @@ if ( ! function_exists( 'clinic_website_render_footer' ) ) {
         // لوگوی فوتر
         $logo_id = absint( $settings['footer_logo'] ?? 0 );
 
-        // لینک تلفن
-        $phone_link = preg_replace( '/[^0-9+]/', '', $phone );
 
         // شبکه‌های اجتماعی از منبع مشترک تنظیمات عمومی سایت
         $socials = function_exists( 'clinic_website_get_social_links' )
