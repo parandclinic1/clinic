@@ -70,13 +70,17 @@ $doctors_query = new WP_Query([
         </div>
     </section>
 
-    <!-- فهرست پزشکان -->
+    <?php $doctor_specialty_terms = get_terms(['taxonomy' => 'doctor_specialty', 'hide_empty' => true]); ?>
     <section class="cw-doctors-archive-content">
         <div class="cw-doctors-archive-inner">
 
+            <div class="cw-archive-filters">
+                <label class="cw-archive-search-label"><span><?php echo esc_html($lang === 'en' ? 'Search doctors' : 'جست‌وجوی پزشک'); ?></span><input type="search" class="cw-archive-search" data-filter-search="doctor" placeholder="<?php echo esc_attr($lang === 'en' ? 'Doctor name or specialty...' : 'نام پزشک یا تخصص را وارد کنید...'); ?>" autocomplete="off"></label>
+                <label class="cw-archive-select-label"><span><?php echo esc_html($lang === 'en' ? 'Specialty' : 'تخصص'); ?></span><select class="cw-archive-select" data-filter-category="doctor"><option value=""><?php echo esc_html($lang === 'en' ? 'All specialties' : 'همه تخصص‌ها'); ?></option><?php if (!is_wp_error($doctor_specialty_terms) && !empty($doctor_specialty_terms)) : foreach ($doctor_specialty_terms as $term) : ?><option value="<?php echo esc_attr($term->term_id); ?>"><?php echo esc_html(function_exists('clinic_website_get_specialty_name') ? clinic_website_get_specialty_name($term, $lang) : $term->name); ?></option><?php endforeach; endif; ?></select></label>
+                <button type="button" class="cw-archive-reset" data-filter-reset="doctor"><?php echo esc_html($lang === 'en' ? 'Clear filters' : 'پاک کردن فیلترها'); ?></button><span class="cw-archive-count" data-filter-count="doctor" aria-live="polite"></span>
+            </div>
             <?php if ($doctors_query->have_posts()) : ?>
-
-                <div class="cw-doctors-grid">
+                <div class="cw-doctors-grid" data-filter-grid="doctor">
 
                     <?php while ($doctors_query->have_posts()) : $doctors_query->the_post(); ?>
 
@@ -100,7 +104,8 @@ $doctors_query = new WP_Query([
                             );
                         ?>
 
-                        <article class="cw-doctor-card">
+                        <?php $doctor_search_text = $doctor_name . ' ' . (is_array($specialties) ? implode(' ', wp_list_pluck($specialties, 'name')) : ''); $doctor_specialty_ids = ($specialties && !is_wp_error($specialties)) ? wp_list_pluck($specialties, 'term_id') : []; ?>
+                        <article class="cw-doctor-card" data-filter-item data-search-text="<?php echo esc_attr($doctor_search_text); ?>" data-category-ids="<?php echo esc_attr(implode(',', array_map('absint', $doctor_specialty_ids))); ?>">
 
                             <!-- تصویر پزشک -->
                             <a
@@ -183,30 +188,6 @@ $doctors_query = new WP_Query([
 
                 </div>
 
-                <!-- صفحه‌بندی -->
-                <?php if ($doctors_query->max_num_pages > 1) : ?>
-
-                    <div class="cw-doctors-pagination">
-
-                        <?php
-                        echo paginate_links([
-                            'base'      => str_replace(
-                                999999999,
-                                '%#%',
-                                esc_url(get_pagenum_link(999999999))
-                            ),
-                            'format'    => '?paged=%#%',
-                            'current'   => $paged,
-                            'total'     => $doctors_query->max_num_pages,
-                            'mid_size'  => 2,
-                            'prev_text' => $lang === 'en' ? 'Previous' : 'قبلی',
-                            'next_text' => $lang === 'en' ? 'Next' : 'بعدی',
-                        ]);
-                        ?>
-
-                    </div>
-
-                <?php endif; ?>
 
             <?php else : ?>
 
@@ -236,6 +217,16 @@ $doctors_query = new WP_Query([
     </section>
 
 </main>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+ const root=document.querySelector('.cw-doctors-archive'); if(!root)return;
+ const search=root.querySelector('[data-filter-search="doctor"]'), select=root.querySelector('[data-filter-category="doctor"]'), reset=root.querySelector('[data-filter-reset="doctor"]'), count=root.querySelector('[data-filter-count="doctor"]'), grid=root.querySelector('[data-filter-grid="doctor"]');
+ const cards=Array.from(grid.querySelectorAll('[data-filter-item]'));
+ const emptyText=<?php echo wp_json_encode($lang === 'en' ? 'No doctors match your filters.' : 'پزشکی با این مشخصات پیدا نشد.'); ?>;
+ function apply(){const term=(search.value||'').trim().toLocaleLowerCase(), category=select.value;let visible=0;cards.forEach(card=>{const text=(card.dataset.searchText||'').toLocaleLowerCase(), ids=(card.dataset.categoryIds||'').split(',');const ok=(!term||text.includes(term))&&(!category||ids.includes(category));card.hidden=!ok;if(ok)visible++;});count.textContent=visible+' / '+cards.length;let empty=root.querySelector('.cw-filter-empty');if(!visible&&cards.length){if(!empty){empty=document.createElement('p');empty.className='cw-filter-empty';grid.after(empty);}empty.textContent=emptyText;}else if(empty)empty.remove();}
+ search.addEventListener('input',apply);select.addEventListener('change',apply);reset.addEventListener('click',()=>{search.value='';select.value='';apply();});apply();
+});
+</script>
 
 <?php
 wp_reset_postdata();
