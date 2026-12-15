@@ -1,0 +1,307 @@
+/* Clinic Website - Admin Dashboard */
+.cws-dashboard {
+    --cws-navy: #142B49;
+    --cws-gold: #C6A15B;
+    --cws-ink: #26364a;
+    --cws-muted: #718096;
+    --cws-border: #e5eaf0;
+    --cws-surface: #ffffff;
+    max-width: 1180px;
+    margin: 26px 20px 30px 0;
+    color: var(--cws-ink);
+    font-family: inherit;
+}
+
+.cws-dashboard * {
+    box-sizing: border-box;
+}
+
+.cws-dashboard-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 205px;
+    padding: 34px 40px;
+    overflow: hidden;
+    color: #fff;
+    background: linear-gradient(115deg, #10243d 0%, #193a5e 68%, #24496b 100%);
+    border: 1px solid rgba(198, 161, 91, .35);
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(20, 43, 73, .10);
+}
+
+.cws-dashboard-hero::before,
+.cws-dashboard-hero::after {
+    position: absolute;
+    content: "";
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.cws-dashboard-hero::before {
+    width: 310px;
+    height: 310px;
+    left: 80px;
+    top: -190px;
+}
+
+.cws-dashboard-hero::after {
+    width: 230px;
+    height: 230px;
+    left: 145px;
+    bottom: -180px;
+}
+
+.cws-dashboard-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+}
+
+.cws-dashboard-eyebrow {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #e0c58f;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    direction: ltr;
+}
+
+.cws-dashboard-hero h1 {
+    margin: 0 0 12px;
+    color: #fff;
+    font-size: 26px;
+    line-height: 1.5;
+    font-weight: 700;
+}
+
+.cws-dashboard-hero p {
+    margin: 0;
+    color: rgba(255,255,255,.78);
+    font-size: 14px;
+    line-height: 2;
+}
+
+.cws-dashboard-hero-icon {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: 0 0 104px;
+    width: 104px;
+    height: 104px;
+    align-items: center;
+    justify-content: center;
+    color: #e2c58b;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(226,197,139,.35);
+    border-radius: 28px;
+}
+
+.cws-dashboard-hero-icon .dashicons {
+    width: 48px;
+    height: 48px;
+    font-size: 48px;
+}
+
+.cws-dashboard-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin: 34px 2px 18px;
+}
+
+.cws-dashboard-section-heading h2 {
+    margin: 0 0 6px;
+    color: var(--cws-navy);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.cws-dashboard-section-heading p {
+    margin: 0;
+    color: var(--cws-muted);
+    font-size: 13px;
+}
+
+.cws-dashboard-section-mark {
+    width: 46px;
+    height: 4px;
+    flex: 0 0 46px;
+    background: var(--cws-gold);
+    border-radius: 10px;
+}
+
+.cws-dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.cws-dashboard-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 265px;
+    padding: 25px 27px 22px;
+    background: var(--cws-surface);
+    border: 1px solid var(--cws-border);
+    border-radius: 15px;
+    box-shadow: 0 3px 12px rgba(20, 43, 73, .035);
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.cws-dashboard-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(198,161,91,.65);
+    box-shadow: 0 12px 26px rgba(20, 43, 73, .09);
+}
+
+.cws-dashboard-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 19px;
+}
+
+.cws-dashboard-card-icon {
+    display: flex;
+    width: 54px;
+    height: 54px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+}
+
+.cws-dashboard-card-icon .dashicons {
+    width: 27px;
+    height: 27px;
+    font-size: 27px;
+}
+
+.cws-icon-pages {
+    color: #24496b;
+    background: #edf3f9;
+}
+
+.cws-icon-settings {
+    color: #9a7639;
+    background: #faf4e9;
+}
+
+.cws-dashboard-card-index {
+    color: #c3cbd5;
+    font-size: 13px;
+    font-weight: 700;
+    direction: ltr;
+}
+
+.cws-dashboard-card h3 {
+    margin: 0 0 9px;
+    color: var(--cws-navy);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.cws-dashboard-card p {
+    flex: 1;
+    margin: 0 0 22px;
+    color: var(--cws-muted);
+    font-size: 13px;
+    line-height: 2;
+}
+
+.cws-dashboard-card-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 15px;
+    color: var(--cws-navy);
+    border-top: 1px solid #edf0f4;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.cws-dashboard-card-link:hover,
+.cws-dashboard-card-link:focus {
+    color: #a47d3e;
+    text-decoration: none;
+}
+
+.cws-dashboard-card-link .dashicons {
+    font-size: 18px;
+}
+
+.cws-dashboard-footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+    padding: 14px 17px;
+    color: #7b8795;
+    background: #f8fafc;
+    border: 1px solid #e9eef3;
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+.cws-dashboard-footer .dashicons {
+    color: var(--cws-gold);
+    font-size: 17px;
+}
+
+@media (max-width: 782px) {
+    .cws-dashboard {
+        margin-right: 10px;
+    }
+
+    .cws-dashboard-hero {
+        min-height: 180px;
+        padding: 26px;
+    }
+
+    .cws-dashboard-hero-icon {
+        flex-basis: 76px;
+        width: 76px;
+        height: 76px;
+        border-radius: 22px;
+    }
+
+    .cws-dashboard-hero-icon .dashicons {
+        font-size: 38px;
+    }
+}
+
+@media (max-width: 600px) {
+    .cws-dashboard {
+        margin-left: 10px;
+    }
+
+    .cws-dashboard-hero {
+        padding: 23px 20px;
+    }
+
+    .cws-dashboard-hero h1 {
+        font-size: 21px;
+    }
+
+    .cws-dashboard-hero-icon {
+        display: none;
+    }
+
+    .cws-dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .cws-dashboard-card {
+        min-height: 245px;
+        padding: 21px;
+    }
+}
