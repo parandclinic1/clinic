@@ -46,7 +46,7 @@ function clinic_website_sanitize_about_settings($input) {
         ];
         if ($item['extension'] !== '') $legacy_groups[$key]['extensions'][] = $item;
     }
-    foreach ($legacy_groups as $group) $out['phones'][] = $group
+    foreach ($legacy_groups as $group) $out['phones'][] = $group;
 
     $labels = [
         'intro' => 'معرفی درمانگاه',
