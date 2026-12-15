@@ -27,10 +27,9 @@ function clinic_website_register_settings()
 
 function clinic_website_sanitize_settings($input)
 {
-
-    if (!is_array($input)) {
-        $input = [];
-    }
+    $existing = get_option('clinic_website_settings', []);
+    $input = is_array($input) ? $input : [];
+    $input = array_replace_recursive(is_array($existing) ? $existing : [], $input);
 
     $output = [];
 
@@ -158,7 +157,7 @@ function clinic_website_sanitize_settings($input)
 /**
  * نمایش صفحه تنظیمات عمومی
  */
-function clinic_website_render_general_settings()
+function clinic_website_render_general_settings($section = 'logos')
 {
 
     if (!current_user_can('manage_options')) {
@@ -237,6 +236,7 @@ function clinic_website_render_general_settings()
 
             <div class="cws-settings-panel">
 
+                <?php if ($section === 'logos') : ?>
                 <h2>لوگوهای وب‌سایت</h2>
 
                 <?php
@@ -258,6 +258,9 @@ function clinic_website_render_general_settings()
 
                 <hr>
 
+                <?php endif; ?>
+
+                <?php if ($section === 'footer') : ?>
                 <h2>مدیریت فوتر وب‌سایت</h2>
 
                 <p>اطلاعات فوتر را برای هر زبان به‌صورت مستقل تنظیم کنید.</p>
@@ -339,7 +342,10 @@ function clinic_website_render_general_settings()
 
                 <hr>
 
-                <h3>۳. شبکه‌های اجتماعی درمانگاه</h3>
+                <?php endif; ?>
+
+                <?php if ($section === 'social') : ?>
+                <h2>شبکه‌های اجتماعی درمانگاه</h2>
 
                 <p>برای هر شبکه، لوگو و لینک اختصاصی را انتخاب کنید.</p>
 
@@ -421,6 +427,9 @@ function clinic_website_render_general_settings()
 
                 <hr>
 
+                <?php endif; ?>
+
+                <?php if ($section === 'footer') : ?>
                 <h3>۴. لینک‌های سریع فارسی</h3>
 
                 <?php
@@ -530,6 +539,9 @@ function clinic_website_render_general_settings()
 
                 <hr>
 
+                <?php endif; ?>
+
+                <?php if ($section === 'theme') : ?>
                 <h2>فونت‌های وب‌سایت</h2>
 
                 <table class="form-table">
@@ -595,6 +607,8 @@ function clinic_website_render_general_settings()
                     </tr>
 
                 </table>
+
+                <?php endif; ?>
 
                 <?php submit_button('ذخیره تنظیمات'); ?>
 
@@ -668,7 +682,7 @@ function clinic_website_settings_assets($hook)
     // فقط در صفحه تنظیمات عمومی اجرا شود
     if (
         !isset($_GET['page']) ||
-        sanitize_key(wp_unslash($_GET['page'])) !== 'clinic-website-settings' || (isset($_GET['section']) && sanitize_key(wp_unslash($_GET['section'])) !== 'general')
+        sanitize_key(wp_unslash($_GET['page'])) !== 'clinic-website-settings' || !in_array(isset($_GET['section']) ? sanitize_key(wp_unslash($_GET['section'])) : 'logos', ['logos', 'social', 'footer', 'theme'], true)
     ) {
         return;
     }
