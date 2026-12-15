@@ -31,17 +31,8 @@ function clinic_website_register_admin_menu() {
 
     add_submenu_page(
         'clinic-website',
-        'مدیریت صفحه اصلی',
-        'مدیریت صفحه اصلی',
-        'manage_options',
-        'clinic-website-home',
-        'clinic_website_render_home_settings'
-    );
-
-    add_submenu_page(
-        'clinic-website',
-        'تنظیمات عمومی',
-        'تنظیمات عمومی',
+        'تنظیمات وب‌سایت',
+        'تنظیمات وب‌سایت',
         'manage_options',
         'clinic-website-settings',
         'clinic_website_render_settings'
@@ -83,30 +74,15 @@ function clinic_website_render_dashboard() {
 
             <article class="cws-dashboard-card">
                 <div class="cws-dashboard-card-top">
-                    <div class="cws-dashboard-card-icon cws-icon-pages">
-                        <span class="dashicons dashicons-admin-page"></span>
+                    <div class="cws-dashboard-card-icon cws-icon-settings">
+                        <span class="dashicons dashicons-admin-settings"></span>
                     </div>
                     <span class="cws-dashboard-card-index">01</span>
                 </div>
-                <h3>مدیریت صفحه اصلی</h3>
-                <p>مدیریت بنرها، اسلایدر و محتوای فارسی و انگلیسی صفحه اصلی.</p>
-                <a class="cws-dashboard-card-link" href="<?php echo esc_url(admin_url('admin.php?page=clinic-website-home')); ?>">
-                    <span>ورود به مدیریت صفحه اصلی</span>
-                    <span class="dashicons dashicons-arrow-left-alt2" aria-hidden="true"></span>
-                </a>
-            </article>
-
-            <article class="cws-dashboard-card">
-                <div class="cws-dashboard-card-top">
-                    <div class="cws-dashboard-card-icon cws-icon-settings">
-                        <span class="dashicons dashicons-admin-appearance"></span>
-                    </div>
-                    <span class="cws-dashboard-card-index">02</span>
-                </div>
-                <h3>تنظیمات عمومی</h3>
-                <p>مدیریت لوگوهای هدر و فوتر، فونت‌ها، رنگ‌بندی وب‌سایت، اطلاعات تماس و شبکه‌های اجتماعی.</p>
+                <h3>تنظیمات وب‌سایت</h3>
+                <p>مدیریت صفحه اصلی، بنرها، اسلایدر، لوگوها، فونت‌ها، رنگ‌بندی و اطلاعات عمومی وب‌سایت.</p>
                 <a class="cws-dashboard-card-link" href="<?php echo esc_url(admin_url('admin.php?page=clinic-website-settings')); ?>">
-                    <span>ورود به تنظیمات عمومی</span>
+                    <span>ورود به تنظیمات وب‌سایت</span>
                     <span class="dashicons dashicons-arrow-left-alt2" aria-hidden="true"></span>
                 </a>
             </article>
@@ -126,5 +102,41 @@ function clinic_website_render_dashboard() {
  * صفحه تنظیمات عمومی
  */
 function clinic_website_render_settings() {
-    clinic_website_render_general_settings();
+    if (!current_user_can('manage_options')) {
+        return;
+    }
+
+    $section = isset($_GET['section'])
+        ? sanitize_key(wp_unslash($_GET['section']))
+        : 'home';
+
+    if (!in_array($section, ['home', 'general'], true)) {
+        $section = 'home';
+    }
+
+    $home_url = add_query_arg(
+        ['page' => 'clinic-website-settings', 'section' => 'home'],
+        admin_url('admin.php')
+    );
+
+    $general_url = add_query_arg(
+        ['page' => 'clinic-website-settings', 'section' => 'general'],
+        admin_url('admin.php')
+    );
+    ?>
+    <div class="wrap" dir="rtl">
+        <h1>تنظیمات وب‌سایت</h1>
+        <p>تنظیمات در دو بخش مستقل دسته‌بندی شده‌اند تا دسترسی و ویرایش آن‌ها ساده‌تر باشد.</p>
+        <nav class="nav-tab-wrapper" aria-label="بخش‌های تنظیمات وب‌سایت">
+            <a href="<?php echo esc_url($home_url); ?>" class="nav-tab <?php echo $section === 'home' ? 'nav-tab-active' : ''; ?>">صفحه اصلی</a>
+            <a href="<?php echo esc_url($general_url); ?>" class="nav-tab <?php echo $section === 'general' ? 'nav-tab-active' : ''; ?>">تنظیمات عمومی</a>
+        </nav>
+    </div>
+    <?php
+
+    if ($section === 'general') {
+        clinic_website_render_general_settings();
+    } else {
+        clinic_website_render_home_settings();
+    }
 }
