@@ -57,12 +57,11 @@ if ( ! function_exists( 'clinic_website_render_footer' ) ) {
             ? clinic_website_get_social_links()
             : [];
 
-        // لینک‌های سریع
+        // لینک‌های سریع مستقل برای هر زبان
         $links_key = $is_english ? 'footer_links_en' : 'footer_links_fa';
-        $page_ids = $settings[ $links_key ] ?? [];
-
-        if ( ! is_array( $page_ids ) ) {
-            $page_ids = [];
+        $quick_links = $settings[$links_key] ?? [];
+        if (!is_array($quick_links)) {
+            $quick_links = [];
         }
 
         $direction = $is_english ? 'ltr' : 'rtl';
@@ -107,32 +106,22 @@ if ( ! function_exists( 'clinic_website_render_footer' ) ) {
                     </div>
 
                     <!-- لینک‌های سریع -->
-                    <?php if ( ! empty( $page_ids ) ) : ?>
+                    <?php if ( ! empty( $quick_links ) ) : ?>
                         <div class="cw-footer-links">
-
                             <h3 class="cw-footer-heading">
                                 <?php echo $is_english ? 'Quick Links' : 'دسترسی سریع'; ?>
                             </h3>
-
                             <ul>
-                                <?php foreach ( $page_ids as $page_id ) :
-
-                                    $page_id = absint( $page_id );
-
-                                    if ( ! $page_id || get_post_status( $page_id ) !== 'publish' ) {
+                                <?php foreach ( $quick_links as $quick_link ) :
+                                    $link_label = sanitize_text_field($quick_link['label'] ?? '');
+                                    $link_url = esc_url($quick_link['url'] ?? '');
+                                    if (!$link_label || !$link_url) {
                                         continue;
                                     }
                                     ?>
-
-                                    <li>
-                                        <a href="<?php echo esc_url( get_permalink( $page_id ) ); ?>">
-                                            <?php echo esc_html( get_the_title( $page_id ) ); ?>
-                                        </a>
-                                    </li>
-
+                                    <li><a href="<?php echo $link_url; ?>"><?php echo esc_html($link_label); ?></a></li>
                                 <?php endforeach; ?>
                             </ul>
-
                         </div>
                     <?php endif; ?>
 
