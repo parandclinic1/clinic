@@ -82,13 +82,26 @@ function clinic_website_render_pages()
     $managed_pages = clinic_website_get_managed_pages();
 
 ?>
-    <div class="wrap" dir="rtl">
+    <div class="wrap cwm-pages-admin" dir="rtl">
 
-        <h1>مدیریت صفحات وب‌سایت</h1>
+        <header class="cwm-pages-hero">
+            <div class="cwm-pages-hero-copy">
+                <span class="cwm-pages-eyebrow">CONTENT MANAGEMENT</span>
+                <h1>مدیریت صفحات وب‌سایت</h1>
+                <p>وضعیت صفحات اصلی وب‌سایت را بررسی کنید و نسخه فارسی یا انگلیسی هر صفحه را ویرایش کنید.</p>
+            </div>
+            <div class="cwm-pages-hero-icon" aria-hidden="true">
+                <span class="dashicons dashicons-admin-page"></span>
+            </div>
+        </header>
 
-        <p>
-            از این بخش می‌توانید صفحات اصلی وب‌سایت درمانگاه را مدیریت کنید.
-        </p>
+        <div class="cwm-pages-section-heading">
+            <div>
+                <h2>صفحات اصلی درمانگاه</h2>
+                <p>برای هر صفحه، وضعیت انتشار دو زبان و دسترسی ویرایش نمایش داده شده است.</p>
+            </div>
+            <span class="cwm-pages-count"><?php echo esc_html(count($managed_pages)); ?> صفحه</span>
+        </div>
 
         <div class="cwm-pages-grid">
 
