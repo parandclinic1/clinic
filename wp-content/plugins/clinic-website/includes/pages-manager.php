@@ -6,7 +6,7 @@ if (!defined('ABSPATH')) {
 /**
  * نمایش تنظیمات صفحه اصلی
  */
-function clinic_website_render_home_settings()
+function clinic_website_render_home_settings($section = 'hero')
 {
 
     if (!current_user_can('manage_options')) {
@@ -112,6 +112,7 @@ function clinic_website_render_home_settings()
 
             <?php settings_fields('clinic_website_home_group'); ?>
 
+            <?php if ($section === 'hero') : ?>
             <div class="cws-settings-panel">
 
                 <h2>تصویر بنر اصلی</h2>
@@ -256,6 +257,11 @@ function clinic_website_render_home_settings()
 
                 <hr>
 
+            </div>
+            <?php endif; ?>
+
+            <?php if ($section === 'intro') : ?>
+            <div class="cws-settings-panel">
                 <h2>بخش معرفی درمانگاه</h2>
 
                 <p>تصویر و محتوای معرفی درمانگاه در زیر بنر صفحه اصلی نمایش داده خواهد شد.</p>
@@ -350,6 +356,11 @@ function clinic_website_render_home_settings()
 
                 <hr>
 
+            </div>
+            <?php endif; ?>
+
+            <?php if ($section === 'slider') : ?>
+            <div class="cws-settings-panel">
                 <h2>اسلایدر تصاویر صفحه اصلی</h2>
 
                 <p>حداکثر سه تصویر برای نمایش در اسلایدر صفحه اصلی انتخاب کنید.</p>
@@ -488,9 +499,9 @@ function clinic_website_render_home_settings()
 
                 <?php endfor; ?>
 
-                <hr>
-
                 <?php submit_button('ذخیره تنظیمات صفحه اصلی'); ?>
+            </div>
+            <?php endif; ?>
 
 
             </div>
@@ -525,6 +536,9 @@ function clinic_website_register_home_settings()
  */
 function clinic_website_sanitize_home_settings($input)
 {
+    $existing = get_option('clinic_website_home_settings', []);
+    $input = is_array($input) ? $input : [];
+    $input = array_replace_recursive(is_array($existing) ? $existing : [], $input);
     $output = [];
 
     // اطلاعات فارسی و انگلیسی بنر و معرفی
@@ -613,7 +627,7 @@ function clinic_website_home_settings_assets()
 
     if (
         !isset($_GET['page']) ||
-        sanitize_key(wp_unslash($_GET['page'])) !== 'clinic-website-settings' || (isset($_GET['section']) && sanitize_key(wp_unslash($_GET['section'])) !== 'home')
+        sanitize_key(wp_unslash($_GET['page'])) !== 'clinic-website-settings' || !in_array(isset($_GET['section']) ? sanitize_key(wp_unslash($_GET['section'])) : 'hero', ['hero', 'intro', 'slider'], true)
     ) {
         return;
     }
