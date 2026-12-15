@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
 /**
  * اطلاعات و مسیرهای اصلی افزونه
  */
-define('CLINIC_WEBSITE_VERSION', '1.0.4');
+define('CLINIC_WEBSITE_VERSION', '1.0.5');
 define('CLINIC_WEBSITE_FILE', __FILE__);
 define('CLINIC_WEBSITE_PATH', plugin_dir_path(__FILE__));
 define('CLINIC_WEBSITE_URL', plugin_dir_url(__FILE__));
