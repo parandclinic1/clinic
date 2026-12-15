@@ -1,4 +1,3 @@
-
 <?php
 if (!defined('ABSPATH')) {
     exit;
@@ -50,7 +49,7 @@ function clinic_website_register_admin_menu() {
 }
 
 /**
- * داشبورد اصلی
+ * داشبورد اصلی مدیریت وب‌سایت
  */
 function clinic_website_render_dashboard() {
 
@@ -59,47 +58,69 @@ function clinic_website_render_dashboard() {
     }
 
     ?>
+    <div class="wrap cws-dashboard" dir="rtl">
 
-    <div class="wrap" dir="rtl">
-
-        <h1>مدیریت وب‌سایت درمانگاه</h1>
-
-        <p>
-            به پنل مدیریت طراحی و محتوای وب‌سایت درمانگاه ۲۰ رمضان خوش آمدید.
-        </p>
-
-        <div style="
-            display:grid;
-            grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-            gap:20px;
-            margin-top:25px;
-        ">
-
-            <div style="background:#fff;padding:24px;border:1px solid #ddd;border-radius:12px;">
-                <span class="dashicons dashicons-admin-page" style="font-size:32px;width:40px;height:40px;color:#142B49;"></span>
-                <h2>مدیریت صفحات</h2>
-                <p>مدیریت محتوای صفحات و بخش‌های مختلف سایت.</p>
-                <a href="<?php echo esc_url(admin_url('admin.php?page=clinic-website-pages')); ?>">
-                    ورود به مدیریت صفحات
-                </a>
+        <section class="cws-dashboard-hero">
+            <div class="cws-dashboard-hero-content">
+                <span class="cws-dashboard-eyebrow">CLINIC WEBSITE MANAGEMENT</span>
+                <h1>مدیریت وب‌سایت درمانگاه</h1>
+                <p>از این بخش می‌توانید محتوای صفحات و تنظیمات اصلی وب‌سایت درمانگاه ۲۰ رمضان را مدیریت کنید.</p>
             </div>
-
-            <div style="background:#fff;padding:24px;border:1px solid #ddd;border-radius:12px;">
-                <span class="dashicons dashicons-admin-appearance" style="font-size:32px;width:40px;height:40px;color:#142B49;"></span>
-                <h2>تنظیمات عمومی</h2>
-                <p>مدیریت لوگو، فونت‌ها و رنگ‌بندی سایت.</p>
-                <a href="<?php echo esc_url(admin_url('admin.php?page=clinic-website-settings')); ?>">
-                    ورود به تنظیمات
-                </a>
+            <div class="cws-dashboard-hero-icon" aria-hidden="true">
+                <span class="dashicons dashicons-admin-site-alt3"></span>
             </div>
+        </section>
+
+        <div class="cws-dashboard-section-heading">
+            <div>
+                <h2>دسترسی سریع</h2>
+                <p>برای ورود به بخش موردنظر، یکی از گزینه‌های زیر را انتخاب کنید.</p>
+            </div>
+            <span class="cws-dashboard-section-mark"></span>
+        </div>
+
+        <div class="cws-dashboard-grid">
+
+            <article class="cws-dashboard-card">
+                <div class="cws-dashboard-card-top">
+                    <div class="cws-dashboard-card-icon cws-icon-pages">
+                        <span class="dashicons dashicons-admin-page"></span>
+                    </div>
+                    <span class="cws-dashboard-card-index">01</span>
+                </div>
+                <h3>مدیریت صفحات</h3>
+                <p>مدیریت محتوای صفحات و بخش‌های مختلف وب‌سایت؛ ویرایش اطلاعات و به‌روزرسانی محتوای قابل نمایش.</p>
+                <a class="cws-dashboard-card-link" href="<?php echo esc_url(admin_url('admin.php?page=clinic-website-pages')); ?>">
+                    <span>ورود به مدیریت صفحات</span>
+                    <span class="dashicons dashicons-arrow-left-alt2" aria-hidden="true"></span>
+                </a>
+            </article>
+
+            <article class="cws-dashboard-card">
+                <div class="cws-dashboard-card-top">
+                    <div class="cws-dashboard-card-icon cws-icon-settings">
+                        <span class="dashicons dashicons-admin-appearance"></span>
+                    </div>
+                    <span class="cws-dashboard-card-index">02</span>
+                </div>
+                <h3>تنظیمات عمومی</h3>
+                <p>مدیریت لوگوهای هدر و فوتر، فونت‌ها، رنگ‌بندی وب‌سایت، اطلاعات تماس و شبکه‌های اجتماعی.</p>
+                <a class="cws-dashboard-card-link" href="<?php echo esc_url(admin_url('admin.php?page=clinic-website-settings')); ?>">
+                    <span>ورود به تنظیمات عمومی</span>
+                    <span class="dashicons dashicons-arrow-left-alt2" aria-hidden="true"></span>
+                </a>
+            </article>
 
         </div>
 
-    </div>
+        <footer class="cws-dashboard-footer">
+            <span class="dashicons dashicons-shield-alt" aria-hidden="true"></span>
+            <span>سامانه مدیریت محتوای اختصاصی درمانگاه ۲۰ رمضان (شهید سلیمانی)</span>
+        </footer>
 
+    </div>
     <?php
 }
-
 
 /**
  * صفحه تنظیمات عمومی
