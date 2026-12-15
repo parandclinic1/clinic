@@ -149,6 +149,27 @@ function clinic_website_enqueue_dashboard_styles($hook)
 add_action('admin_enqueue_scripts', 'clinic_website_enqueue_dashboard_styles');
 
 /**
+ * بارگذاری استایل اختصاصی صفحه مدیریت صفحات
+ */
+function clinic_website_enqueue_pages_manager_styles()
+{
+    if (
+        !isset($_GET['page']) ||
+        sanitize_key(wp_unslash($_GET['page'])) !== 'clinic-website-pages'
+    ) {
+        return;
+    }
+
+    wp_enqueue_style(
+        'clinic-website-admin-pages',
+        CLINIC_WEBSITE_URL . 'admin/css/pages-manager.css',
+        [],
+        CLINIC_WEBSITE_VERSION
+    );
+}
+add_action('admin_enqueue_scripts', 'clinic_website_enqueue_pages_manager_styles');
+
+/**
  * بارگذاری استایل‌های بخش کاربری
  */
 function clinic_website_enqueue_frontend_styles()
