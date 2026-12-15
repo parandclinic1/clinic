@@ -251,6 +251,128 @@ function clinic_core_get_doctor_change_for_date($doctor_id, $date) {
 }
 
 /**
+ * دریافت بازه‌های حضور مؤثر پزشک در یک تاریخ؛
+ * برنامه هفتگی و تمام تغییرات ثبت‌شده قبلی در نظر گرفته می‌شوند.
+ */
+function clinic_core_get_doctor_effective_intervals($doctor_id, $date, $exclude_change_id = '') {
+
+    if (!clinic_core_validate_change_date($date)) {
+        return [];
+    }
+
+    $weekday_map = [
+        1 => 'monday',
+        2 => 'tuesday',
+        3 => 'wednesday',
+        4 => 'thursday',
+        5 => 'friday',
+        6 => 'saturday',
+        7 => 'sunday',
+    ];
+
+    $date_object = new DateTimeImmutable($date, wp_timezone());
+    $weekday = $weekday_map[(int) $date_object->format('N')];
+
+    $weekly_schedule = get_post_meta(
+        $doctor_id,
+        '_clinic_doctor_weekly_schedule',
+        true
+    );
+
+    $intervals = [];
+
+    if (is_array($weekly_schedule)) {
+        foreach ($weekly_schedule as $row) {
+            if (($row['day'] ?? '') === $weekday) {
+                $intervals[] = [
+                    'start' => $row['start'] ?? '',
+                    'end'   => $row['end'] ?? '',
+                ];
+            }
+        }
+    }
+
+    foreach (clinic_core_get_doctor_changes() as $change) {
+
+        if (
+            $exclude_change_id !== '' &&
+            ($change['id'] ?? '') === $exclude_change_id
+        ) {
+            continue;
+        }
+
+        if ((int) ($change['doctor_id'] ?? 0) !== (int) $doctor_id) {
+            continue;
+        }
+
+        $type = $change['type'] ?? '';
+
+        if (($change['source_date'] ?? '') === $date) {
+
+            if ($type === 'cancel' || $type === 'move') {
+                $intervals = [];
+            } elseif ($type === 'time') {
+                $intervals = is_array($change['intervals'] ?? null)
+                    ? $change['intervals']
+                    : [];
+            }
+        }
+
+        if (
+            $type === 'move' &&
+            ($change['target_date'] ?? '') === $date
+        ) {
+            $intervals = is_array($change['intervals'] ?? null)
+                ? $change['intervals']
+                : [];
+        }
+    }
+
+    return $intervals;
+}
+
+/**
+ * ساخت فهرست تاریخ‌های مجاز برای تاریخ مبدأ تقویم شمسی.
+ */
+function clinic_core_get_doctor_source_available_dates($doctor_id, $exclude_change_id = '') {
+
+    $available = [];
+    $start = new DateTimeImmutable(
+        (wp_date('Y') - 1) . '-01-01',
+        wp_timezone()
+    );
+    $end = new DateTimeImmutable(
+        (wp_date('Y') + 5) . '-12-31',
+        wp_timezone()
+    );
+
+    $period = new DatePeriod(
+        $start,
+        new DateInterval('P1D'),
+        $end->modify('+1 day')
+    );
+
+    foreach ($period as $date) {
+        $iso_date = $date->format('Y-m-d');
+
+        if (!empty(clinic_core_get_doctor_effective_intervals(
+            $doctor_id,
+            $iso_date,
+            $exclude_change_id
+        ))) {
+            $parts = explode('-', $iso_date);
+            $available[] = clinic_core_gregorian_to_jalali(
+                (int) $parts[0],
+                (int) $parts[1],
+                (int) $parts[2]
+            );
+        }
+    }
+
+    return $available;
+}
+
+/**
  * صفحه مدیریت تغییرات برنامه پزشکان
  */
 function clinic_core_doctor_changes_page() {
@@ -332,6 +454,30 @@ function clinic_core_doctor_changes_page() {
                 $error = 'تاریخ مقصد معتبر نیست.';
             } elseif ($source_date === $target_date) {
                 $error = 'تاریخ مبدأ و مقصد نمی‌توانند یکسان باشند.';
+            }
+        }
+
+        if (!$error && !empty($doctor_id)) {
+            $effective_source = clinic_core_get_doctor_effective_intervals(
+                $doctor_id,
+                $source_date,
+                $edit_id
+            );
+
+            if (empty($effective_source)) {
+                $error = 'این پزشک در تاریخ مبدأ برنامه حضوری ندارد؛ فقط تاریخ‌های دارای برنامه قابل انتخاب هستند.';
+            }
+        }
+
+        if (!$error && $type === 'move') {
+            $effective_target = clinic_core_get_doctor_effective_intervals(
+                $doctor_id,
+                $target_date,
+                $edit_id
+            );
+
+            if (!empty($effective_target)) {
+                $error = 'پزشک در تاریخ مقصد از قبل برنامه حضور دارد. ابتدا تداخل برنامه را برطرف کنید.';
             }
         }
 
@@ -430,7 +576,9 @@ function clinic_core_doctor_changes_page() {
     }
 
     $selected_type = $editing['type'] ?? 'cancel';
-    $selected_doctor = (int) ($editing['doctor_id'] ?? 0);
+    $selected_doctor = $editing
+        ? (int) ($editing['doctor_id'] ?? 0)
+        : absint($_GET['doctor_id'] ?? 0);
 
     $selected_source = $editing['source_date'] ?? '';
     $selected_target = $editing['target_date'] ?? '';
@@ -738,6 +886,46 @@ function clinic_core_doctor_changes_page() {
 
         <script>
         document.addEventListener('DOMContentLoaded', function () {
+            const allowedSourceDates = <?php
+                echo wp_json_encode(
+                    clinic_core_get_doctor_source_available_dates(
+                        $selected_doctor,
+                        $editing['id'] ?? ''
+                    )
+                );
+            ?>;
+
+            // تقویم شمسی فعلی حفظ می‌شود؛ روزهای فاقد برنامه پزشک در تاریخ مبدأ غیرفعال می‌شوند.
+            if (
+                window.AzarDatepicker &&
+                window.AzarDatepicker.prototype &&
+                !window.AzarDatepicker.prototype._clinicSourceDateFilter
+            ) {
+                const originalRenderDaysGrid = window.AzarDatepicker.prototype._renderDaysGrid;
+                window.AzarDatepicker.prototype._renderDaysGrid = function () {
+                    originalRenderDaysGrid.call(this);
+
+                    if (!this.inputEl || this.inputEl.id !== 'source_date_display') {
+                        return;
+                    }
+
+                    const allowed = new Set(allowedSourceDates);
+                    this._containerEl.querySelectorAll('.azar-day-cell:not(.azar-outside)').forEach(function (cell) {
+                        const year = String(cell.getAttribute('data-year')).padStart(4, '0');
+                        const month = String(cell.getAttribute('data-month')).padStart(2, '0');
+                        const day = String(cell.getAttribute('data-day')).padStart(2, '0');
+                        const key = year + '/' + month + '/' + day;
+
+                        if (!allowed.has(key)) {
+                            cell.classList.add('azar-disabled');
+                            cell.setAttribute('aria-disabled', 'true');
+                            cell.setAttribute('tabindex', '-1');
+                        }
+                    });
+                };
+                window.AzarDatepicker.prototype._clinicSourceDateFilter = true;
+            }
+
             const type = document.getElementById('change_type');
             const target = document.getElementById('target_date_field');
             const intervals = document.getElementById('intervals_field');
@@ -919,6 +1107,19 @@ function clinic_core_doctor_changes_page() {
             type.addEventListener('change', updateChangeFields);
             updateChangeFields();
 
+            const doctorSelect = document.getElementById('doctor_id');
+            if (doctorSelect && !<?php echo $editing ? 'true' : 'false'; ?>) {
+                doctorSelect.addEventListener('change', function () {
+                    const url = new URL(window.location.href);
+                    if (doctorSelect.value) {
+                        url.searchParams.set('doctor_id', doctorSelect.value);
+                    } else {
+                        url.searchParams.delete('doctor_id');
+                    }
+                    window.location.href = url.toString();
+                });
+            }
+
             const sourcePicker = createPersianPicker(sourceDisplay, sourceInput);
             const targetPicker = createPersianPicker(targetDisplay, targetInput);
 
@@ -929,9 +1130,37 @@ function clinic_core_doctor_changes_page() {
             if (form) {
                 form.addEventListener('submit', function (event) {
                     syncIntervals();
-                    if (!sourceInput.value || (type.value === 'move' && !targetInput.value)) {
+                    if (
+                        !sourceInput.value ||
+                        (type.value === 'move' && !targetInput.value)
+                    ) {
                         event.preventDefault();
                         alert('لطفاً تاریخ موردنظر را از تقویم شمسی انتخاب کنید.');
+                        return;
+                    }
+
+                    const sourceParts = sourceInput.value.split('-');
+                    const sourceDate = new Date(
+                        Number(sourceParts[0]),
+                        Number(sourceParts[1]) - 1,
+                        Number(sourceParts[2]),
+                        12
+                    );
+                    const sourceFormatter = new Intl.DateTimeFormat(
+                        'en-US-u-ca-persian-nu-latn',
+                        { year: 'numeric', month: '2-digit', day: '2-digit' }
+                    );
+                    const sourceValues = {};
+                    sourceFormatter.formatToParts(sourceDate).forEach(function (part) {
+                        if (part.type !== 'literal') sourceValues[part.type] = part.value;
+                    });
+                    const sourceKey = sourceValues.year + '/' +
+                        String(sourceValues.month).padStart(2, '0') + '/' +
+                        String(sourceValues.day).padStart(2, '0');
+
+                    if (!allowedSourceDates.includes(sourceKey)) {
+                        event.preventDefault();
+                        alert('این پزشک در تاریخ انتخاب‌شده برنامه حضور ندارد. لطفاً یکی از روزهای فعال تقویم را انتخاب کنید.');
                     }
                 });
             }
