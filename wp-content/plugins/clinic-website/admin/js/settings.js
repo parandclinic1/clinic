@@ -53,6 +53,31 @@ jQuery(function ($) {
         );
     });
 
+    // مدیریت ردیف‌های لینک سریع فارسی و انگلیسی
+    $(document).on('click', '.cws-add-footer-link', function () {
+        const editor = $(this).closest('.cws-footer-links-editor');
+        const rows = editor.find('.cws-footer-link-rows');
+        const language = editor.data('language');
+        const index = rows.find('.cws-footer-link-row').length
+            ? Math.max.apply(null, rows.find('.cws-footer-link-row').map(function () {
+                const match = ($(this).find('input').first().attr('name') || '').match(/\\[(\\d+)\\]/);
+                return match ? parseInt(match[1], 10) : -1;
+            }).get()) + 1
+            : 0;
+        const isEnglish = language === 'en';
+        const titlePlaceholder = isEnglish ? 'English title' : 'عنوان فارسی';
+        const urlPlaceholder = isEnglish ? 'https://clinic20ramezan.ir/en/...' : 'https://clinic20ramezan.ir/...';
+        const removeLabel = isEnglish ? 'Remove' : 'حذف';
+        const prefix = 'clinic_website_settings[footer_links_' + language + '][' + index + ']';
+        const row = $('<div class="cws-footer-link-row"></div>');
+        row.append($('<input type="text">').attr('name', prefix + '[label]').attr('placeholder', titlePlaceholder).attr('dir', isEnglish ? 'ltr' : 'rtl'));
+        row.append($('<input type="url" dir="ltr">').attr('name', prefix + '[url]').attr('placeholder', urlPlaceholder));
+        row.append($('<button type="button" class="button cws-remove-footer-link"></button>').text(removeLabel));
+        rows.append(row);
+    });
+
+    $(document).on('click', '.cws-remove-footer-link', function () {
+        $(this).closest('.cws-footer-link-row').remove();
+    });
+
 });
-
-
