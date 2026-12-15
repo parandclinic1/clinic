@@ -282,7 +282,21 @@
 }
 
 
-/* ساعات فعالیت درمانگاه */
+/* ساعات فعالیت درمانگاه - نمایش فشرده */
+.cw-footer-hours {
+  min-width: 0;
+}
+
+.cw-footer-hours .cw-footer-heading {
+  font-size: 15px;
+  margin-bottom: 13px;
+  padding-bottom: 8px;
+}
+
+.cw-footer-hours .cw-footer-heading::after {
+  width: 30px;
+}
+
 .cw-footer-hours-list {
   list-style: none;
   padding: 0;
@@ -291,29 +305,44 @@
 
 .cw-footer-hours-list li {
   display: flex;
-  align-items: flex-start;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
-  padding: 0 0 11px;
-  margin: 0 0 11px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  gap: 7px;
+  padding: 3px 0;
+  margin: 0;
+  border: 0;
   color: var(--cw-footer-muted);
-  font-size: 12px;
-  line-height: 1.8;
+  font-size: 11px;
+  line-height: 1.55;
 }
 
 .cw-footer-hours-day {
   color: #fff;
-  font-weight: 600;
+  font-weight: 500;
   white-space: nowrap;
+  flex: 0 0 auto;
 }
 
 .cw-footer-hours-time {
   text-align: left;
   direction: ltr;
-  overflow-wrap: anywhere;
+  font-size: 10.5px;
+  white-space: nowrap;
 }
 
 .cw-footer[dir="ltr"] .cw-footer-hours-time {
   text-align: right;
+}
+
+@media (max-width: 600px) {
+  .cw-footer-hours-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 18px;
+  }
+
+  .cw-footer-hours-list li {
+    justify-content: flex-start;
+    gap: 8px;
+  }
 }
