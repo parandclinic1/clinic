@@ -136,3 +136,37 @@
         padding: 18px;
     }
 }
+
+
+/* Bilingual footer quick-link editor */
+.cws-footer-links-editor {
+    max-width: 900px;
+    margin: 14px 0 22px;
+    padding: 16px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+.cws-footer-link-row {
+    display: grid;
+    grid-template-columns: minmax(180px, 0.8fr) minmax(260px, 1.4fr) auto;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.cws-footer-link-row input {
+    width: 100%;
+    min-height: 36px;
+}
+.cws-footer-link-row .cws-remove-footer-link {
+    color: #a12626;
+    border-color: #e2bcbc;
+}
+.cws-add-footer-link {
+    margin-top: 5px !important;
+}
+@media (max-width: 700px) {
+    .cws-footer-link-row {
+        grid-template-columns: 1fr;
+    }
+}
