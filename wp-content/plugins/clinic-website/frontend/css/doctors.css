@@ -329,3 +329,15 @@
         font-size: 17px;
     }
 }
+
+/* Archive search and category filters */
+.cw-archive-filters{display:flex;align-items:end;gap:14px;flex-wrap:wrap;margin:0 0 30px;padding:20px;background:#fff;border:1px solid #e5ebf2;border-radius:14px;box-shadow:0 4px 18px rgba(20,42,68,.04)}
+.cw-archive-search-label,.cw-archive-select-label{display:flex;flex:1 1 240px;flex-direction:column;gap:8px;color:#29425e;font-size:13px;font-weight:700}
+.cw-archive-search,.cw-archive-select{width:100%;min-height:46px;padding:10px 14px;color:#263449;background:#fbfcfe;border:1px solid #dce4ed;border-radius:8px;font:inherit;outline:none}
+.cw-archive-search:focus,.cw-archive-select:focus{border-color:#bd9440;box-shadow:0 0 0 3px rgba(189,148,64,.12)}
+.cw-archive-reset{min-height:46px;padding:0 18px;color:#173653;background:#edf3f9;border:1px solid #dce7f1;border-radius:8px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.cw-archive-reset:hover{color:#fff;background:#173653}
+.cw-archive-count{margin-inline-start:auto;color:#68778a;font-size:12px;white-space:nowrap}
+.cw-filter-empty{grid-column:1/-1;padding:30px;text-align:center;color:#68778a;background:#fff;border:1px dashed #dce4ed;border-radius:12px}
+.cw-doctors-grid [hidden],.cw-services-grid [hidden]{display:none!important}
+@media(max-width:600px){.cw-archive-filters{align-items:stretch;gap:12px;padding:15px}.cw-archive-search-label,.cw-archive-select-label{flex-basis:100%}.cw-archive-reset{width:100%}.cw-archive-count{margin:0;text-align:center}}
