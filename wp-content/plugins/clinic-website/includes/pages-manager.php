@@ -104,7 +104,7 @@ function clinic_website_render_home_settings()
 
     <div class="wrap clinic-website-settings" dir="rtl">
 
-        <h1>تنظیمات صفحه اصلی</h1>
+        <h2>تنظیمات صفحه اصلی</h2>
 
         <p>مدیریت بنر اصلی صفحه نخست وب‌سایت.</p>
 
@@ -613,7 +613,7 @@ function clinic_website_home_settings_assets()
 
     if (
         !isset($_GET['page']) ||
-        sanitize_key(wp_unslash($_GET['page'])) !== 'clinic-website-home'
+        sanitize_key(wp_unslash($_GET['page'])) !== 'clinic-website-settings' || (isset($_GET['section']) && sanitize_key(wp_unslash($_GET['section'])) !== 'home')
     ) {
         return;
     }
