@@ -98,7 +98,7 @@ function clinic_core_admin_menu()
         'مدیریت درمانگاه',
         'manage_options',
         'clinic-core',
-        'clinic_core_render_dashboard_page',
+        'clinic_core_dashboard_page',
         'dashicons-heart',
         25
     );
@@ -205,6 +205,15 @@ function clinic_core_register_admin_submenus()
 
     $parent = 'clinic-core';
 
+    // داشبورد؛ نخستین گزینه زیرمنو
+    add_submenu_page(
+        $parent,
+        'داشبورد',
+        'داشبورد',
+        'manage_options',
+        'clinic-core',
+        'clinic_core_dashboard_page'
+    );
 
     // گروه: مدیریت پزشکان
     add_submenu_page(
