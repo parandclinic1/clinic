@@ -92,7 +92,6 @@ function clinic_website_sanitize_settings($input)
         'footer_phone',
         'footer_address_fa',
         'footer_address_en',
-        'footer_website',
         'footer_copyright_fa',
         'footer_copyright_en'
     ];
@@ -196,7 +195,6 @@ function clinic_website_render_general_settings($section = 'logos')
         'footer_phone' => '',
         'footer_address_fa' => '',
         'footer_address_en' => '',
-        'footer_website' => '',
 
         // شبکه‌های اجتماعی
         'footer_eitaa' => '',
@@ -327,15 +325,6 @@ function clinic_website_render_general_settings($section = 'logos')
                         <td>
                             <textarea rows="2" class="large-text" dir="ltr"
                                 name="clinic_website_settings[footer_address_en]"><?php echo esc_textarea($settings['footer_address_en']); ?></textarea>
-                        </td>
-                    </tr>
-                    <tr>
-                        <th>وب‌سایت</th>
-                        <td>
-                            <input type="url" class="regular-text" dir="ltr"
-                                name="clinic_website_settings[footer_website]"
-                                value="<?php echo esc_attr($settings['footer_website']); ?>"
-                                placeholder="https://clinic20ramezan.ir">
                         </td>
                     </tr>
                 </table>
