@@ -28,8 +28,8 @@ function clinic_website_register_settings()
 function clinic_website_sanitize_settings($input)
 {
     $existing = get_option('clinic_website_settings', []);
-    $input = is_array($input) ? $input : [];
-    $input = array_replace_recursive(is_array($existing) ? $existing : [], $input);
+    $submitted_input = is_array($input) ? $input : [];
+    $input = array_replace_recursive(is_array($existing) ? $existing : [], $submitted_input);
 
     $output = [];
 
@@ -127,7 +127,9 @@ function clinic_website_sanitize_settings($input)
     // لینک‌های سریع مستقل فارسی و انگلیسی (عنوان و آدرس)
     foreach (['footer_links_fa', 'footer_links_en'] as $field) {
         $language_marker = $field === 'footer_links_fa' ? 'footer_links_fa_present' : 'footer_links_en_present';
-        $rows = isset($input[$language_marker]) ? ($input[$field] ?? []) : ($input[$field] ?? []);
+        $rows = array_key_exists($field, $submitted_input)
+            ? $submitted_input[$field]
+            : (isset($submitted_input[$language_marker]) ? [] : ($existing[$field] ?? []));
         $clean_rows = [];
 
         if (is_array($rows)) {
