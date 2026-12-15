@@ -104,9 +104,16 @@ function clinic_website_render_home_settings($section = 'hero')
 
     <div class="wrap clinic-website-settings" dir="rtl">
 
-        <h2>تنظیمات صفحه اصلی</h2>
+        <h2><?php
+            $section_titles = [
+                'hero' => 'تنظیمات بنر اصلی',
+                'intro' => 'معرفی درمانگاه در صفحه اصلی',
+                'slider' => 'اسلایدر صفحه اصلی',
+            ];
+            echo esc_html($section_titles[$section] ?? 'تنظیمات صفحه اصلی');
+        ?></h2>
 
-        <p>مدیریت بنر اصلی صفحه نخست وب‌سایت.</p>
+        <p>تنظیمات این بخش را ویرایش و به‌صورت مستقل ذخیره کنید.</p>
 
         <form method="post" action="options.php">
 
@@ -502,9 +509,6 @@ function clinic_website_render_home_settings($section = 'hero')
                 <?php submit_button('ذخیره تنظیمات صفحه اصلی'); ?>
             </div>
             <?php endif; ?>
-
-
-            </div>
 
         </form>
 
