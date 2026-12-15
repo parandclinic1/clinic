@@ -78,10 +78,6 @@ function clinic_website_sanitize_about_settings($input) {
     return $out;
 }
 
-add_action('admin_menu', function () {
-    add_submenu_page('clinic-website', 'تنظیم صفحه درباره ما', 'تنظیم صفحه درباره ما', 'manage_options', 'clinic-website-about', 'clinic_website_render_about_settings');
-});
-
 function clinic_website_render_about_settings() {
     if (!current_user_can('manage_options')) return;
     $s = clinic_website_sanitize_about_settings(get_option('clinic_website_about_settings', []));
@@ -180,7 +176,12 @@ function clinic_website_render_about_settings() {
 }
 
 add_action('admin_enqueue_scripts', function ($hook) {
-    if (strpos((string)$hook, 'clinic-website-about') === false) return;
+    if (
+        !isset($_GET['page']) ||
+        sanitize_key(wp_unslash($_GET['page'])) !== 'clinic-website-settings' ||
+        !isset($_GET['section']) ||
+        sanitize_key(wp_unslash($_GET['section'])) !== 'about'
+    ) return;
     wp_enqueue_media();
     wp_enqueue_style('clinic-website-about-admin', CLINIC_WEBSITE_URL.'admin/css/about-settings.css', [], CLINIC_WEBSITE_VERSION);
     wp_enqueue_script('clinic-website-about-admin', CLINIC_WEBSITE_URL.'admin/js/about-settings.js', ['jquery','media-editor','media-views'], CLINIC_WEBSITE_VERSION, true);
