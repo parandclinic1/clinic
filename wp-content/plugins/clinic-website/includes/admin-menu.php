@@ -31,11 +31,11 @@ function clinic_website_register_admin_menu() {
 
     add_submenu_page(
         'clinic-website',
-        'مدیریت صفحات',
-        'مدیریت صفحات',
+        'مدیریت صفحه اصلی',
+        'مدیریت صفحه اصلی',
         'manage_options',
-        'clinic-website-pages',
-        'clinic_website_render_pages'
+        'clinic-website-home',
+        'clinic_website_render_home_settings'
     );
 
     add_submenu_page(
@@ -88,10 +88,10 @@ function clinic_website_render_dashboard() {
                     </div>
                     <span class="cws-dashboard-card-index">01</span>
                 </div>
-                <h3>مدیریت صفحات</h3>
-                <p>مدیریت محتوای صفحات و بخش‌های مختلف وب‌سایت؛ ویرایش اطلاعات و به‌روزرسانی محتوای قابل نمایش.</p>
+                <h3>مدیریت صفحه اصلی</h3>
+                <p>مدیریت بنرها، اسلایدر و محتوای فارسی و انگلیسی صفحه اصلی.</p>
                 <a class="cws-dashboard-card-link" href="<?php echo esc_url(admin_url('admin.php?page=clinic-website-pages')); ?>">
-                    <span>ورود به مدیریت صفحات</span>
+                    <span>ورود به مدیریت صفحه اصلی</span>
                     <span class="dashicons dashicons-arrow-left-alt2" aria-hidden="true"></span>
                 </a>
             </article>
