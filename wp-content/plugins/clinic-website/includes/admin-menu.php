@@ -80,7 +80,7 @@ function clinic_website_render_dashboard() {
                     <span class="cws-dashboard-card-index">01</span>
                 </div>
                 <h3>تنظیمات وب‌سایت</h3>
-                <p>مدیریت صفحه اصلی، بنرها، اسلایدر، لوگوها، فونت‌ها، رنگ‌بندی و اطلاعات عمومی وب‌سایت.</p>
+                <p>مدیریت مستقل محتوای صفحه اصلی، هویت بصری، شبکه‌های اجتماعی، فوتر و صفحه درباره ما.</p>
                 <a class="cws-dashboard-card-link" href="<?php echo esc_url(admin_url('admin.php?page=clinic-website-settings')); ?>">
                     <span>ورود به تنظیمات وب‌سایت</span>
                     <span class="dashicons dashicons-arrow-left-alt2" aria-hidden="true"></span>
@@ -106,37 +106,48 @@ function clinic_website_render_settings() {
         return;
     }
 
+    $sections = [
+        'hero' => 'بنر اصلی',
+        'intro' => 'معرفی درمانگاه',
+        'slider' => 'اسلایدر',
+        'logos' => 'لوگوهای وب‌سایت',
+        'social' => 'شبکه‌های اجتماعی',
+        'footer' => 'مدیریت فوتر',
+        'theme' => 'رنگ‌بندی و فونت‌ها',
+        'about' => 'صفحه درباره ما',
+    ];
+
     $section = isset($_GET['section'])
         ? sanitize_key(wp_unslash($_GET['section']))
-        : 'home';
+        : 'hero';
 
-    if (!in_array($section, ['home', 'general'], true)) {
-        $section = 'home';
+    if (!isset($sections[$section])) {
+        $section = 'hero';
     }
-
-    $home_url = add_query_arg(
-        ['page' => 'clinic-website-settings', 'section' => 'home'],
-        admin_url('admin.php')
-    );
-
-    $general_url = add_query_arg(
-        ['page' => 'clinic-website-settings', 'section' => 'general'],
-        admin_url('admin.php')
-    );
     ?>
     <div class="wrap" dir="rtl">
         <h1>تنظیمات وب‌سایت</h1>
-        <p>تنظیمات در دو بخش مستقل دسته‌بندی شده‌اند تا دسترسی و ویرایش آن‌ها ساده‌تر باشد.</p>
+        <p>هر بخش را جداگانه انتخاب و ویرایش کنید. اطلاعات هر بخش مستقل ذخیره می‌شود.</p>
         <nav class="nav-tab-wrapper" aria-label="بخش‌های تنظیمات وب‌سایت">
-            <a href="<?php echo esc_url($home_url); ?>" class="nav-tab <?php echo $section === 'home' ? 'nav-tab-active' : ''; ?>">صفحه اصلی</a>
-            <a href="<?php echo esc_url($general_url); ?>" class="nav-tab <?php echo $section === 'general' ? 'nav-tab-active' : ''; ?>">تنظیمات عمومی</a>
+            <?php foreach ($sections as $key => $label) :
+                $url = add_query_arg(
+                    ['page' => 'clinic-website-settings', 'section' => $key],
+                    admin_url('admin.php')
+                );
+            ?>
+                <a href="<?php echo esc_url($url); ?>" class="nav-tab <?php echo $section === $key ? 'nav-tab-active' : ''; ?>">
+                    <?php echo esc_html($label); ?>
+                </a>
+            <?php endforeach; ?>
         </nav>
     </div>
     <?php
 
-    if ($section === 'general') {
-        clinic_website_render_general_settings();
+    if (in_array($section, ['hero', 'intro', 'slider'], true)) {
+        clinic_website_render_home_settings($section);
+    } elseif (in_array($section, ['logos', 'social', 'footer', 'theme'], true)) {
+        clinic_website_render_general_settings($section);
     } else {
-        clinic_website_render_home_settings();
+        clinic_website_render_about_settings();
     }
 }
