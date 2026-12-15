@@ -32,7 +32,22 @@ if ( ! function_exists( 'clinic_website_render_footer' ) ) {
             : ( $settings['footer_address_fa'] ?? 'پرند، فاز ۵، روبروی شهرک آفتاب' );
 
         $phone = $settings['footer_phone'] ?? '02191693053';
-        $website = $settings['footer_website'] ?? 'clinic20ramezan.ir';
+
+        // ساعات فعالیت ثبت‌شده در افزونه مدیریت درمانگاه
+        $clinic_hours = get_option('clinic_core_clinic_hours', []);
+        $clinic_hours_days = function_exists('clinic_core_hours_days')
+            ? clinic_core_hours_days()
+            : [
+                'saturday' => 'شنبه', 'sunday' => 'یکشنبه', 'monday' => 'دوشنبه',
+                'tuesday' => 'سه‌شنبه', 'wednesday' => 'چهارشنبه',
+                'thursday' => 'پنجشنبه', 'friday' => 'جمعه',
+            ];
+        $has_clinic_hours = is_array($clinic_hours) && !empty($clinic_hours);
+        $english_day_names = [
+            'saturday' => 'Saturday', 'sunday' => 'Sunday', 'monday' => 'Monday',
+            'tuesday' => 'Tuesday', 'wednesday' => 'Wednesday',
+            'thursday' => 'Thursday', 'friday' => 'Friday',
+        ];
 
         $copyright = $is_english
             ? ( $settings['footer_copyright_en'] ?? '' )
@@ -43,11 +58,6 @@ if ( ! function_exists( 'clinic_website_render_footer' ) ) {
 
         // لینک تلفن
         $phone_link = preg_replace( '/[^0-9+]/', '', $phone );
-
-        // آدرس وب‌سایت
-        if ( ! empty( $website ) && ! preg_match( '#^https?://#i', $website ) ) {
-            $website = 'https://' . $website;
-        }
 
         // شبکه‌های اجتماعی از منبع مشترک تنظیمات عمومی سایت
         $socials = function_exists( 'clinic_website_get_social_links' )
@@ -132,19 +142,51 @@ if ( ! function_exists( 'clinic_website_render_footer' ) ) {
                             </div>
                         <?php endif; ?>
 
-                        <?php if ( $website ) : ?>
-                            <div class="cw-footer-info">
-                                <span class="cw-footer-info-label">
-                                    <?php echo $is_english ? 'Website:' : 'وب‌سایت:'; ?>
-                                </span>
-
-                                <a href="<?php echo esc_url( $website ); ?>" target="_blank" rel="noopener noreferrer">
-                                    <?php echo esc_html( preg_replace( '#^https?://#i', '', $website ) ); ?>
-                                </a>
-                            </div>
-                        <?php endif; ?>
+                    </div>
 
                     </div>
+
+                    <!-- ساعات فعالیت درمانگاه -->
+                    <?php if ( $has_clinic_hours ) : ?>
+                        <div class="cw-footer-hours">
+                            <h3 class="cw-footer-heading">
+                                <?php echo $is_english ? 'Working Hours' : 'ساعات فعالیت'; ?>
+                            </h3>
+                            <ul class="cw-footer-hours-list">
+                                <?php foreach ( $clinic_hours_days as $day_key => $day_label ) :
+                                    $day_data = $clinic_hours[$day_key] ?? [];
+                                    $is_closed = !empty($day_data['closed']);
+                                    $intervals = isset($day_data['intervals']) && is_array($day_data['intervals'])
+                                        ? $day_data['intervals']
+                                        : [];
+                                    $valid_intervals = [];
+                                    foreach ($intervals as $interval) {
+                                        if (!empty($interval['start']) && !empty($interval['end'])) {
+                                            $valid_intervals[] = $interval['start'] . ' – ' . $interval['end'];
+                                        }
+                                    }
+                                    $display_day = $is_english
+                                        ? ($english_day_names[$day_key] ?? $day_label)
+                                        : $day_label;
+                                    ?>
+                                    <li>
+                                        <span class="cw-footer-hours-day"><?php echo esc_html($display_day); ?></span>
+                                        <span class="cw-footer-hours-time">
+                                            <?php
+                                            if ($is_closed) {
+                                                echo esc_html($is_english ? 'Closed' : 'تعطیل');
+                                            } elseif (!empty($valid_intervals)) {
+                                                echo esc_html(implode('، ', $valid_intervals));
+                                            } else {
+                                                echo esc_html($is_english ? 'Not set' : 'ثبت نشده');
+                                            }
+                                            ?>
+                                        </span>
+                                    </li>
+                                <?php endforeach; ?>
+                            </ul>
+                        </div>
+                    <?php endif; ?>
 
                     <!-- لینک‌های سریع -->
                     <?php if ( ! empty( $page_ids ) ) : ?>
