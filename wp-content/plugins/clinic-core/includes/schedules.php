@@ -370,43 +370,75 @@ function clinic_core_schedules_page() {
             </div>
         <?php endif; ?>
 
-        <div class="clinic-schedule-card">
+        <?php
+        $doctor_specialties = [];
+        foreach ($doctors as $doctor_item) {
+            $doctor_terms = get_the_terms($doctor_item->ID, 'doctor_specialty');
+            if (is_array($doctor_terms)) {
+                foreach ($doctor_terms as $doctor_term) {
+                    $doctor_specialties[$doctor_term->term_id] = $doctor_term->name;
+                }
+            }
+        }
+        asort($doctor_specialties, SORT_LOCALE_STRING);
+        ?>
 
-            <form method="get" action="">
+        <div class="clinic-schedule-card clinic-doctor-picker">
+            <div class="clinic-doctor-picker-heading">
+                <div>
+                    <h2>انتخاب پزشک</h2>
+                    <p>نام پزشک را جست‌وجو کنید یا فهرست را بر اساس تخصص محدود کنید.</p>
+                </div>
+                <span class="clinic-doctor-total"><?php echo esc_html(number_format_i18n(count($doctors))); ?> پزشک</span>
+            </div>
 
-                <input type="hidden" name="page" value="clinic-core-schedules">
-
-                <label for="clinic-doctor-select">
-                    <strong>انتخاب پزشک:</strong>
+            <div class="clinic-doctor-filters">
+                <label class="clinic-doctor-search-wrap" for="clinic-doctor-search">
+                    <span class="dashicons dashicons-search" aria-hidden="true"></span>
+                    <input type="search" id="clinic-doctor-search" placeholder="جست‌وجوی نام پزشک..." autocomplete="off">
                 </label>
-
-                <select
-                    name="doctor_id"
-                    id="clinic-doctor-select"
-                    required
-                    onchange="this.form.submit()"
-                >
-                    <option value="">انتخاب پزشک</option>
-
-                    <?php foreach ($doctors as $doctor): ?>
-
-                        <option
-                            value="<?php echo esc_attr($doctor->ID); ?>"
-                            <?php selected($doctor_id, $doctor->ID); ?>
-                        >
-                            <?php echo esc_html($doctor->post_title); ?>
-                        </option>
-
+                <select id="clinic-doctor-specialty">
+                    <option value="">همه تخصص‌ها</option>
+                    <?php foreach ($doctor_specialties as $specialty_id => $specialty_name): ?>
+                        <option value="<?php echo esc_attr($specialty_id); ?>"><?php echo esc_html($specialty_name); ?></option>
                     <?php endforeach; ?>
-
                 </select>
+            </div>
 
-                <noscript>
-                    <button type="submit" class="button">نمایش برنامه</button>
-                </noscript>
+            <div class="clinic-doctor-results-meta">
+                <span id="clinic-doctor-results-count"><?php echo esc_html(number_format_i18n(count($doctors))); ?> پزشک</span>
+                <span>برای مشاهده برنامه، روی نام پزشک کلیک کنید.</span>
+            </div>
 
-            </form>
-
+            <div class="clinic-doctor-list" id="clinic-doctor-list">
+                <?php foreach ($doctors as $doctor): ?>
+                    <?php
+                    $terms = get_the_terms($doctor->ID, 'doctor_specialty');
+                    $term_ids = [];
+                    $term_names = [];
+                    if (is_array($terms)) {
+                        foreach ($terms as $term) {
+                            $term_ids[] = (string) $term->term_id;
+                            $term_names[] = $term->name;
+                        }
+                    }
+                    $has_schedule = (bool) get_post_meta($doctor->ID, '_clinic_doctor_weekly_schedule', true);
+                    ?>
+                    <a class="clinic-doctor-item<?php echo $doctor_id === (int) $doctor->ID ? ' is-selected' : ''; ?>"
+                       href="<?php echo esc_url(add_query_arg(['page' => 'clinic-core-schedules', 'doctor_id' => $doctor->ID], admin_url('admin.php'))); ?>"
+                       data-name="<?php echo esc_attr(mb_strtolower($doctor->post_title, 'UTF-8')); ?>"
+                       data-specialties="<?php echo esc_attr(implode(',', $term_ids)); ?>">
+                        <span class="clinic-doctor-item-main">
+                            <strong><?php echo esc_html($doctor->post_title); ?></strong>
+                            <small><?php echo esc_html($term_names ? implode('، ', $term_names) : 'تخصص ثبت نشده'); ?></small>
+                        </span>
+                        <span class="clinic-doctor-item-status <?php echo $has_schedule ? 'has-schedule' : 'no-schedule'; ?>">
+                            <?php echo $has_schedule ? 'برنامه ثبت شده' : 'بدون برنامه'; ?>
+                        </span>
+                    </a>
+                <?php endforeach; ?>
+            </div>
+            <div class="clinic-doctor-no-results" id="clinic-doctor-no-results" hidden>پزشکی با این مشخصات پیدا نشد.</div>
         </div>
 
         <?php if ($doctor_id && get_post_type($doctor_id) === 'clinic_doctor'): ?>
@@ -592,10 +624,28 @@ function clinic_core_schedules_page() {
             margin-bottom: 20px;
         }
 
-        #clinic-doctor-select {
-            min-width: 280px;
-            margin-right: 10px;
-        }
+        .clinic-doctor-picker-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:18px}
+        .clinic-doctor-picker-heading h2{margin:0 0 6px}
+        .clinic-doctor-picker-heading p{margin:0;color:#64748b}
+        .clinic-doctor-total{padding:6px 12px;background:#eff6ff;color:#1d4ed8;border-radius:20px;font-size:12px;white-space:nowrap}
+        .clinic-doctor-filters{display:flex;gap:10px;margin-bottom:14px}
+        .clinic-doctor-search-wrap{position:relative;display:flex;align-items:center;flex:1}
+        .clinic-doctor-search-wrap .dashicons{position:absolute;right:11px;color:#94a3b8}
+        #clinic-doctor-search{width:100%;height:40px;padding:0 38px 0 12px;border:1px solid #cbd5e1;border-radius:7px}
+        #clinic-doctor-specialty{min-width:210px;max-width:260px}
+        .clinic-doctor-results-meta{display:flex;justify-content:space-between;gap:10px;margin:0 0 10px;color:#64748b;font-size:12px}
+        .clinic-doctor-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-height:390px;overflow:auto;padding:2px}
+        .clinic-doctor-item{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;padding:12px 14px;border:1px solid #e2e8f0;border-radius:8px;background:#fff;text-decoration:none;transition:border-color .15s,background .15s}
+        .clinic-doctor-item:hover{border-color:#93c5fd;background:#f8fbff}
+        .clinic-doctor-item.is-selected{border-color:#2271b1;background:#eff6ff;box-shadow:inset 0 0 0 1px #2271b1}
+        .clinic-doctor-item-main{display:flex;flex-direction:column;gap:5px;min-width:0}
+        .clinic-doctor-item-main strong{color:#1e293b;font-size:13px}
+        .clinic-doctor-item-main small{color:#64748b;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        .clinic-doctor-item-status{flex-shrink:0;font-size:10px;white-space:nowrap}
+        .clinic-doctor-item-status.has-schedule{color:#16856b}
+        .clinic-doctor-item-status.no-schedule{color:#b7791f}
+        .clinic-doctor-no-results{padding:22px;text-align:center;color:#64748b;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:8px}
+        @media(max-width:782px){.clinic-doctor-filters{flex-direction:column}.clinic-doctor-filters select{max-width:none;width:100%}.clinic-doctor-list{grid-template-columns:1fr}.clinic-doctor-results-meta{flex-direction:column}.clinic-doctor-picker-heading{align-items:flex-start;flex-direction:column}}
 
         .clinic-schedule-table-wrap {
             overflow-x: auto;
@@ -651,6 +701,34 @@ function clinic_core_schedules_page() {
 
     <script>
     document.addEventListener('DOMContentLoaded', function () {
+
+        const doctorSearch = document.getElementById('clinic-doctor-search');
+        const specialtyFilter = document.getElementById('clinic-doctor-specialty');
+        const doctorItems = Array.from(document.querySelectorAll('.clinic-doctor-item'));
+        const doctorResultsCount = document.getElementById('clinic-doctor-results-count');
+        const doctorNoResults = document.getElementById('clinic-doctor-no-results');
+
+        function filterDoctors() {
+            if (!doctorSearch || !specialtyFilter) return;
+            const query = doctorSearch.value.trim().toLocaleLowerCase();
+            const specialty = specialtyFilter.value;
+            let visible = 0;
+
+            doctorItems.forEach(function (item) {
+                const matchesName = (item.dataset.name || '').includes(query);
+                const specialties = (item.dataset.specialties || '').split(',');
+                const matchesSpecialty = !specialty || specialties.includes(specialty);
+                const show = matchesName && matchesSpecialty;
+                item.hidden = !show;
+                if (show) visible++;
+            });
+
+            if (doctorResultsCount) doctorResultsCount.textContent = visible.toLocaleString('fa-IR') + ' پزشک';
+            if (doctorNoResults) doctorNoResults.hidden = visible !== 0;
+        }
+
+        if (doctorSearch) doctorSearch.addEventListener('input', filterDoctors);
+        if (specialtyFilter) specialtyFilter.addEventListener('change', filterDoctors);
 
         const rowsContainer = document.getElementById('clinic-schedule-rows');
         const addButton = document.getElementById('clinic-add-schedule-row');
