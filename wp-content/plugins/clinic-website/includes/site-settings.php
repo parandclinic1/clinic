@@ -124,29 +124,25 @@ function clinic_website_sanitize_settings($input)
         );
     }
 
-    // لینک‌های سریع فارسی و انگلیسی
+    // لینک‌های سریع مستقل فارسی و انگلیسی (عنوان و آدرس)
     foreach (['footer_links_fa', 'footer_links_en'] as $field) {
+        $rows = $input[$field] ?? [];
+        $clean_rows = [];
 
-        $page_ids = $input[$field] ?? [];
-
-        if (!is_array($page_ids)) {
-            $page_ids = [];
-        }
-
-        $page_ids = array_unique(
-            array_filter(array_map('absint', $page_ids))
-        );
-
-        $valid_pages = [];
-
-        foreach ($page_ids as $page_id) {
-
-            if (get_post_type($page_id) === 'page') {
-                $valid_pages[] = $page_id;
+        if (is_array($rows)) {
+            foreach ($rows as $row) {
+                if (!is_array($row)) {
+                    continue;
+                }
+                $label = sanitize_text_field($row['label'] ?? '');
+                $url = esc_url_raw(trim($row['url'] ?? ''));
+                if ($label !== '' && $url !== '') {
+                    $clean_rows[] = ['label' => $label, 'url' => $url];
+                }
             }
         }
 
-        $output[$field] = $valid_pages;
+        $output[$field] = array_values($clean_rows);
     }
 
     return $output;
@@ -420,86 +416,37 @@ function clinic_website_render_general_settings($section = 'logos')
 
                 <?php if ($section === 'footer') : ?>
                 <h3>۴. لینک‌های سریع فارسی</h3>
-
-                <?php
-                $footer_pages = get_pages([
-                    'post_status' => 'publish',
-                    'sort_column' => 'menu_order,post_title',
-                ]);
-
-                $selected_fa_pages = array_map(
-                    'absint',
-                    (array) $settings['footer_links_fa']
-                );
-                ?>
-
-                <div style="background:#fff;border:1px solid #ddd;padding:15px;max-width:650px;">
-                    <?php foreach ($footer_pages as $footer_page) : ?>
-
-                        <?php
-                        if (
-                            function_exists('clinic_website_is_language_root_page') &&
-                            clinic_website_is_language_root_page($footer_page->ID)
-                        ) {
-                            continue;
-                        }
-
-                        $page_language = clinic_website_get_page_language($footer_page->ID);
-
-                        if ($page_language !== 'fa') {
-                            continue;
-                        }
-                        ?>
-
-                        <label style="display:block;margin:10px 0;">
-                            <input type="checkbox"
-                                name="clinic_website_settings[footer_links_fa][]"
-                                value="<?php echo esc_attr($footer_page->ID); ?>"
-                                <?php checked(in_array((int) $footer_page->ID, $selected_fa_pages, true)); ?>>
-                            <?php echo esc_html($footer_page->post_title); ?>
-                        </label>
-
-                    <?php endforeach; ?>
+                <p>برای هر لینک، عنوان و آدرس دقیق صفحه را وارد کنید. آدرس می‌تواند مربوط به برگه، آرشیو اختصاصی پزشکان و خدمات یا هر مسیر معتبر دیگری باشد.</p>
+                <?php $fa_links = is_array($settings['footer_links_fa']) ? $settings['footer_links_fa'] : []; ?>
+                <div class="cws-footer-links-editor" data-language="fa">
+                    <div class="cws-footer-link-rows">
+                        <?php foreach ($fa_links as $index => $link) : ?>
+                            <div class="cws-footer-link-row">
+                                <input type="text" name="clinic_website_settings[footer_links_fa][<?php echo esc_attr($index); ?>][label]" value="<?php echo esc_attr($link['label'] ?? ''); ?>" placeholder="عنوان فارسی">
+                                <input type="url" dir="ltr" name="clinic_website_settings[footer_links_fa][<?php echo esc_attr($index); ?>][url]" value="<?php echo esc_attr($link['url'] ?? ''); ?>" placeholder="https://clinic20ramezan.ir/...">
+                                <button type="button" class="button cws-remove-footer-link">حذف</button>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                    <button type="button" class="button cws-add-footer-link">افزودن لینک فارسی</button>
                 </div>
 
                 <hr>
 
                 <h3>۵. English Quick Links</h3>
-
-                <?php
-                $selected_en_pages = array_map(
-                    'absint',
-                    (array) $settings['footer_links_en']
-                );
-                ?>
-
-                <div style="background:#fff;border:1px solid #ddd;padding:15px;max-width:650px;direction:ltr;">
-                    <?php foreach ($footer_pages as $footer_page) : ?>
-
-                        <?php
-                        if (
-                            function_exists('clinic_website_is_language_root_page') &&
-                            clinic_website_is_language_root_page($footer_page->ID)
-                        ) {
-                            continue;
-                        }
-
-                        $page_language = clinic_website_get_page_language($footer_page->ID);
-
-                        if ($page_language !== 'en') {
-                            continue;
-                        }
-                        ?>
-
-                        <label style="display:block;margin:10px 0;">
-                            <input type="checkbox"
-                                name="clinic_website_settings[footer_links_en][]"
-                                value="<?php echo esc_attr($footer_page->ID); ?>"
-                                <?php checked(in_array((int) $footer_page->ID, $selected_en_pages, true)); ?>>
-                            <?php echo esc_html($footer_page->post_title); ?>
-                        </label>
-
-                    <?php endforeach; ?>
+                <p>Enter a separate English title and destination URL for each link.</p>
+                <?php $en_links = is_array($settings['footer_links_en']) ? $settings['footer_links_en'] : []; ?>
+                <div class="cws-footer-links-editor" data-language="en" dir="ltr">
+                    <div class="cws-footer-link-rows">
+                        <?php foreach ($en_links as $index => $link) : ?>
+                            <div class="cws-footer-link-row">
+                                <input type="text" dir="ltr" name="clinic_website_settings[footer_links_en][<?php echo esc_attr($index); ?>][label]" value="<?php echo esc_attr($link['label'] ?? ''); ?>" placeholder="English title">
+                                <input type="url" dir="ltr" name="clinic_website_settings[footer_links_en][<?php echo esc_attr($index); ?>][url]" value="<?php echo esc_attr($link['url'] ?? ''); ?>" placeholder="https://clinic20ramezan.ir/en/...">
+                                <button type="button" class="button cws-remove-footer-link">Remove</button>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                    <button type="button" class="button cws-add-footer-link">Add English link</button>
                 </div>
 
                 <hr>
