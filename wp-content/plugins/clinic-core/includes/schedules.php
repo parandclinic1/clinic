@@ -426,7 +426,7 @@ function clinic_core_schedules_page() {
                     ?>
                     <a class="clinic-doctor-item<?php echo $doctor_id === (int) $doctor->ID ? ' is-selected' : ''; ?>"
                        href="<?php echo esc_url(add_query_arg(['page' => 'clinic-core-schedules', 'doctor_id' => $doctor->ID], admin_url('admin.php'))); ?>"
-                       data-name="<?php echo esc_attr(mb_strtolower($doctor->post_title, 'UTF-8')); ?>"
+                       data-name="<?php echo esc_attr(strtolower($doctor->post_title)); ?>"
                        data-specialties="<?php echo esc_attr(implode(',', $term_ids)); ?>">
                         <span class="clinic-doctor-item-main">
                             <strong><?php echo esc_html($doctor->post_title); ?></strong>
@@ -719,7 +719,7 @@ function clinic_core_schedules_page() {
                 const specialties = (item.dataset.specialties || '').split(',');
                 const matchesSpecialty = !specialty || specialties.includes(specialty);
                 const show = matchesName && matchesSpecialty;
-                item.hidden = !show;
+                item.style.display = show ? '' : 'none';
                 if (show) visible++;
             });
 
