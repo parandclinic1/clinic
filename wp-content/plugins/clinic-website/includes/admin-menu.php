@@ -64,7 +64,7 @@ function clinic_website_render_dashboard() {
             <div class="cws-dashboard-hero-content">
                 <span class="cws-dashboard-eyebrow">CLINIC WEBSITE MANAGEMENT</span>
                 <h1>مدیریت وب‌سایت درمانگاه</h1>
-                <p>از این بخش می‌توانید محتوای صفحات و تنظیمات اصلی وب‌سایت درمانگاه ۲۰ رمضان را مدیریت کنید.</p>
+                <p>از این بخش می‌توانید محتوای صفحه اصلی و تنظیمات عمومی وب‌سایت درمانگاه ۲۰ رمضان را مدیریت کنید.</p>
             </div>
             <div class="cws-dashboard-hero-icon" aria-hidden="true">
                 <span class="dashicons dashicons-admin-site-alt3"></span>
@@ -90,7 +90,7 @@ function clinic_website_render_dashboard() {
                 </div>
                 <h3>مدیریت صفحه اصلی</h3>
                 <p>مدیریت بنرها، اسلایدر و محتوای فارسی و انگلیسی صفحه اصلی.</p>
-                <a class="cws-dashboard-card-link" href="<?php echo esc_url(admin_url('admin.php?page=clinic-website-pages')); ?>">
+                <a class="cws-dashboard-card-link" href="<?php echo esc_url(admin_url('admin.php?page=clinic-website-home')); ?>">
                     <span>ورود به مدیریت صفحه اصلی</span>
                     <span class="dashicons dashicons-arrow-left-alt2" aria-hidden="true"></span>
                 </a>
