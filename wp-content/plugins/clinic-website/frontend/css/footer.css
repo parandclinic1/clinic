@@ -44,7 +44,7 @@
 
 .cw-footer-main {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 45px;
   padding: 65px 0 45px;
 }
@@ -282,22 +282,22 @@
 }
 
 
-/* ساعات فعالیت درمانگاه - نمایش فشرده */
+/* ساعات فعالیت درمانگاه - یک ردیف مستقل زیر ستون‌های فوتر */
 .cw-footer-hours {
-  min-width: 0;
+  width: 100%;
+  padding: 0 0 38px;
 }
 
 .cw-footer-hours .cw-footer-heading {
-  font-size: 15px;
-  margin-bottom: 13px;
-  padding-bottom: 8px;
-}
-
-.cw-footer-hours .cw-footer-heading::after {
-  width: 30px;
+  font-size: 17px;
+  margin-bottom: 20px;
+  padding-bottom: 13px;
 }
 
 .cw-footer-hours-list {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 12px;
   list-style: none;
   padding: 0;
   margin: 0;
@@ -305,44 +305,49 @@
 
 .cw-footer-hours-list li {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 7px;
-  padding: 3px 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  min-width: 0;
+  padding: 10px 12px;
   margin: 0;
-  border: 0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9px;
   color: var(--cw-footer-muted);
-  font-size: 11px;
-  line-height: 1.55;
+  font-size: 14px;
+  line-height: 1.8;
 }
 
 .cw-footer-hours-day {
   color: #fff;
-  font-weight: 500;
+  font-size: 14px;
+  font-weight: 600;
   white-space: nowrap;
-  flex: 0 0 auto;
 }
 
 .cw-footer-hours-time {
-  text-align: left;
+  text-align: right;
   direction: ltr;
-  font-size: 10.5px;
-  white-space: nowrap;
+  font-size: 14px;
+  white-space: normal;
 }
 
 .cw-footer[dir="ltr"] .cw-footer-hours-time {
-  text-align: right;
+  text-align: left;
+}
+
+@media (max-width: 1024px) {
+  .cw-footer-hours-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 600px) {
   .cw-footer-hours-list {
-    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 18px;
   }
 
   .cw-footer-hours-list li {
-    justify-content: flex-start;
-    gap: 8px;
+    padding: 9px 10px;
   }
 }
