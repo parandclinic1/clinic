@@ -280,3 +280,40 @@
     width: 100%;
 }
 }
+
+
+/* ساعات فعالیت درمانگاه */
+.cw-footer-hours-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.cw-footer-hours-list li {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 0 11px;
+  margin: 0 0 11px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  color: var(--cw-footer-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.cw-footer-hours-day {
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cw-footer-hours-time {
+  text-align: left;
+  direction: ltr;
+  overflow-wrap: anywhere;
+}
+
+.cw-footer[dir="ltr"] .cw-footer-hours-time {
+  text-align: right;
+}
