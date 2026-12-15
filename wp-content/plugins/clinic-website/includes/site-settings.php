@@ -126,7 +126,8 @@ function clinic_website_sanitize_settings($input)
 
     // لینک‌های سریع مستقل فارسی و انگلیسی (عنوان و آدرس)
     foreach (['footer_links_fa', 'footer_links_en'] as $field) {
-        $rows = $input[$field] ?? [];
+        $language_marker = $field === 'footer_links_fa' ? 'footer_links_fa_present' : 'footer_links_en_present';
+        $rows = isset($input[$language_marker]) ? ($input[$field] ?? []) : ($input[$field] ?? []);
         $clean_rows = [];
 
         if (is_array($rows)) {
@@ -418,7 +419,7 @@ function clinic_website_render_general_settings($section = 'logos')
                 <h3>۴. لینک‌های سریع فارسی</h3>
                 <p>برای هر لینک، عنوان و آدرس دقیق صفحه را وارد کنید. آدرس می‌تواند مربوط به برگه، آرشیو اختصاصی پزشکان و خدمات یا هر مسیر معتبر دیگری باشد.</p>
                 <?php $fa_links = is_array($settings['footer_links_fa']) ? $settings['footer_links_fa'] : []; ?>
-                <div class="cws-footer-links-editor" data-language="fa">
+                <input type="hidden" name="clinic_website_settings[footer_links_fa_present]" value="1">\n                <div class="cws-footer-links-editor" data-language="fa">
                     <div class="cws-footer-link-rows">
                         <?php foreach ($fa_links as $index => $link) : ?>
                             <div class="cws-footer-link-row">
@@ -436,7 +437,7 @@ function clinic_website_render_general_settings($section = 'logos')
                 <h3>۵. English Quick Links</h3>
                 <p>Enter a separate English title and destination URL for each link.</p>
                 <?php $en_links = is_array($settings['footer_links_en']) ? $settings['footer_links_en'] : []; ?>
-                <div class="cws-footer-links-editor" data-language="en" dir="ltr">
+                <input type="hidden" name="clinic_website_settings[footer_links_en_present]" value="1">\n                <div class="cws-footer-links-editor" data-language="en" dir="ltr">
                     <div class="cws-footer-link-rows">
                         <?php foreach ($en_links as $index => $link) : ?>
                             <div class="cws-footer-link-row">
