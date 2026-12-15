@@ -176,7 +176,7 @@ if ( ! function_exists( 'clinic_website_render_footer' ) ) {
                                             if ($is_closed) {
                                                 echo esc_html($is_english ? 'Closed' : 'تعطیل');
                                             } elseif (!empty($valid_intervals)) {
-                                                echo esc_html(implode('، ', $valid_intervals));
+                                                echo esc_html(implode($is_english ? ', ' : '، ', $valid_intervals));
                                             } else {
                                                 echo esc_html($is_english ? 'Not set' : 'ثبت نشده');
                                             }
