@@ -227,7 +227,7 @@ function clinic_website_render_general_settings()
 
     <div class="wrap clinic-website-settings" dir="rtl">
 
-        <h1>تنظیمات عمومی وب‌سایت</h1>
+        <h2>تنظیمات عمومی وب‌سایت</h2>
 
         <p>مدیریت لوگو، فونت و رنگ‌بندی هویت بصری درمانگاه.</p>
 
@@ -668,7 +668,7 @@ function clinic_website_settings_assets($hook)
     // فقط در صفحه تنظیمات عمومی اجرا شود
     if (
         !isset($_GET['page']) ||
-        sanitize_key(wp_unslash($_GET['page'])) !== 'clinic-website-settings'
+        sanitize_key(wp_unslash($_GET['page'])) !== 'clinic-website-settings' || (isset($_GET['section']) && sanitize_key(wp_unslash($_GET['section'])) !== 'general')
     ) {
         return;
     }
