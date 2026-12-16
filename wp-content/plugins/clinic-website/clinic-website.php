@@ -3,7 +3,7 @@
  * Plugin Name: Clinic Website
  * Plugin URI: https://clinic20ramezan.ir
  * Description: سیستم اختصاصی طراحی، مدیریت صفحات و محتوای وب‌سایت درمانگاه ۲۰ رمضان.
- * Version: 1.1.4
+ * Version: 1.1.5
  * Author: Clinic Development Team
  * Text Domain: clinic-website
  */
@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
 /**
  * اطلاعات و مسیرهای اصلی افزونه
  */
-define('CLINIC_WEBSITE_VERSION', '1.1.4');
+define('CLINIC_WEBSITE_VERSION', '1.1.5');
 define('CLINIC_WEBSITE_FILE', __FILE__);
 define('CLINIC_WEBSITE_PATH', plugin_dir_path(__FILE__));
 define('CLINIC_WEBSITE_URL', plugin_dir_url(__FILE__));
@@ -211,9 +211,47 @@ add_action('wp_enqueue_scripts', 'clinic_website_enqueue_frontend_styles');
 /**
  * بارگذاری استایل صفحه اصلی
  */
+function clinic_website_is_english_homepage()
+{
+    // مسیر بازنویسی‌شده /en/ که به صفحه اصلی وردپرس اشاره می‌کند.
+    if (get_query_var('cw_lang') === 'en' && is_front_page()) {
+        return true;
+    }
+
+    // برگه والد «English» که برای دسته‌بندی صفحات انگلیسی ساخته شده است.
+    if (is_page()) {
+        $page = get_queried_object();
+
+        if (
+            $page &&
+            $page->post_name === 'en' &&
+            (int) $page->post_parent === 0
+        ) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+/**
+ * نمایش قالب اختصاصی صفحه اصلی برای مسیر /en/ و برگه والد English.
+ */
+function clinic_website_english_home_template($template)
+{
+    if (!clinic_website_is_english_homepage()) {
+        return $template;
+    }
+
+    $custom_template = get_stylesheet_directory() . '/front-page.php';
+
+    return file_exists($custom_template) ? $custom_template : $template;
+}
+add_filter('template_include', 'clinic_website_english_home_template', 100);
+
 function clinic_website_home_styles()
 {
-    if (!is_front_page()) {
+    if (!is_front_page() && !clinic_website_is_english_homepage()) {
         return;
     }
 
@@ -231,7 +269,7 @@ add_action('wp_enqueue_scripts', 'clinic_website_home_styles');
  */
 function clinic_website_slider_scripts()
 {
-    if (!is_front_page()) {
+    if (!is_front_page() && !clinic_website_is_english_homepage()) {
         return;
     }
 
