@@ -71,12 +71,12 @@ function clinic_website_sanitize_settings($input)
 
     // رنگ‌ها
     $colors = [
-        'primary_color' => '#142B49',
-        'gold_color' => '#C6A15B',
-        'background_color' => '#F5F7FA',
+        'primary_color' => '#164A68',
+        'gold_color' => '#C5A46D',
+        'background_color' => '#F4F8FA',
         'surface_color' => '#FFFFFF',
-        'text_color' => '#263447',
-        'muted_color' => '#718096'
+        'text_color' => '#263B4A',
+        'muted_color' => '#718391'
     ];
 
     foreach ($colors as $field => $default) {
