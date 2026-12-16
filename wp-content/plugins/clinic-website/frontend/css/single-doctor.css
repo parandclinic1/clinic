@@ -7,11 +7,11 @@
 .cw-single-doctor {
     --doctor-navy: #102b4e;
     --doctor-navy-light: #1d416b;
-    --doctor-gold: #c9a45c;
-    --doctor-text: #26364a;
+    --doctor-gold: #C5A46D;
+    --doctor-text: #263B4A;
     --doctor-muted: #718096;
     --doctor-border: #e6ebf1;
-    --doctor-background: #f5f7fa;
+    --doctor-background: #F4F8FA;
 
     color: var(--doctor-text);
     background: #fff;
