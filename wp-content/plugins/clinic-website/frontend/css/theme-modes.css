@@ -335,3 +335,20 @@ html:not([data-theme="dark"]) .cw-homepage .cw-primary-button {
     background: var(--cw-gold);
     color: #173B50;
 }
+
+/* Dark-mode hero surfaces follow the refreshed blue-teal identity */
+html[data-theme="dark"] .cw-doctors-archive-hero,
+html[data-theme="dark"] .cw-services-archive-hero,
+html[data-theme="dark"] .cw-schedules-hero,
+html[data-theme="dark"] .cw-single-service-hero,
+html[data-theme="dark"] .cw-doctor-hero {
+    background: linear-gradient(125deg,#102D40 0%,#164A68 58%,#205B69 100%);
+}
+html[data-theme="dark"] .cw-homepage .cw-home-section,
+html[data-theme="dark"] .cw-homepage .cw-home-card,
+html[data-theme="dark"] .cw-homepage .cw-service-item,
+html[data-theme="dark"] .cw-homepage .cw-intro-card {
+    background: var(--cw-card-bg) !important;
+    color: var(--cw-text) !important;
+    border-color: var(--cw-border) !important;
+}
