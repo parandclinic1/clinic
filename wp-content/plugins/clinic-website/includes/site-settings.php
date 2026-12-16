@@ -73,7 +73,10 @@ function clinic_website_sanitize_settings($input)
     $colors = [
         'primary_color' => '#142B49',
         'gold_color' => '#C6A15B',
-        'background_color' => '#F5F7FA'
+        'background_color' => '#F5F7FA',
+        'surface_color' => '#FFFFFF',
+        'text_color' => '#263447',
+        'muted_color' => '#718096'
     ];
 
     foreach ($colors as $field => $default) {
@@ -183,6 +186,9 @@ function clinic_website_render_general_settings($section = 'logos')
         'primary_color' => '#142B49',
         'gold_color' => '#C6A15B',
         'background_color' => '#F5F7FA',
+        'surface_color' => '#FFFFFF',
+        'text_color' => '#263447',
+        'muted_color' => '#718096',
 
         // معرفی درمانگاه
         'footer_title_fa' => '',
@@ -536,12 +542,42 @@ function clinic_website_render_general_settings($section = 'logos')
                     </tr>
 
                     <tr>
-                        <th>رنگ پس‌زمینه</th>
+                        <th>رنگ پس‌زمینه اصلی</th>
                         <td>
                             <input type="color"
                                 name="clinic_website_settings[background_color]"
                                 value="<?php echo esc_attr($settings['background_color']); ?>">
                             <code><?php echo esc_html($settings['background_color']); ?></code>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>رنگ سطح کارت‌ها و پنل‌ها</th>
+                        <td>
+                            <input type="color"
+                                name="clinic_website_settings[surface_color]"
+                                value="<?php echo esc_attr($settings['surface_color']); ?>">
+                            <code><?php echo esc_html($settings['surface_color']); ?></code>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>رنگ متن اصلی</th>
+                        <td>
+                            <input type="color"
+                                name="clinic_website_settings[text_color]"
+                                value="<?php echo esc_attr($settings['text_color']); ?>">
+                            <code><?php echo esc_html($settings['text_color']); ?></code>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>رنگ متن فرعی</th>
+                        <td>
+                            <input type="color"
+                                name="clinic_website_settings[muted_color]"
+                                value="<?php echo esc_attr($settings['muted_color']); ?>">
+                            <code><?php echo esc_html($settings['muted_color']); ?></code>
                         </td>
                     </tr>
 
