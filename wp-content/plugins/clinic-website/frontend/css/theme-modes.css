@@ -187,3 +187,56 @@ html[data-theme="dark"] .cw-site-footer {
         transition: background-color .22s ease, color .22s ease, border-color .22s ease;
     }
 }
+
+
+/* Single doctor profile */
+html[data-theme="dark"] .cw-single-doctor {
+    background: var(--cw-background) !important;
+    color: var(--cw-text) !important;
+}
+
+html[data-theme="dark"] .cw-single-doctor .cw-doctor-content,
+html[data-theme="dark"] .cw-single-doctor .cw-doctor-section,
+html[data-theme="dark"] .cw-single-doctor .cw-doctor-schedule-day,
+html[data-theme="dark"] .cw-single-doctor .cw-doctor-service-card {
+    background: var(--cw-card-bg) !important;
+    color: var(--cw-text) !important;
+    border-color: var(--cw-border) !important;
+}
+
+html[data-theme="dark"] .cw-single-doctor .cw-doctor-description-text,
+html[data-theme="dark"] .cw-single-doctor .cw-doctor-schedule-day,
+html[data-theme="dark"] .cw-single-doctor .cw-doctor-service-info {
+    color: var(--cw-text) !important;
+}
+
+/* Single service page */
+html[data-theme="dark"] .cw-single-service {
+    background: var(--cw-background) !important;
+    color: var(--cw-text) !important;
+}
+
+html[data-theme="dark"] .cw-single-service .cw-service-detail,
+html[data-theme="dark"] .cw-single-service .cw-related-doctor-card {
+    background: var(--cw-card-bg) !important;
+    color: var(--cw-text) !important;
+    border-color: var(--cw-border) !important;
+}
+
+html[data-theme="dark"] .cw-single-service .cw-service-detail-body,
+html[data-theme="dark"] .cw-single-service .cw-service-detail-description,
+html[data-theme="dark"] .cw-single-service .cw-related-doctor-info {
+    color: var(--cw-text) !important;
+}
+
+/* Weekly schedule doctor cards */
+html[data-theme="dark"] .cw-schedules-page .cw-schedule-doctor {
+    background: var(--cw-card-bg) !important;
+    color: var(--cw-text) !important;
+    border-color: var(--cw-border) !important;
+}
+
+html[data-theme="dark"] .cw-schedules-page .cw-schedule-doctor-info,
+html[data-theme="dark"] .cw-schedules-page .cw-schedule-doctor-details {
+    color: var(--cw-text) !important;
+}
