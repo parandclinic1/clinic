@@ -46,7 +46,8 @@ function clinic_website_enqueue_theme_settings() {
         'persian_font' => [
             'vazirmatn' => '"Vazirmatn"',
             'iransans' => '"IRANSans"',
-            'estedad' => '"Estedad"'
+            'estedad' => '"Estedad"',
+            'yekan' => '"Yekan Bakh"'
         ],
         'english_font' => [
             'inter' => '"Inter"',
@@ -54,6 +55,63 @@ function clinic_website_enqueue_theme_settings() {
             'poppins' => '"Poppins"'
         ]
     ];
+
+    // Load only the selected Persian font, with its available local weights.
+    $font_faces = [
+        'iransans' => [
+            'family' => 'IRANSans',
+            'folder' => 'Iransans',
+            'weights' => [
+                100 => 'IRANSansXFaNum-Thin.ttf',
+                200 => 'IRANSansXFaNum-UltraLight.ttf',
+                300 => 'IRANSansXFaNum-Light.ttf',
+                400 => 'IRANSansXFaNum-Regular.ttf',
+                500 => 'IRANSansXFaNum-Medium.ttf',
+                600 => 'IRANSansXFaNum-DemiBold.ttf',
+                700 => 'IRANSansXFaNum-Bold.ttf',
+                800 => 'IRANSansXFaNum-ExtraBold.ttf',
+                900 => 'IRANSansXFaNum-Black.ttf',
+            ],
+        ],
+        'estedad' => [
+            'family' => 'Estedad',
+            'folder' => 'Estedad',
+            'weights' => [
+                100 => 'Estedad-Thin.ttf',
+                200 => 'Estedad-ExtraLight.ttf',
+                300 => 'Estedad-Light.ttf',
+                400 => 'Estedad-Regular.ttf',
+                500 => 'Estedad-Medium.ttf',
+                600 => 'Estedad-SemiBold.ttf',
+                700 => 'Estedad-Bold.ttf',
+                800 => 'Estedad-ExtraBold.ttf',
+                900 => 'Estedad-Black.ttf',
+            ],
+        ],
+        'yekan' => [
+            'family' => 'Yekan Bakh',
+            'folder' => 'yekan',
+            'weights' => [
+                100 => 'YekanBakh-Thin.ttf',
+                300 => 'YekanBakh-Light.ttf',
+                400 => 'YekanBakh-Regular.ttf',
+                600 => 'YekanBakh-SemiBold.ttf',
+                700 => 'YekanBakh-Bold.ttf',
+                800 => 'YekanBakh-ExtraBold.ttf',
+                900 => 'YekanBakh-Black.ttf',
+            ],
+        ],
+    ];
+
+    $selected_persian_font = $settings['persian_font'] ?? 'vazirmatn';
+    $font_face_css = '';
+    if (isset($font_faces[$selected_persian_font])) {
+        $font_config = $font_faces[$selected_persian_font];
+        foreach ($font_config['weights'] as $weight => $filename) {
+            $font_url = CLINIC_WEBSITE_URL . 'assets/fonts/' . $font_config['folder'] . '/' . $filename;
+            $font_face_css .= "@font-face{font-family:'" . $font_config['family'] . "';src:url('" . esc_url($font_url) . "') format('truetype');font-style:normal;font-weight:" . (int) $weight . ";font-display:swap;}\\n";
+        }
+    }
 
     $persian_font = $fonts['persian_font'][$settings['persian_font']]
         ?? '"Vazirmatn"';
@@ -86,7 +144,7 @@ function clinic_website_enqueue_theme_settings() {
         CLINIC_WEBSITE_VERSION
     );
 
-    $custom_css = "
+    $custom_css = $font_face_css . "
         :root {
             --cw-primary: {$primary};
             --cw-gold: {$gold};
