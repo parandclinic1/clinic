@@ -248,3 +248,9 @@ html[data-theme="dark"] .cw-schedules-page .cw-schedule-doctor-details {
 .cw-about-section-mark,.cw-about-phone-label:before{background-color:var(--cw-gold)}
 .cw-about-phone small,.cw-about-extension-list strong{color:var(--cw-gold)}
 .cw-archive-search,.cw-archive-select,.cw-about-phone-group,.cw-about-phone-main>a,.cw-about-extension-list li{background-color:var(--cw-input-bg);color:var(--cw-text);border-color:var(--cw-border)}
+
+.cw-doctors-archive-hero,.cw-services-archive-hero,.cw-schedules-hero,.cw-single-service-hero,.cw-doctor-hero{background:linear-gradient(135deg,var(--cw-primary),color-mix(in srgb,var(--cw-primary) 78%,#000))}
+.cw-homepage .cw-hero{background-color:var(--cw-primary)}
+.cw-homepage .cw-hero-button,.cw-homepage .cw-hero-button:hover,.cw-primary-button,.cw-button-gold{background-color:var(--cw-gold);border-color:var(--cw-gold)}
+.cw-homepage .cw-hero-button,.cw-homepage .cw-hero-button:hover,.cw-button-gold{color:var(--cw-primary)}
+.cw-doctor-card .cw-doctor-card-specialty,.cw-service-card .cw-service-category,.cw-schedules-day-icon{color:var(--cw-gold)}
