@@ -122,7 +122,9 @@ function clinic_website_render_header()
 
                 <input type="checkbox"
                        id="cw-theme-toggle"
-                       aria-label="تغییر تم روشن و تاریک">
+                       role="switch"
+                       aria-label="تغییر تم روشن و تاریک"
+                       aria-checked="false">
 
                 <span class="cw-theme-toggle-track">
                     <span class="cw-theme-toggle-thumb"></span>
