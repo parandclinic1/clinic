@@ -3,7 +3,7 @@
  * Plugin Name: Clinic Website
  * Plugin URI: https://clinic20ramezan.ir
  * Description: سیستم اختصاصی طراحی، مدیریت صفحات و محتوای وب‌سایت درمانگاه ۲۰ رمضان.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Author: Clinic Development Team
  * Text Domain: clinic-website
  */
