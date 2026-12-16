@@ -113,7 +113,8 @@ function clinic_website_render_header()
             <a class="cw-language-switch"
                href="<?php echo esc_url($language_url); ?>"
                aria-label="<?php echo esc_attr($target_language === 'en' ? 'Switch to English' : 'تغییر زبان به فارسی'); ?>">
-                <?php echo esc_html($language_label); ?>
+                <span class="cw-language-switch-icon" aria-hidden="true">◎</span>
+                <span class="cw-language-switch-label"><?php echo esc_html($language_label); ?></span>
             </a>
 
 
