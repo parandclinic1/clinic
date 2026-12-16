@@ -4,8 +4,8 @@
 ========================================= */
 
 .cw-services-archive {
-    background: #f5f7fa;
-    color: #263449;
+    background: #F4F8FA;
+    color: #263B4A;
     min-height: 60vh;
     direction: rtl;
 }
@@ -18,7 +18,7 @@
     padding: 75px 20px;
     text-align: center;
     color: #fff;
-    background: linear-gradient(135deg, #10243e 0%, #1d3858 100%);
+    background: linear-gradient(135deg, #123B55 0%, #286B7B 100%);
 }
 
 .cw-services-archive-hero::before,
@@ -57,7 +57,7 @@
 .cw-services-archive-eyebrow {
     display: inline-block;
     margin-bottom: 15px;
-    color: #e2bd68;
+    color: #D9C08B;
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 1px;
@@ -98,7 +98,7 @@
     min-width: 0;
     overflow: hidden;
     background: #fff;
-    border: 1px solid #e8edf3;
+    border: 1px solid #E4ECEF;
     border-radius: 16px;
     box-shadow: 0 5px 22px rgba(20, 42, 68, 0.06);
     transition: transform .25s ease, box-shadow .25s ease;
@@ -135,7 +135,7 @@
     justify-content: center;
     width: 100%;
     height: 100%;
-    color: #d2ad5b;
+    color: #C5A46D;
     font-size: 55px;
     background: linear-gradient(135deg, #edf2f7, #dce5ef);
 }
@@ -164,7 +164,7 @@
 }
 
 .cw-service-card-body h2 a:hover {
-    color: #bd9440;
+    color: #B58F50;
 }
 
 .cw-service-card-excerpt {
@@ -187,7 +187,7 @@
     margin-top: auto;
     padding: 10px 19px;
     color: #fff !important;
-    background: #173653;
+    background: #164A68;
     border-radius: 8px;
     font-size: 13px;
     font-weight: 700;
@@ -197,7 +197,7 @@
 
 .cw-service-card-button:hover {
     color: #fff !important;
-    background: #bd9440;
+    background: #B58F50;
     transform: translateY(-2px);
 }
 
@@ -216,7 +216,7 @@
     min-height: 40px;
     margin: 4px;
     padding: 5px 12px;
-    color: #173653;
+    color: #164A68;
     background: #fff;
     border: 1px solid #e1e7ee;
     border-radius: 8px;
@@ -226,8 +226,8 @@
 .cw-services-pagination .page-numbers.current,
 .cw-services-pagination .page-numbers:hover {
     color: #fff;
-    background: #173653;
-    border-color: #173653;
+    background: #164A68;
+    border-color: #164A68;
 }
 
 /* Empty State */
@@ -240,7 +240,7 @@
 }
 
 .cw-services-empty h2 {
-    color: #173653;
+    color: #164A68;
 }
 
 /* English Direction */
