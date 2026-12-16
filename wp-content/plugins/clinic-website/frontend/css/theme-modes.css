@@ -1,0 +1,189 @@
+/* Site-wide theme tokens and dark-mode surfaces */
+html {
+    color-scheme: light;
+}
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --cw-background: #101a28;
+    --cw-surface: #182638;
+    --cw-card-bg: #1b2b3f;
+    --cw-input-bg: #142235;
+    --cw-text: #e6edf5;
+    --cw-muted: #a7b5c6;
+    --cw-border: rgba(190, 207, 226, .16);
+    --cw-glass: rgba(18, 31, 47, .86);
+    --cw-glass-dark: rgba(8, 18, 31, .92);
+    --cw-shadow: 0 10px 30px rgba(0, 0, 0, .24);
+}
+
+html[data-theme="dark"] body {
+    background: var(--cw-background) !important;
+    color: var(--cw-text);
+}
+
+html[data-theme="dark"] .cw-site-header {
+    background: rgba(15, 27, 42, .84) !important;
+    border-bottom-color: rgba(190, 207, 226, .14);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, .22);
+}
+
+html[data-theme="dark"] .cw-primary-menu a,
+html[data-theme="dark"] .cw-header-site-name {
+    color: var(--cw-text);
+}
+
+html[data-theme="dark"] .cw-primary-menu a:hover,
+html[data-theme="dark"] .cw-primary-menu .current-menu-item > a,
+html[data-theme="dark"] .cw-primary-menu .current_page_item > a {
+    color: #fff;
+    background: rgba(255, 255, 255, .09);
+}
+
+html[data-theme="dark"] .cw-primary-menu .sub-menu {
+    background: #182638;
+    border-color: var(--cw-border);
+}
+
+html[data-theme="dark"] .cw-theme-toggle-track {
+    background: #52657b;
+}
+
+html[data-theme="dark"] .cw-theme-toggle input:checked + .cw-theme-toggle-track {
+    background: var(--cw-gold);
+}
+
+html[data-theme="dark"] .cw-theme-toggle-thumb {
+    background: #f8fafc;
+}
+
+/* Shared content surfaces */
+html[data-theme="dark"] .cw-about-page,
+html[data-theme="dark"] .cw-doctors-archive,
+html[data-theme="dark"] .cw-services-archive,
+html[data-theme="dark"] .cw-schedules-page {
+    background: var(--cw-background) !important;
+    color: var(--cw-text) !important;
+}
+
+html[data-theme="dark"] .cw-about-section,
+html[data-theme="dark"] .cw-about-contact-card,
+html[data-theme="dark"] .cw-about-social-card,
+html[data-theme="dark"] .cw-about-insurance-item,
+html[data-theme="dark"] .cw-doctor-card,
+html[data-theme="dark"] .cw-service-card,
+html[data-theme="dark"] .cw-schedules-day,
+html[data-theme="dark"] .cw-schedules-doctor,
+html[data-theme="dark"] .cw-archive-filters,
+html[data-theme="dark"] .cw-filter-empty {
+    background: var(--cw-card-bg) !important;
+    color: var(--cw-text) !important;
+    border-color: var(--cw-border) !important;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, .18);
+}
+
+html[data-theme="dark"] .cw-about-section-heading h2,
+html[data-theme="dark"] .cw-about-contact-heading h2,
+html[data-theme="dark"] .cw-about-contact-card h3,
+html[data-theme="dark"] .cw-about-social-card h3,
+html[data-theme="dark"] .cw-about-section-text,
+html[data-theme="dark"] .cw-about-address,
+html[data-theme="dark"] .cw-about-phone-label,
+html[data-theme="dark"] .cw-about-phone a,
+html[data-theme="dark"] .cw-about-extension-list li,
+html[data-theme="dark"] .cw-about-insurance-item span,
+html[data-theme="dark"] .cw-doctors-archive-content,
+html[data-theme="dark"] .cw-services-archive-content,
+html[data-theme="dark"] .cw-schedules-content {
+    color: var(--cw-text) !important;
+}
+
+html[data-theme="dark"] .cw-about-phone-group,
+html[data-theme="dark"] .cw-about-phone,
+html[data-theme="dark"] .cw-about-phone-main > a,
+html[data-theme="dark"] .cw-about-extension-list li,
+html[data-theme="dark"] .cw-about-social-list a,
+html[data-theme="dark"] .cw-archive-search,
+html[data-theme="dark"] .cw-archive-select,
+html[data-theme="dark"] .cw-schedules-day,
+html[data-theme="dark"] .cw-schedules-doctor {
+    background: var(--cw-input-bg) !important;
+    color: var(--cw-text) !important;
+    border-color: var(--cw-border) !important;
+}
+
+html[data-theme="dark"] .cw-archive-search-label,
+html[data-theme="dark"] .cw-archive-select-label,
+html[data-theme="dark"] .cw-archive-search-label > span,
+html[data-theme="dark"] .cw-archive-select-label > span,
+html[data-theme="dark"] .cw-archive-count,
+html[data-theme="dark"] .cw-doctor-card h2,
+html[data-theme="dark"] .cw-service-card h2,
+html[data-theme="dark"] .cw-schedules-day h2,
+html[data-theme="dark"] .cw-schedules-day h3 {
+    color: var(--cw-text) !important;
+}
+
+html[data-theme="dark"] .cw-archive-search::placeholder {
+    color: var(--cw-muted) !important;
+}
+
+html[data-theme="dark"] .cw-archive-count {
+    background: #22354b !important;
+    border-color: var(--cw-border) !important;
+}
+
+html[data-theme="dark"] .cw-doctor-card p,
+html[data-theme="dark"] .cw-service-card p,
+html[data-theme="dark"] .cw-schedules-day p {
+    color: var(--cw-muted) !important;
+}
+
+/* Homepage content sections and cards */
+html[data-theme="dark"] .cw-homepage {
+    background: var(--cw-background);
+    color: var(--cw-text);
+}
+
+html[data-theme="dark"] .cw-homepage section:not(.cw-hero),
+html[data-theme="dark"] .cw-homepage .cw-home-section,
+html[data-theme="dark"] .cw-homepage .cw-home-card,
+html[data-theme="dark"] .cw-homepage .cw-service-item,
+html[data-theme="dark"] .cw-homepage .cw-intro-card {
+    background-color: var(--cw-background);
+    color: var(--cw-text);
+}
+
+html[data-theme="dark"] .cw-homepage .cw-home-card,
+html[data-theme="dark"] .cw-homepage .cw-service-item,
+html[data-theme="dark"] .cw-homepage .cw-intro-card {
+    border-color: var(--cw-border);
+    box-shadow: 0 8px 26px rgba(0, 0, 0, .18);
+}
+
+html[data-theme="dark"] .cw-homepage h2,
+html[data-theme="dark"] .cw-homepage h3,
+html[data-theme="dark"] .cw-homepage .cw-home-section-title {
+    color: var(--cw-text);
+}
+
+html[data-theme="dark"] .cw-homepage p,
+html[data-theme="dark"] .cw-homepage .cw-home-section-description {
+    color: var(--cw-muted);
+}
+
+/* Keep the footer's existing dark brand treatment in both modes. */
+html[data-theme="dark"] .cw-site-footer {
+    filter: brightness(.92);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html,
+    html body,
+    html body .cw-site-header,
+    html body .cw-about-section,
+    html body .cw-doctor-card,
+    html body .cw-service-card {
+        transition: background-color .22s ease, color .22s ease, border-color .22s ease;
+    }
+}
