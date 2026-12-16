@@ -174,10 +174,7 @@ html[data-theme="dark"] .cw-homepage .cw-home-section-description {
     color: var(--cw-muted);
 }
 
-/* Keep the footer's existing dark brand treatment in both modes. */
-html[data-theme="dark"] .cw-site-footer {
-    filter: brightness(.92);
-}
+/* Footer theme colors are defined with the footer component styles. */
 
 @media (prefers-reduced-motion: no-preference) {
     html,
