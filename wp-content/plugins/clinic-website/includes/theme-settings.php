@@ -11,15 +11,32 @@ add_action('wp_enqueue_scripts', 'clinic_website_enqueue_theme_settings');
 
 function clinic_website_enqueue_theme_settings() {
 
+    // One-time palette refresh: preserve fonts, logos, footer and all other settings.
+    $palette_version = 'clinic-medical-palette-2026-12-v1';
+    if (get_option('clinic_website_palette_version') !== $palette_version) {
+        $saved_settings = get_option('clinic_website_settings', []);
+        $saved_settings = is_array($saved_settings) ? $saved_settings : [];
+        $saved_settings = array_merge($saved_settings, [
+            'primary_color' => '#164A68',
+            'gold_color' => '#C5A46D',
+            'background_color' => '#F4F8FA',
+            'surface_color' => '#FFFFFF',
+            'text_color' => '#263B4A',
+            'muted_color' => '#718391',
+        ]);
+        update_option('clinic_website_settings', $saved_settings);
+        update_option('clinic_website_palette_version', $palette_version);
+    }
+
     $settings = wp_parse_args(
         get_option('clinic_website_settings', []),
         [
-            'primary_color' => '#142B49',
-            'gold_color' => '#C6A15B',
-            'background_color' => '#F5F7FA',
+            'primary_color' => '#164A68',
+            'gold_color' => '#C5A46D',
+            'background_color' => '#F4F8FA',
             'surface_color' => '#FFFFFF',
-            'text_color' => '#263447',
-            'muted_color' => '#718096',
+            'text_color' => '#263B4A',
+            'muted_color' => '#718391',
             'persian_font' => 'vazirmatn',
             'english_font' => 'inter'
         ]
@@ -81,11 +98,11 @@ function clinic_website_enqueue_theme_settings() {
             --cw-muted: {$muted};
 
             --cw-white: #ffffff;
-            --cw-border: rgba(20, 43, 73, 0.10);
-            --cw-glass: rgba(255, 255, 255, 0.78);
-            --cw-glass-dark: rgba(20, 43, 73, 0.82);
+            --cw-border: rgba(22, 74, 104, 0.10);
+            --cw-glass: rgba(255, 255, 255, 0.84);
+            --cw-glass-dark: rgba(22, 74, 104, 0.82);
 
-            --cw-shadow: 0 8px 30px rgba(20, 43, 73, 0.08);
+            --cw-shadow: 0 8px 30px rgba(22, 74, 104, 0.08);
             --cw-radius: 16px;
             --cw-radius-small: 10px;
 
