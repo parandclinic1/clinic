@@ -31,6 +31,9 @@
             return;
         }
 
+        // Sync the switch UI with the theme applied before page rendering.
+        applyTheme(readTheme());
+
         toggle.addEventListener('change', function () {
             var selected = toggle.checked ? 'dark' : 'light';
             applyTheme(selected);
