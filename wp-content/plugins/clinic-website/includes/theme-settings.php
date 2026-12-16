@@ -17,6 +17,9 @@ function clinic_website_enqueue_theme_settings() {
             'primary_color' => '#142B49',
             'gold_color' => '#C6A15B',
             'background_color' => '#F5F7FA',
+            'surface_color' => '#FFFFFF',
+            'text_color' => '#263447',
+            'muted_color' => '#718096',
             'persian_font' => 'vazirmatn',
             'english_font' => 'inter'
         ]
@@ -50,6 +53,15 @@ function clinic_website_enqueue_theme_settings() {
     $background = sanitize_hex_color($settings['background_color'])
         ?: '#F5F7FA';
 
+    $surface = sanitize_hex_color($settings['surface_color'] ?? '')
+        ?: '#FFFFFF';
+
+    $text = sanitize_hex_color($settings['text_color'] ?? '')
+        ?: '#263447';
+
+    $muted = sanitize_hex_color($settings['muted_color'] ?? '')
+        ?: '#718096';
+
     wp_enqueue_style(
         'clinic-website-variables',
         CLINIC_WEBSITE_URL . 'frontend/css/variables.css',
@@ -62,13 +74,15 @@ function clinic_website_enqueue_theme_settings() {
             --cw-primary: {$primary};
             --cw-gold: {$gold};
             --cw-background: {$background};
+            --cw-surface: {$surface};
+            --cw-card-bg: {$surface};
+            --cw-input-bg: {$surface};
+            --cw-text: {$text};
+            --cw-muted: {$muted};
 
             --cw-white: #ffffff;
-            --cw-text: #263447;
-            --cw-muted: #718096;
-
             --cw-border: rgba(20, 43, 73, 0.10);
-            --cw-glass: rgba(255, 255, 255, 0.72);
+            --cw-glass: rgba(255, 255, 255, 0.78);
             --cw-glass-dark: rgba(20, 43, 73, 0.82);
 
             --cw-shadow: 0 8px 30px rgba(20, 43, 73, 0.08);
@@ -98,5 +112,28 @@ function clinic_website_enqueue_theme_settings() {
     wp_add_inline_style(
         'clinic-website-variables',
         $custom_css
+    );
+
+    wp_enqueue_script(
+        'clinic-website-theme',
+        CLINIC_WEBSITE_URL . 'frontend/js/theme.js',
+        [],
+        CLINIC_WEBSITE_VERSION,
+        false
+    );
+}
+
+/**
+ * بارگذاری استایل‌های حالت تاریک پس از استایل تمام صفحات.
+ */
+add_action('wp_enqueue_scripts', 'clinic_website_enqueue_theme_mode_styles', 99);
+
+function clinic_website_enqueue_theme_mode_styles()
+{
+    wp_enqueue_style(
+        'clinic-website-theme-modes',
+        CLINIC_WEBSITE_URL . 'frontend/css/theme-modes.css',
+        ['clinic-website-variables'],
+        CLINIC_WEBSITE_VERSION
     );
 }
