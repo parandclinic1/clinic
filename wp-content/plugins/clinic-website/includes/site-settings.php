@@ -56,7 +56,7 @@ function clinic_website_sanitize_settings($input)
 
     // فونت‌ها
     $fonts = [
-        'persian_font' => ['vazirmatn', 'iransans', 'estedad'],
+        'persian_font' => ['vazirmatn', 'iransans', 'estedad', 'yekan'],
         'english_font' => ['inter', 'roboto', 'poppins']
     ];
 
@@ -498,6 +498,7 @@ function clinic_website_render_general_settings($section = 'logos')
                                 <option value="vazirmatn" <?php selected($settings['persian_font'], 'vazirmatn'); ?>>وزیرمتن</option>
                                 <option value="iransans" <?php selected($settings['persian_font'], 'iransans'); ?>>ایران‌سنس</option>
                                 <option value="estedad" <?php selected($settings['persian_font'], 'estedad'); ?>>استعداد</option>
+                                <option value="yekan" <?php selected($settings['persian_font'], 'yekan'); ?>>یکان‌بخ</option>
                             </select>
                         </td>
                     </tr>
