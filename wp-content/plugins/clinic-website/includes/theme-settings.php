@@ -109,7 +109,7 @@ function clinic_website_enqueue_theme_settings() {
         $font_config = $font_faces[$selected_persian_font];
         foreach ($font_config['weights'] as $weight => $filename) {
             $font_url = CLINIC_WEBSITE_URL . 'assets/fonts/' . $font_config['folder'] . '/' . $filename;
-            $font_face_css .= "@font-face{font-family:'" . $font_config['family'] . "';src:url('" . esc_url($font_url) . "') format('truetype');font-style:normal;font-weight:" . (int) $weight . ";font-display:swap;}\\n";
+            $font_face_css .= "@font-face{font-family:'" . $font_config['family'] . "';src:url('" . esc_url($font_url) . "') format('truetype');font-style:normal;font-weight:" . (int) $weight . ";font-display:swap;}\n";
         }
     }
 
