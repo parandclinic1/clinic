@@ -16,7 +16,7 @@
     width: 100%;
     min-height: 560px;
     overflow: hidden;
-    background: #142b49;
+    background: #164A68;
     isolation: isolate;
 }
 
@@ -80,8 +80,8 @@
     min-height: 50px;
     padding: 12px 32px;
     border-radius: 8px;
-    background: #c9a45c;
-    color: #142b49;
+    background: #C5A46D;
+    color: #164A68;
     font-size: 16px;
     font-weight: 700;
     text-decoration: none;
@@ -90,7 +90,7 @@
 
 .cw-hero-button:hover {
     background: #e0bd78;
-    color: #142b49;
+    color: #164A68;
     transform: translateY(-2px);
 }
 
@@ -141,7 +141,7 @@
 .cw-about {
     width: 100%;
     padding: 90px 0;
-    background: #f5f7fa;
+    background: #F4F8FA;
 }
 
 .cw-about-container {
@@ -183,7 +183,7 @@
     position: relative;
     margin: 0 0 28px;
     padding-bottom: 18px;
-    color: #142b49;
+    color: #164A68;
     font-size: clamp(25px, 3vw, 36px);
     font-weight: 800;
     line-height: 1.7;
@@ -197,7 +197,7 @@
     width: 75px;
     height: 4px;
     border-radius: 5px;
-    background: #c9a45c;
+    background: #C5A46D;
 }
 
 .cw-about-description {
@@ -280,7 +280,7 @@
 
 .cw-services-header h2 {
     margin: 0 0 15px;
-    color: #142b49;
+    color: #164A68;
     font-size: clamp(26px, 3vw, 36px);
     font-weight: 800;
     line-height: 1.7;
@@ -303,7 +303,7 @@
 .cw-service-card {
     overflow: hidden;
     background: #ffffff;
-    border: 1px solid #e8edf3;
+    border: 1px solid #E4ECEF;
     border-radius: 16px;
     box-shadow: 0 8px 25px rgba(20, 43, 73, 0.07);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -341,7 +341,7 @@
 
 .cw-service-content h3 {
     margin: 0 0 12px;
-    color: #142b49;
+    color: #164A68;
     font-size: 20px;
     font-weight: 800;
     line-height: 1.8;
@@ -366,7 +366,7 @@
     margin-top: auto;
     padding: 9px 22px;
     border-radius: 7px;
-    background: #142b49;
+    background: #164A68;
     color: #ffffff;
     font-size: 14px;
     font-weight: 700;
@@ -375,8 +375,8 @@
 }
 
 .cw-service-link:hover {
-    background: #c9a45c;
-    color: #142b49;
+    background: #C5A46D;
+    color: #164A68;
 }
 
 .cw-services-footer {
@@ -390,17 +390,17 @@
     justify-content: center;
     min-height: 48px;
     padding: 11px 30px;
-    border: 1px solid #c9a45c;
+    border: 1px solid #C5A46D;
     border-radius: 8px;
-    color: #142b49;
+    color: #164A68;
     font-weight: 700;
     text-decoration: none;
     transition: 0.25s ease;
 }
 
 .cw-services-footer a:hover {
-    background: #c9a45c;
-    color: #142b49;
+    background: #C5A46D;
+    color: #164A68;
 }
 
 /* English Direction */
@@ -456,7 +456,7 @@
 .cw-slider {
     width: 100%;
     padding: 65px 0;
-    background: #f5f7fa;
+    background: #F4F8FA;
 }
 
 .cw-slider-container {
@@ -465,7 +465,7 @@
     margin: 0 auto;
     overflow: hidden;
     border-radius: 18px;
-    background: #142b49;
+    background: #164A68;
     box-shadow: 0 12px 35px rgba(20, 43, 73, 0.14);
 }
 
@@ -545,8 +545,8 @@
     min-height: 44px;
     padding: 10px 26px;
     border-radius: 7px;
-    background: #c9a45c;
-    color: #142b49;
+    background: #C5A46D;
+    color: #164A68;
     font-size: 14px;
     font-weight: 800;
     text-decoration: none;
@@ -555,7 +555,7 @@
 
 .cw-slide-button:hover {
     background: #ffffff;
-    color: #142b49;
+    color: #164A68;
 }
 
 /* Slider Arrows */
@@ -577,8 +577,8 @@
 }
 
 .cw-slider-arrow:hover {
-    background: #c9a45c;
-    color: #142b49;
+    background: #C5A46D;
+    color: #164A68;
 }
 
 .cw-slider-prev {
@@ -615,7 +615,7 @@
 
 .cw-slider-dot.is-active {
     width: 28px;
-    background: #c9a45c;
+    background: #C5A46D;
 }
 
 /* English Direction */
