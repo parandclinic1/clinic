@@ -5,18 +5,18 @@
 
 :root {
     /* Brand Colors */
-    --cw-primary: #142B49;
-    --cw-gold: #C6A15B;
-    --cw-background: #F5F7FA;
+    --cw-primary: #164A68;
+    --cw-gold: #C5A46D;
+    --cw-background: #F4F8FA;
 
     /* Neutral Colors */
     --cw-white: #ffffff;
-    --cw-text: #263447;
-    --cw-muted: #718096;
+    --cw-text: #263B4A;
+    --cw-muted: #718391;
 
     /* Glassmorphism */
     --cw-glass: rgba(255, 255, 255, 0.72);
-    --cw-glass-dark: rgba(20, 43, 73, 0.82);
+    --cw-glass-dark: rgba(22, 74, 104, 0.82);
     --cw-glass-border: rgba(255, 255, 255, 0.45);
     --cw-glass-blur: 16px;
 
