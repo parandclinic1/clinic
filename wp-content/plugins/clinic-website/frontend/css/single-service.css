@@ -4,14 +4,14 @@
 ========================================= */
 
 .cw-single-service {
-    --cw-navy: #173653;
-    --cw-navy-dark: #10243e;
-    --cw-gold: #bd9440;
-    --cw-text: #263449;
+    --cw-navy: #164A68;
+    --cw-navy-dark: #123B55;
+    --cw-gold: #B58F50;
+    --cw-text: #263B4A;
     --cw-muted: #68778a;
-    --cw-border: #e8edf3;
+    --cw-border: #E4ECEF;
 
-    background: #f5f7fa;
+    background: #F4F8FA;
     color: var(--cw-text);
     min-height: 60vh;
     direction: rtl;
@@ -36,7 +36,7 @@
     padding: 75px 20px;
     text-align: center;
     color: #fff;
-    background: linear-gradient(135deg, #10243e 0%, #1d3858 100%);
+    background: linear-gradient(135deg, #123B55 0%, #286B7B 100%);
 }
 
 .cw-single-service-hero::before,
@@ -70,7 +70,7 @@
 .cw-single-service-eyebrow {
     display: inline-block;
     margin-bottom: 15px;
-    color: #e2bd68;
+    color: #D9C08B;
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 1px;
