@@ -5,15 +5,17 @@ html {
 
 html[data-theme="dark"] {
     color-scheme: dark;
-    --cw-background: #101a28;
-    --cw-surface: #182638;
-    --cw-card-bg: #1b2b3f;
-    --cw-input-bg: #142235;
-    --cw-text: #e6edf5;
-    --cw-muted: #a7b5c6;
-    --cw-border: rgba(190, 207, 226, .16);
-    --cw-glass: rgba(18, 31, 47, .86);
-    --cw-glass-dark: rgba(8, 18, 31, .92);
+    --cw-primary: #78B8C6;
+    --cw-gold: #D8BC82;
+    --cw-background: #101F2B;
+    --cw-surface: #192D3B;
+    --cw-card-bg: #1D3443;
+    --cw-input-bg: #152A38;
+    --cw-text: #EAF1F4;
+    --cw-muted: #A9BBC4;
+    --cw-border: rgba(184, 211, 220, .16);
+    --cw-glass: rgba(16, 31, 43, .88);
+    --cw-glass-dark: rgba(8, 20, 29, .94);
     --cw-shadow: 0 10px 30px rgba(0, 0, 0, .24);
 }
 
@@ -254,3 +256,82 @@ html[data-theme="dark"] .cw-schedules-page .cw-schedule-doctor-details {
 .cw-homepage .cw-hero-button,.cw-homepage .cw-hero-button:hover,.cw-primary-button,.cw-button-gold{background-color:var(--cw-gold);border-color:var(--cw-gold)}
 .cw-homepage .cw-hero-button,.cw-homepage .cw-hero-button:hover,.cw-button-gold{color:var(--cw-primary)}
 .cw-doctor-card .cw-doctor-card-specialty,.cw-service-card .cw-service-category,.cw-schedules-day-icon{color:var(--cw-gold)}
+
+
+/* Refined light palette: clean clinical surfaces with restrained champagne accents */
+html:not([data-theme="dark"]) body {
+    background: var(--cw-background) !important;
+    color: var(--cw-text);
+}
+html:not([data-theme="dark"]) .cw-site-header {
+    background: rgba(255,255,255,.86) !important;
+    border-bottom-color: rgba(22,74,104,.12);
+}
+html:not([data-theme="dark"]) .cw-primary-menu a:hover,
+html:not([data-theme="dark"]) .cw-primary-menu .current-menu-item>a,
+html:not([data-theme="dark"]) .cw-primary-menu .current_page_item>a {
+    color: var(--cw-primary);
+    background: rgba(22,74,104,.07);
+}
+html:not([data-theme="dark"]) .cw-about-page,
+html:not([data-theme="dark"]) .cw-doctors-archive,
+html:not([data-theme="dark"]) .cw-services-archive,
+html:not([data-theme="dark"]) .cw-schedules-page,
+html:not([data-theme="dark"]) .cw-single-service {
+    background: var(--cw-background) !important;
+    color: var(--cw-text) !important;
+}
+html:not([data-theme="dark"]) .cw-about-section,
+html:not([data-theme="dark"]) .cw-about-contact-card,
+html:not([data-theme="dark"]) .cw-about-social-card,
+html:not([data-theme="dark"]) .cw-about-insurance-item,
+html:not([data-theme="dark"]) .cw-doctor-card,
+html:not([data-theme="dark"]) .cw-service-card,
+html:not([data-theme="dark"]) .cw-schedules-day,
+html:not([data-theme="dark"]) .cw-schedule-doctor,
+html:not([data-theme="dark"]) .cw-archive-filters,
+html:not([data-theme="dark"]) .cw-service-detail,
+html:not([data-theme="dark"]) .cw-related-doctor-card {
+    background: var(--cw-surface) !important;
+    color: var(--cw-text);
+    border-color: rgba(22,74,104,.10);
+}
+html:not([data-theme="dark"]) .cw-archive-search,
+html:not([data-theme="dark"]) .cw-archive-select {
+    background: #FFFFFF !important;
+    color: var(--cw-text) !important;
+    border-color: rgba(22,74,104,.16) !important;
+}
+html:not([data-theme="dark"]) .cw-archive-search:focus,
+html:not([data-theme="dark"]) .cw-archive-select:focus {
+    border-color: var(--cw-gold) !important;
+    box-shadow: 0 0 0 4px rgba(197,164,109,.16) !important;
+}
+html:not([data-theme="dark"]) .cw-doctors-archive-hero,
+html:not([data-theme="dark"]) .cw-services-archive-hero,
+html:not([data-theme="dark"]) .cw-schedules-hero,
+html:not([data-theme="dark"]) .cw-single-service-hero,
+html:not([data-theme="dark"]) .cw-doctor-hero {
+    background: linear-gradient(125deg,#123B55 0%,#164A68 58%,#286B7B 100%);
+}
+html:not([data-theme="dark"]) .cw-homepage {
+    background: var(--cw-background);
+    color: var(--cw-text);
+}
+html:not([data-theme="dark"]) .cw-homepage .cw-home-section,
+html:not([data-theme="dark"]) .cw-homepage .cw-home-card,
+html:not([data-theme="dark"]) .cw-homepage .cw-service-item,
+html:not([data-theme="dark"]) .cw-homepage .cw-intro-card {
+    background-color: var(--cw-surface);
+    border-color: rgba(22,74,104,.10);
+}
+html:not([data-theme="dark"]) .cw-homepage h2,
+html:not([data-theme="dark"]) .cw-homepage h3,
+html:not([data-theme="dark"]) .cw-homepage .cw-home-section-title {
+    color: var(--cw-primary);
+}
+html:not([data-theme="dark"]) .cw-homepage .cw-hero-button,
+html:not([data-theme="dark"]) .cw-homepage .cw-primary-button {
+    background: var(--cw-gold);
+    color: #173B50;
+}
