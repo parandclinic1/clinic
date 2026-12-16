@@ -240,3 +240,11 @@ html[data-theme="dark"] .cw-schedules-page .cw-schedule-doctor-info,
 html[data-theme="dark"] .cw-schedules-page .cw-schedule-doctor-details {
     color: var(--cw-text) !important;
 }
+
+/* Configurable brand palette: shared by light and dark modes */
+.cw-about-page,.cw-doctors-archive,.cw-services-archive,.cw-schedules-page,.cw-single-service{background-color:var(--cw-background);color:var(--cw-text)}
+.cw-about-section,.cw-about-contact-card,.cw-about-social-card,.cw-about-insurance-item,.cw-doctor-card,.cw-service-card,.cw-schedules-day,.cw-schedule-doctor,.cw-archive-filters,.cw-service-detail,.cw-related-doctor-card{background-color:var(--cw-surface);color:var(--cw-text);border-color:var(--cw-border)}
+.cw-about-section-heading h2,.cw-about-contact-heading h2,.cw-about-contact-card h3,.cw-about-social-card h3,.cw-about-phone a,.cw-about-map-text-link,.cw-about-phone-main>a,.cw-doctor-card h2,.cw-service-card h2,.cw-schedules-day h2,.cw-schedules-day h3,.cw-single-service .cw-service-detail-body h2,.cw-single-service .cw-related-doctors-heading,.cw-single-doctor .cw-doctor-section-heading,.cw-archive-search-label,.cw-archive-select-label{color:var(--cw-primary)}
+.cw-about-section-mark,.cw-about-phone-label:before{background-color:var(--cw-gold)}
+.cw-about-phone small,.cw-about-extension-list strong{color:var(--cw-gold)}
+.cw-archive-search,.cw-archive-select,.cw-about-phone-group,.cw-about-phone-main>a,.cw-about-extension-list li{background-color:var(--cw-input-bg);color:var(--cw-text);border-color:var(--cw-border)}
