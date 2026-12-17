@@ -325,6 +325,16 @@ function clinic_core_schedules_page() {
         if (!is_array($schedule)) {
             $schedule = [];
         }
+
+        // پیش‌انتخاب روزهای حضور استخراج‌شده از اکسل، تا زمان تکمیل ساعت‌ها.
+        if (empty($schedule)) {
+            $imported_days = get_post_meta($doctor_id, '_clinic_doctor_imported_attendance_days', true);
+            if (is_array($imported_days)) {
+                foreach ($imported_days as $day) {
+                    $schedule[] = ['day' => sanitize_key($day), 'start' => '', 'end' => ''];
+                }
+            }
+        }
     }
 
     /*

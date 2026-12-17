@@ -691,3 +691,109 @@ add_action(
     'save_post_clinic_doctor',
     'clinic_core_save_doctor_services'
 );
+
+
+/* Import doctor names, specialties and attendance days from the clinic spreadsheet. */
+function clinic_core_seed_spreadsheet_doctors() {
+    if (!current_user_can('manage_options') || get_option('clinic_core_spreadsheet_doctors_imported')) return;
+
+    $doctors = [
+        ['name'=>'خانم دکتر ابراهیمی','specialty'=>'فوق تخصص خون','days'=>['sunday']],
+        ['name'=>'آقای دکتر حسین‌پور','specialty'=>'متخصص ارتوپدی','days'=>['monday','wednesday']],
+        ['name'=>'آقای دکتر اندامی','specialty'=>'متخصص داخلی مغز و اعصاب','days'=>['tuesday']],
+        ['name'=>'خانم دکتر الهامی‌نژاد','specialty'=>'متخصص قلب و عروق','days'=>['saturday','monday','wednesday']],
+        ['name'=>'آقای دکتر کیانی‌فر','specialty'=>'متخصص قلب و عروق','days'=>['thursday']],
+        ['name'=>'خانم خندان','specialty'=>'کارشناس‌ارشد روانشناسی','days'=>['sunday','monday']],
+        ['name'=>'خانم معصومی','specialty'=>'کارشناس‌ارشد روانشناسی','days'=>['wednesday','thursday']],
+        ['name'=>'آقای دکتر میرزایی','specialty'=>'دکتری روانشناسی','days'=>['sunday','monday','tuesday','wednesday','friday']],
+        ['name'=>'خانم علیشاه‌نژاد','specialty'=>'کارشناس‌ارشد شنوایی‌سنجی','days'=>['wednesday']],
+        ['name'=>'آقای پیراسته','specialty'=>'کارشناس‌ارشد بینایی‌سنجی','days'=>['sunday','tuesday','thursday']],
+        ['name'=>'خانم فیضعلی','specialty'=>'کارشناس علوم تغذیه','days'=>['monday']],
+        ['name'=>'آقای دکتر حاج‌منوچهری','specialty'=>'متخصص داخلی مغز و اعصاب','days'=>['sunday']],
+        ['name'=>'آقای دکتر اشراقی','specialty'=>'متخصص گوش، حلق و بینی','days'=>['tuesday']],
+        ['name'=>'آقای دکتر حسنی','specialty'=>'متخصص چشم پزشکی','days'=>['sunday','tuesday']],
+        ['name'=>'آقای دکتر گنجعلی','specialty'=>'متخصص و جراح اورولوژی','days'=>['tuesday']],
+        ['name'=>'خانم دکتر بختیاری','specialty'=>'متخصص زنان و زایمان','days'=>['monday']],
+        ['name'=>'آقای دکتر هرسج ثانی','specialty'=>'متخصص داخلی','days'=>['monday','wednesday']],
+        ['name'=>'آقای دکتر قیطاسی','specialty'=>'متخصص اطفال','days'=>['saturday','sunday','monday','tuesday','wednesday']],
+        ['name'=>'خانم کرمی','specialty'=>'کارشناس شنوایی سنجی','days'=>['monday']],
+        ['name'=>'خانم دکتر رئیسی','specialty'=>'متخصص گوش، حلق و بینی','days'=>['monday','wednesday']],
+        ['name'=>'آقای دکتر اسفندیار','specialty'=>'متخصص داخلی','days'=>['tuesday']],
+        ['name'=>'آقای دکتر علیان‌کیا','specialty'=>'متخصص پزشکی ورزشی','days'=>['thursday']],
+        ['name'=>'خانم دکتر مکنونی‌نژاد','specialty'=>'متخصص جراحی عمومی','days'=>['sunday']],
+        ['name'=>'خانم مروت','specialty'=>'کارشناس مامایی','days'=>['saturday','wednesday']],
+        ['name'=>'آقای دکتر تهوری','specialty'=>'متخصص چشم پزشکی','days'=>['thursday']],
+        ['name'=>'خانم دکتر میرزایی','specialty'=>'متخصص رادیوآنکولوژی','days'=>['tuesday']],
+        ['name'=>'آقای دکتر حیدری','specialty'=>'متخصص ارتوپدی','days'=>['saturday']],
+        ['name'=>'خانم دکتر روحی‌پور','specialty'=>'متخصص زنان و زایمان','days'=>['tuesday']],
+        ['name'=>'آقای دکتر نصراله‌زاده','specialty'=>'متخصص قلب و عروق','days'=>['sunday']]
+    ];
+    $created = 0; $matched = 0; $failed = 0;
+
+    $existing_ids = get_posts([
+        'post_type' => 'clinic_doctor',
+        'post_status' => ['publish','draft','pending','private'],
+        'posts_per_page' => -1,
+        'fields' => 'ids',
+    ]);
+    $existing_by_title = [];
+    foreach ($existing_ids as $id) {
+        $key = str_replace([" ", "\t", "‌"], "", trim(get_the_title($id)));
+        $existing_by_title[$key] = (int) $id;
+    }
+
+    foreach ($doctors as $doctor) {
+        $key = str_replace([" ", "\t", "‌"], "", trim($doctor['name']));
+        $doctor_id = $existing_by_title[$key] ?? 0;
+
+        if ($doctor_id) {
+            $matched++;
+        } else {
+            $doctor_id = wp_insert_post([
+                'post_type' => 'clinic_doctor',
+                'post_status' => 'publish',
+                'post_title' => $doctor['name'],
+                'post_content' => '',
+                'post_excerpt' => '',
+                'comment_status' => 'closed',
+            ], true);
+            if (is_wp_error($doctor_id) || !$doctor_id) { $failed++; continue; }
+            $created++;
+            $existing_by_title[$key] = (int) $doctor_id;
+        }
+
+        update_post_meta($doctor_id, '_clinic_doctor_status', 'active');
+
+        $weekly = get_post_meta($doctor_id, '_clinic_doctor_weekly_schedule', true);
+        $imported = get_post_meta($doctor_id, '_clinic_doctor_imported_attendance_days', true);
+        if (empty($weekly) && empty($imported)) {
+            update_post_meta($doctor_id, '_clinic_doctor_imported_attendance_days', $doctor['days']);
+        }
+
+        update_post_meta($doctor_id, '_clinic_core_spreadsheet_doctor_seed', '2026-12');
+
+        $term = term_exists($doctor['specialty'], 'doctor_specialty');
+        if (!$term) $term = wp_insert_term($doctor['specialty'], 'doctor_specialty');
+        if (!is_wp_error($term)) {
+            $term_id = is_array($term) ? (int) $term['term_id'] : (int) $term;
+            if ($term_id) wp_set_object_terms($doctor_id, [$term_id], 'doctor_specialty', false);
+        }
+    }
+
+    if ($failed === 0) update_option('clinic_core_spreadsheet_doctors_imported', '1', false);
+    set_transient('clinic_core_spreadsheet_doctors_import_notice', ['created'=>$created,'matched'=>$matched,'failed'=>$failed], MINUTE_IN_SECONDS);
+}
+add_action('admin_init', 'clinic_core_seed_spreadsheet_doctors');
+
+function clinic_core_spreadsheet_doctors_import_notice() {
+    if (!current_user_can('manage_options')) return;
+    $result = get_transient('clinic_core_spreadsheet_doctors_import_notice');
+    if ($result === false) return;
+    delete_transient('clinic_core_spreadsheet_doctors_import_notice');
+    printf('<div class="notice notice-success is-dismissible"><p>%s</p></div>', esc_html(sprintf(
+        'ورود از اکسل انجام شد: %d پزشک جدید، %d پزشک موجود تطبیق داده شد، %d خطا.',
+        (int)$result['created'], (int)$result['matched'], (int)$result['failed']
+    )));
+    echo '<div class="notice notice-info"><p>فایل اکسل ساعت حضور را مشخص نکرده بود؛ روزها در برنامه هفتگی پیش‌انتخاب شده‌اند و باید ساعت شروع و پایان تکمیل شود.</p></div>';
+}
+add_action('admin_notices', 'clinic_core_spreadsheet_doctors_import_notice');
