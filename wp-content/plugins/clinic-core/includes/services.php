@@ -453,7 +453,7 @@ function clinic_core_seed_initial_services() {
 
         $post_id = wp_insert_post([
             'post_type'      => 'clinic_service',
-            'post_status'    => 'draft',
+            'post_status'    => 'publish',
             'post_title'     => $service['title'],
             'post_content'   => '',
             'post_excerpt'   => '',
@@ -512,10 +512,74 @@ function clinic_core_initial_services_seed_admin_notice() {
     if ($created > 0) {
         printf(
             '<div class="notice notice-success is-dismissible"><p>%s</p></div>',
-            esc_html(sprintf('%d خدمت اولیه درمانگاه به‌صورت پیش‌نویس ایجاد شد. می‌توانید تصاویر و توضیحات آن‌ها را تکمیل کنید.', $created))
+            esc_html(sprintf('%d خدمت اولیه درمانگاه منتشر شد. می‌توانید تصاویر و توضیحات آن‌ها را تکمیل کنید.', $created))
         );
     } else {
         echo '<div class="notice notice-info is-dismissible"><p>خدمات اولیه از قبل ثبت شده بودند؛ رکورد تکراری ایجاد نشد.</p></div>';
     }
 }
 add_action('admin_notices', 'clinic_core_initial_services_seed_admin_notice');
+
+
+/**
+ * انتشار خدمات اولیه‌ای که در اجرای قبلی به‌صورت پیش‌نویس ساخته شده‌اند.
+ * این عملیات فقط یک‌بار اجرا می‌شود و به سایر خدمات دست نمی‌زند.
+ */
+function clinic_core_publish_initial_services_once() {
+
+    if (!current_user_can('manage_options') || get_option('clinic_core_initial_services_published')) {
+        return;
+    }
+
+    $service_ids = get_posts([
+        'post_type'      => 'clinic_service',
+        'post_status'    => ['draft', 'pending', 'private'],
+        'posts_per_page' => -1,
+        'fields'         => 'ids',
+        'meta_key'       => '_clinic_core_initial_service_seed',
+    ]);
+
+    $success = true;
+    $published = 0;
+
+    foreach ($service_ids as $service_id) {
+        $result = wp_update_post([
+            'ID'          => $service_id,
+            'post_status' => 'publish',
+        ], true);
+
+        if (is_wp_error($result)) {
+            $success = false;
+        } else {
+            $published++;
+        }
+    }
+
+    if ($success) {
+        update_option('clinic_core_initial_services_published', '1', false);
+        set_transient('clinic_core_initial_services_published_notice', $published, MINUTE_IN_SECONDS);
+    }
+}
+add_action('admin_init', 'clinic_core_publish_initial_services_once');
+
+
+function clinic_core_initial_services_published_notice() {
+
+    if (!current_user_can('manage_options')) {
+        return;
+    }
+
+    $published = get_transient('clinic_core_initial_services_published_notice');
+
+    if ($published === false) {
+        return;
+    }
+
+    delete_transient('clinic_core_initial_services_published_notice');
+
+    printf(
+        '<div class="notice notice-success is-dismissible"><p>%s</p></div>',
+        esc_html(sprintf('%d خدمت اولیه درمانگاه منتشر شد و اکنون در سایت قابل مشاهده است.', $published))
+    );
+}
+add_action('admin_notices', 'clinic_core_initial_services_published_notice');
