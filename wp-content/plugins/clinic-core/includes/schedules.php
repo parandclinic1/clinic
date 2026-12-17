@@ -970,8 +970,7 @@ function clinic_core_import_current_weekly_timetable() {
             'specialty' => 'متخصص ارتوپدی',
             'schedule' => [
                 'saturday' => [['09:00', '13:00'], ['14:00', '15:00']],
-                'wednesday' => [['09:00', '13:00'], ['14:00', '15:00']],
-            ],
+                ],
         ],
         [
             'title' => 'خانم دکتر اکبری',
@@ -1179,7 +1178,7 @@ function clinic_core_import_current_weekly_timetable() {
             ],
         ],
         [
-            'title' => 'خانم دکتر معصومی',
+            'title' => 'خانم معصومی',
             'specialty' => 'کارشناس‌ارشد روانشناسی',
             'schedule' => [
                 'wednesday' => [['12:30', '17:30']],
