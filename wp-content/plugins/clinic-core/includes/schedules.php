@@ -949,3 +949,373 @@ function clinic_core_schedules_page() {
 
     <?php
 }
+
+
+/*
+|--------------------------------------------------------------------------
+| Import current clinic schedule from the approved weekly timetable image
+|--------------------------------------------------------------------------
+| This is a one-time import. It creates only missing doctors, matches existing
+| records by normalized title, updates their specialty and weekly schedule,
+| and leaves doctors not shown in the timetable untouched.
+*/
+function clinic_core_import_current_weekly_timetable() {
+    if (!current_user_can('manage_options') || get_option('clinic_core_current_timetable_2026_12_imported')) {
+        return;
+    }
+
+    $records = [
+        [
+            'title' => 'آقای دکتر حیدری',
+            'specialty' => 'متخصص ارتوپدی',
+            'schedule' => [
+                'saturday' => [['09:00', '13:00'], ['14:00', '15:00']],
+                'wednesday' => [['09:00', '13:00'], ['14:00', '15:00']],
+            ],
+        ],
+        [
+            'title' => 'خانم دکتر اکبری',
+            'specialty' => 'سونوگرافی',
+            'schedule' => [
+                'saturday' => [['08:00', '14:00']],
+                'sunday' => [['08:00', '14:00']],
+                'tuesday' => [['08:00', '14:00']],
+                'wednesday' => [['08:00', '14:00']],
+            ],
+        ],
+        [
+            'title' => 'آقای دکتر قیطاسی',
+            'specialty' => 'متخصص اطفال',
+            'schedule' => [
+                'saturday' => [['13:00', '15:00']],
+                'sunday' => [['13:00', '15:00']],
+                'monday' => [['10:00', '12:00']],
+                'tuesday' => [['13:00', '15:00']],
+                'wednesday' => [['13:00', '15:00']],
+            ],
+        ],
+        [
+            'title' => 'خانم مروت',
+            'specialty' => 'کارشناس مامایی',
+            'schedule' => [
+                'saturday' => [['13:00', '15:00']],
+                'monday' => [['09:00', '14:00']],
+                'tuesday' => [['09:00', '13:00']],
+                'wednesday' => [['10:00', '12:00']],
+            ],
+        ],
+        [
+            'title' => 'خانم دکتر الهامی‌نژاد',
+            'specialty' => 'متخصص قلب و عروق',
+            'schedule' => [
+                'saturday' => [['11:00', '15:00']],
+                'monday' => [['11:00', '15:00']],
+                'wednesday' => [['15:00', '19:00']],
+            ],
+        ],
+        [
+            'title' => 'خانم دکتر ابراهیمی',
+            'specialty' => 'فوق تخصص خون و آنکولوژی',
+            'schedule' => [
+                'sunday' => [['15:00', '19:00']],
+            ],
+        ],
+        [
+            'title' => 'آقای دکتر حاج‌منوچهری',
+            'specialty' => 'متخصص داخلی مغز و اعصاب',
+            'schedule' => [
+                'sunday' => [['07:30', '13:30']],
+            ],
+        ],
+        [
+            'title' => 'خانم دکتر مکنونی‌نژاد',
+            'specialty' => 'جراح عمومی',
+            'schedule' => [
+                'sunday' => [['14:30', '17:00']],
+            ],
+        ],
+        [
+            'title' => 'آقای دکتر حسنی',
+            'specialty' => 'متخصص چشم پزشکی',
+            'schedule' => [
+                'sunday' => [['16:30', '19:00']],
+                'tuesday' => [['16:30', '19:00']],
+            ],
+        ],
+        [
+            'title' => 'آقای پیراسته',
+            'specialty' => 'کارشناس بینایی‌سنجی',
+            'schedule' => [
+                'sunday' => [['15:00', '19:00']],
+                'tuesday' => [['15:00', '19:00']],
+                'thursday' => [['08:00', '10:00']],
+            ],
+        ],
+        [
+            'title' => 'خانم دکتر میرزایی',
+            'specialty' => 'متخصص رادیوآنکولوژی',
+            'schedule' => [
+                'tuesday' => [['14:30', '16:00']],
+            ],
+        ],
+        [
+            'title' => 'خانم خندان',
+            'specialty' => 'کارشناس‌ارشد روانشناسی',
+            'schedule' => [
+                'sunday' => [['10:00', '17:00']],
+                'monday' => [['10:00', '17:00']],
+            ],
+        ],
+        [
+            'title' => 'آقای دکتر نصراله‌زاده',
+            'specialty' => 'متخصص قلب و عروق',
+            'schedule' => [
+                'sunday' => [['11:00', '14:00']],
+            ],
+        ],
+        [
+            'title' => 'آقای دکتر حسین‌پور',
+            'specialty' => 'متخصص ارتوپدی',
+            'schedule' => [
+                'monday' => [['09:00', '13:00'], ['14:00', '15:00']],
+                'wednesday' => [['09:00', '13:00'], ['14:00', '15:00']],
+            ],
+        ],
+        [
+            'title' => 'خانم فیضعلی',
+            'specialty' => 'کارشناس علوم تغذیه',
+            'schedule' => [
+                'monday' => [['12:00', '14:00']],
+            ],
+        ],
+        [
+            'title' => 'خانم دکتر موسوی',
+            'specialty' => 'سونوگرافی',
+            'schedule' => [
+                'monday' => [['08:00', '14:00']],
+                'thursday' => [['08:00', '14:00']],
+            ],
+        ],
+        [
+            'title' => 'خانم کرمی',
+            'specialty' => 'کارشناس شنوایی‌سنجی',
+            'schedule' => [
+                'monday' => [['10:30', '13:00']],
+            ],
+        ],
+        [
+            'title' => 'خانم دکتر رئیسی',
+            'specialty' => 'متخصص گوش، حلق و بینی',
+            'schedule' => [
+                'monday' => [['09:30', '12:00'], ['13:00', '15:00']],
+                'wednesday' => [['09:30', '12:00'], ['13:00', '15:00']],
+            ],
+        ],
+        [
+            'title' => 'آقای دکتر میرزایی',
+            'specialty' => 'دکتری روانشناسی',
+            'schedule' => [
+                'sunday' => [['08:30', '12:00']],
+                'monday' => [['08:30', '12:00']],
+                'tuesday' => [['08:30', '12:00']],
+                'wednesday' => [['08:30', '12:00']],
+            ],
+        ],
+        [
+            'title' => 'خانم دکتر بختیاری',
+            'specialty' => 'متخصص زنان و زایمان',
+            'schedule' => [
+                'monday' => [['09:00', '14:00']],
+            ],
+        ],
+        [
+            'title' => 'آقای دکتر هرسج ثانی',
+            'specialty' => 'متخصص داخلی',
+            'schedule' => [
+                'monday' => [['09:00', '12:00']],
+                'wednesday' => [['09:00', '14:00']],
+            ],
+        ],
+        [
+            'title' => 'آقای دکتر گنجعلی',
+            'specialty' => 'متخصص و جراح اورولوژی',
+            'schedule' => [
+                'tuesday' => [['08:00', '09:15']],
+            ],
+        ],
+        [
+            'title' => 'آقای دکتر اندامی',
+            'specialty' => 'متخصص داخلی مغز و اعصاب',
+            'schedule' => [
+                'tuesday' => [['08:30', '12:00']],
+            ],
+        ],
+        [
+            'title' => 'آقای دکتر اشراقی',
+            'specialty' => 'متخصص گوش، حلق و بینی',
+            'schedule' => [
+                'tuesday' => [['15:00', '18:00']],
+            ],
+        ],
+        [
+            'title' => 'خانم دکتر روحی‌پور',
+            'specialty' => 'متخصص زنان و زایمان',
+            'schedule' => [
+                'tuesday' => [['09:00', '13:00']],
+            ],
+        ],
+        [
+            'title' => 'آقای دکتر اسفندیار',
+            'specialty' => 'متخصص داخلی',
+            'schedule' => [
+                'tuesday' => [['08:00', '14:00']],
+            ],
+        ],
+        [
+            'title' => 'خانم علیشاه‌نژاد',
+            'specialty' => 'کارشناس‌ارشد شنوایی‌سنجی',
+            'schedule' => [
+                'wednesday' => [['10:00', '13:00']],
+            ],
+        ],
+        [
+            'title' => 'خانم دکتر معصومی',
+            'specialty' => 'کارشناس‌ارشد روانشناسی',
+            'schedule' => [
+                'wednesday' => [['12:30', '17:30']],
+                'thursday' => [['10:00', '17:00']],
+            ],
+        ],
+        [
+            'title' => 'آقای دکتر علیان‌کیا',
+            'specialty' => 'متخصص پزشکی ورزشی',
+            'schedule' => [
+                'thursday' => [['10:00', '13:30']],
+            ],
+        ],
+        [
+            'title' => 'آقای دکتر تهوری',
+            'specialty' => 'متخصص چشم پزشکی',
+            'schedule' => [
+                'thursday' => [['08:00', '10:00']],
+            ],
+        ],
+        [
+            'title' => 'آقای دکتر کیانی‌فر',
+            'specialty' => 'متخصص قلب و عروق',
+            'schedule' => [
+                'thursday' => [['09:00', '13:30']],
+            ],
+        ],
+    ];
+
+    $normalize = static function ($value) {
+        $value = trim((string) $value);
+        return str_replace([" ", "\t", "‌", "ي", "ك"], ["", "", "", "ی", "ک"], $value);
+    };
+
+    $existing_ids = get_posts([
+        'post_type' => 'clinic_doctor',
+        'post_status' => ['publish', 'draft', 'pending', 'private'],
+        'posts_per_page' => -1,
+        'fields' => 'ids',
+    ]);
+
+    $existing_by_title = [];
+    foreach ($existing_ids as $existing_id) {
+        $existing_by_title[$normalize(get_the_title($existing_id))] = (int) $existing_id;
+    }
+
+    $created = 0;
+    $updated = 0;
+    $failed = 0;
+
+    foreach ($records as $record) {
+        $key = $normalize($record['title']);
+        $doctor_id = $existing_by_title[$key] ?? 0;
+
+        if (!$doctor_id) {
+            $doctor_id = wp_insert_post([
+                'post_type' => 'clinic_doctor',
+                'post_status' => 'publish',
+                'post_title' => $record['title'],
+                'post_content' => '',
+                'post_excerpt' => '',
+                'comment_status' => 'closed',
+            ], true);
+
+            if (is_wp_error($doctor_id) || !$doctor_id) {
+                $failed++;
+                continue;
+            }
+
+            $doctor_id = (int) $doctor_id;
+            $existing_by_title[$key] = $doctor_id;
+            $created++;
+        } else {
+            $updated++;
+        }
+
+        update_post_meta($doctor_id, '_clinic_doctor_status', 'active');
+
+        $term = term_exists($record['specialty'], 'doctor_specialty');
+        if (!$term) {
+            $term = wp_insert_term($record['specialty'], 'doctor_specialty');
+        }
+        if (!is_wp_error($term)) {
+            $term_id = is_array($term) ? (int) $term['term_id'] : (int) $term;
+            if ($term_id) {
+                wp_set_object_terms($doctor_id, [$term_id], 'doctor_specialty', false);
+            }
+        }
+
+        $weekly = [];
+        foreach ($record['schedule'] as $day => $intervals) {
+            foreach ($intervals as $interval) {
+                $weekly[] = [
+                    'day' => $day,
+                    'start' => $interval[0],
+                    'end' => $interval[1],
+                ];
+            }
+        }
+
+        update_post_meta($doctor_id, '_clinic_doctor_weekly_schedule', $weekly);
+        update_post_meta($doctor_id, '_clinic_core_current_timetable_import', '2026-12');
+    }
+
+    if ($failed === 0) {
+        update_option('clinic_core_current_timetable_2026_12_imported', '1', false);
+    }
+
+    set_transient('clinic_core_current_timetable_import_notice', [
+        'created' => $created,
+        'updated' => $updated,
+        'failed' => $failed,
+    ], MINUTE_IN_SECONDS);
+}
+add_action('admin_init', 'clinic_core_import_current_weekly_timetable', 30);
+
+function clinic_core_current_timetable_import_notice() {
+    if (!current_user_can('manage_options')) {
+        return;
+    }
+
+    $result = get_transient('clinic_core_current_timetable_import_notice');
+    if ($result === false) {
+        return;
+    }
+
+    delete_transient('clinic_core_current_timetable_import_notice');
+
+    printf(
+        '<div class="notice notice-success is-dismissible"><p>%s</p></div>',
+        esc_html(sprintf(
+            'برنامه جدید ثبت شد: %d پزشک جدید ایجاد شد، برنامه %d پزشک به‌روزرسانی شد، %d خطا.',
+            (int) $result['created'],
+            (int) $result['updated'],
+            (int) $result['failed']
+        ))
+    );
+}
+add_action('admin_notices', 'clinic_core_current_timetable_import_notice');
