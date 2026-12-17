@@ -376,3 +376,146 @@ add_action(
     10,
     2
 );
+
+
+/*
+|--------------------------------------------------------------------------
+| Seed Initial Clinic Services
+|--------------------------------------------------------------------------
+| خدمات اولیه درمانگاه را فقط یک‌بار به‌صورت پیش‌نویس ایجاد می‌کند.
+| عنوان فارسی و معادل انگلیسی در همان رکورد ذخیره می‌شوند.
+*/
+
+function clinic_core_seed_initial_services() {
+
+    if (!current_user_can('manage_options')) {
+        return;
+    }
+
+    if (get_option('clinic_core_initial_services_seeded')) {
+        return;
+    }
+
+    $services = [
+        'dentistry' => [
+            'title' => 'دندانپزشکی',
+            'title_en' => 'Dentistry',
+        ],
+        'physiotherapy' => [
+            'title' => 'فیزیوتراپی',
+            'title_en' => 'Physiotherapy',
+        ],
+        'radiology' => [
+            'title' => 'رادیولوژی',
+            'title_en' => 'Radiology',
+        ],
+        'ultrasonography' => [
+            'title' => 'سونوگرافی',
+            'title_en' => 'Ultrasonography',
+        ],
+        'mammography' => [
+            'title' => 'ماموگرافی',
+            'title_en' => 'Mammography',
+        ],
+        'bone-densitometry' => [
+            'title' => 'سنجش تراکم استخوان',
+            'title_en' => 'Bone Densitometry',
+        ],
+        'chemotherapy' => [
+            'title' => 'شیمی‌درمانی',
+            'title_en' => 'Chemotherapy',
+        ],
+        'radiation-oncology' => [
+            'title' => 'رادیوانکولوژی',
+            'title_en' => 'Radiation Oncology',
+        ],
+        'blepharoplasty' => [
+            'title' => 'بلفاروپلاستی',
+            'title_en' => 'Blepharoplasty',
+        ],
+    ];
+
+    $created = 0;
+    $all_successful = true;
+
+    foreach ($services as $service) {
+
+        // اگر خدمت قبلاً با همین عنوان ثبت شده باشد، رکورد تکراری نساز.
+        $existing = get_page_by_title(
+            $service['title'],
+            OBJECT,
+            'clinic_service'
+        );
+
+        if ($existing) {
+            continue;
+        }
+
+        $post_id = wp_insert_post([
+            'post_type'      => 'clinic_service',
+            'post_status'    => 'draft',
+            'post_title'     => $service['title'],
+            'post_content'   => '',
+            'post_excerpt'   => '',
+            'comment_status' => 'closed',
+        ], true);
+
+        if (is_wp_error($post_id) || !$post_id) {
+            $all_successful = false;
+            continue;
+        }
+
+        update_post_meta(
+            $post_id,
+            '_clinic_service_title_en',
+            $service['title_en']
+        );
+
+        update_post_meta(
+            $post_id,
+            '_clinic_core_initial_service_seed',
+            '2026-12'
+        );
+
+        $created++;
+    }
+
+    if ($all_successful) {
+        update_option('clinic_core_initial_services_seeded', '1', false);
+        set_transient(
+            'clinic_core_initial_services_seed_notice',
+            $created,
+            MINUTE_IN_SECONDS
+        );
+    }
+}
+add_action('admin_init', 'clinic_core_seed_initial_services');
+
+
+/**
+ * نمایش نتیجه ایجاد خدمات اولیه در پیشخوان.
+ */
+function clinic_core_initial_services_seed_admin_notice() {
+
+    if (!current_user_can('manage_options')) {
+        return;
+    }
+
+    $created = get_transient('clinic_core_initial_services_seed_notice');
+
+    if ($created === false) {
+        return;
+    }
+
+    delete_transient('clinic_core_initial_services_seed_notice');
+
+    if ($created > 0) {
+        printf(
+            '<div class="notice notice-success is-dismissible"><p>%s</p></div>',
+            esc_html(sprintf('%d خدمت اولیه درمانگاه به‌صورت پیش‌نویس ایجاد شد. می‌توانید تصاویر و توضیحات آن‌ها را تکمیل کنید.', $created))
+        );
+    } else {
+        echo '<div class="notice notice-info is-dismissible"><p>خدمات اولیه از قبل ثبت شده بودند؛ رکورد تکراری ایجاد نشد.</p></div>';
+    }
+}
+add_action('admin_notices', 'clinic_core_initial_services_seed_admin_notice');
