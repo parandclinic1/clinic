@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the Plugins - WPForms &#8211; AI Form Builder for WordPress &#8211; Contact Forms, Payment Forms, Survey Form, Quiz &amp; More - Stable (latest release) package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-11-27 13:38:53+0000\n"
+"PO-Revision-Date: 2026-12-15 22:31:49+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -3600,6 +3600,12 @@ msgstr "به نظر می‌رسد تلاش می‌کنید یک آزمون ای�
 msgid "Create a personality quiz on the topic of \"What is your ideal learning style?\" with 10 questions and 4 answers each. The personalities are Visual, Auditory, Reading/Writing, and Kinesthetic. Collect the user's name and email address. Create 4 outcomes set to Personality Quiz type with neutral text and utilize the available smart tags."
 msgstr "یک آزمون شخصیت‌شناسی با موضوع «سبک یادگیری ایده‌آل شما چیست؟» با ۱۰ سوال و ۴ پاسخ برای هر کدام ایجاد کنید. شخصیت‌ها بصری، شنیداری، خواندن/نوشتن، و جنبشی هستند. نام و آدرس ایمیل کاربر را جمع‌آوری کنید. ۴ نتیجه تنظیم شده روی نوع آزمون شخصیت‌شناسی با متن خنثی ایجاد کنید و از برچسب‌های هوشمند موجود استفاده نمایید."
 
+#. translators: Keep the grade letters A, B, C, D, and F untranslated; they
+#. match the Quiz addon default grading scale.
+#: src/Integrations/AI/Admin/Builder/Forms.php:349
+msgid "Create a graded quiz on the topic of \"How well do you know world capitals?\" with 10 questions and 3 answers each. Randomize the choices. Collect the user's name and email address. Create 5 outcomes set to Graded Quiz type with appropriate text for each grade and utilize the available smart tags. The graded outcomes should be if Quiz Grade is A, if Quiz Grade is B, if Quiz Grade is C, if Quiz Grade is D, and if Quiz Grade is F."
+msgstr "یک آزمون نمره‌دار با موضوع «چقدر پایتخت‌های جهان را می‌شناسید؟» با ۱۰ سوال و ۳ پاسخ برای هر سوال طراحی کنید. انتخاب‌ها را تصادفی کنید. نام و آدرس ایمیل کاربر را جمع‌آوری کنید. ۵ نتیجه از نوع آزمون درجه‌بندی‌شده با متن مناسب برای هر نمره ایجاد کنید و از برچسب‌های هوشمند موجود استفاده کنید. نتایج نمره‌دهی شده باید به این صورت باشند که اگر نمره آزمون A است، اگر نمره آزمون B است، اگر نمره آزمون C است، اگر نمره آزمون D است، و اگر نمره آزمون F است."
+
 #: src/Integrations/AI/Admin/Builder/Forms.php:213
 msgid "Quiz Detected"
 msgstr "آزمون شناسایی شد"
@@ -7194,6 +7200,14 @@ msgstr "درخواست POST مستقیم"
 #: includes/class-process.php:804
 msgid "Direct POST requests are not allowed when the AJAX submission is enabled."
 msgstr "هنگامی که ارسال ایجکس فعال است، درخواست‌های POST مستقیم مجاز نیستند."
+
+#: src/Admin/Builder/AntiSpam.php:93
+msgid "Enable legacy anti-spam protection"
+msgstr "فعال‌سازی محافظت ضد جفنگ قدیمی"
+
+#: src/Admin/Builder/AntiSpam.php:95
+msgid "Turn on invisible legacy spam protection."
+msgstr "روشن کردن محافظت نامرئی قدیمی در برابر جفنگ."
 
 #: includes/admin/builder/panels/class-settings.php:429
 #: src/Admin/Education/Helpers.php:113
@@ -10952,6 +10966,18 @@ msgstr "این ویژگی در حال حاضر قابل استفاده نیست 
 #: includes/admin/class-about.php:1516
 msgid "Accept payments using PayPal Commerce, Stripe, Square, PayPal Standard, Mercado Pago, and Paystack"
 msgstr "پذیرش پرداخت با استفاده از PayPal Commerce، Stripe، Square، PayPal Standard و Mercado Pago"
+
+#. translators: %1$s - link to the Akismet settings page, %2$s - link to the
+#. WPForms.com doc article.
+#: includes/admin/builder/class-builder.php:1124
+msgid "This feature cannot be used at this time because the Akismet plugin <a href=\"%1$s\" target=\"_blank\" rel=\"noopener noreferrer\">has not been properly configured</a>. For information on how to use this feature, please <a href=\"%2$s\" target=\"_blank\" rel=\"noopener noreferrer\">refer to our documentation</a>."
+msgstr "این ویژگی در حال حاضر قابل استفاده نیست زیرا افزونه Akismet <a href=\"%1$s\" target=\"_blank\" rel=\"noopener noreferrer\">به درستی پیکربندی نشده است</a>. برای اطلاعات بیشتر در مورد نحوه استفاده از این ویژگی، لطفا <a href=\"%2$s\" target=\"_blank\" rel=\"noopener noreferrer\">به مستندات ما</a> مراجعه کنید."
+
+#. translators: %1$s - link to the plugin page, %2$s - link to the WPForms.com
+#. doc article.
+#: includes/admin/builder/class-builder.php:1103
+msgid "This feature cannot be used at this time because the Akismet plugin <a href=\"%1$s\" target=\"_blank\" rel=\"noopener noreferrer\">has not been activated</a>. For information on how to use this feature, please <a href=\"%2$s\" target=\"_blank\" rel=\"noopener noreferrer\">refer to our documentation</a>."
+msgstr "این ویژگی در حال حاضر قابل استفاده نیست زیرا افزونه Akismet <a href=\"%1$s\" target=\"_blank\" rel=\"noopener noreferrer\">فعال نشده است</a>. برای اطلاعات بیشتر در مورد نحوه استفاده از این ویژگی، لطفا <a href=\"%2$s\" target=\"_blank\" rel=\"noopener noreferrer\">به مستندات ما مراجعه کنید</a>."
 
 #: includes/admin/ajax-actions.php:304 includes/admin/ajax-actions.php:422
 msgid "The template you selected is currently not available, but you can try again later. If you continue to have trouble, please reach out to support."
