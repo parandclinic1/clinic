@@ -29,6 +29,14 @@ function clinic_website_enqueue_header_assets()
         ['clinic-website-variables'],
         CLINIC_WEBSITE_VERSION
     );
+
+    wp_enqueue_script(
+        'clinic-website-mobile-menu',
+        CLINIC_WEBSITE_URL . 'frontend/js/mobile-menu.js',
+        [],
+        CLINIC_WEBSITE_VERSION,
+        true
+    );
 }
 
 /**
@@ -81,10 +89,22 @@ function clinic_website_render_header()
         </div>
 
 
+        <!-- دکمه منوی موبایل -->
+        <button class="cw-mobile-menu-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="cw-primary-navigation"
+                aria-label="<?php echo esc_attr(clinic_website_is_english() ? 'Open menu' : 'باز کردن فهرست'); ?>">
+            <span class="cw-mobile-menu-toggle-lines" aria-hidden="true">
+                <span></span><span></span><span></span>
+            </span>
+        </button>
+
         <!-- بخش دوم: منوی اصلی -->
-        <nav class="cw-primary-navigation"
+        <nav id="cw-primary-navigation"
+             class="cw-primary-navigation"
              dir="<?php echo clinic_website_is_english() ? 'ltr' : 'rtl'; ?>"
-             aria-label="منوی اصلی">
+             aria-label="<?php echo esc_attr(clinic_website_is_english() ? 'Main menu' : 'منوی اصلی'); ?>">
 
             <?php
             wp_nav_menu([
