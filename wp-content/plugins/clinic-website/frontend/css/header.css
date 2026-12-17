@@ -627,3 +627,15 @@ html[data-theme="dark"] .cw-mobile-menu-toggle {
     from { opacity: 0; transform: translateY(-7px); }
     to { opacity: 1; transform: translateY(0); }
 }
+
+
+/* Desktop safeguard: the mobile menu control must never appear on desktop. */
+@media (min-width: 769px) {
+    html body .cw-site-header .cw-header-container .cw-mobile-menu-toggle {
+        display: none !important;
+    }
+
+    html body .cw-site-header .cw-header-container .cw-primary-navigation {
+        display: flex !important;
+    }
+}
