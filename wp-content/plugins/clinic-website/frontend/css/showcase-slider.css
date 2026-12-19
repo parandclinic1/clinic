@@ -1,50 +1,57 @@
-/* Homepage image showcase slider */
+/* iPhone-style portrait image showcase */
 .cw-homepage .cw-showcase {
     position: relative;
     width: 100%;
-    padding: 76px 0 66px;
+    padding: 58px 0 54px;
     overflow: hidden;
     background:
-        radial-gradient(ellipse at 50% 45%, rgba(197, 164, 109, 0.13), transparent 58%),
+        radial-gradient(ellipse at 50% 46%, rgba(197, 164, 109, .16), transparent 54%),
         var(--cw-background, #F4F8FA);
 }
 
 .cw-showcase-stage {
     position: relative;
     width: 100%;
+    height: clamp(510px, 76vh, 740px);
+    min-height: 510px;
     overflow: hidden;
-    padding: 18px 0 34px;
+    isolation: isolate;
 }
 
 .cw-showcase-track {
+    position: absolute;
+    top: 50%;
+    left: 0;
     display: flex;
     direction: ltr;
     align-items: center;
-    gap: clamp(14px, 2.4vw, 30px);
+    gap: clamp(30px, 5vw, 76px);
     width: max-content;
     will-change: transform;
-    transition: transform 750ms cubic-bezier(.22, .61, .36, 1);
+    transition: transform 850ms cubic-bezier(.22, .61, .36, 1);
 }
 
 .cw-showcase-slide {
     position: relative;
     display: block;
-    flex: 0 0 min(68vw, 780px);
-    width: min(68vw, 780px);
-    aspect-ratio: 4 / 3;
+    flex: 0 0 clamp(218px, 22vw, 286px);
+    width: clamp(218px, 22vw, 286px);
+    aspect-ratio: 9 / 19.5;
     padding: 0;
     overflow: hidden;
-    border: 1px solid rgba(255,255,255,.82);
-    border-radius: 22px;
-    background: #dce5eb;
-    box-shadow: 0 12px 35px rgba(16, 43, 64, .12);
-    opacity: .48;
-    transform: scale(.82);
+    border: 0;
+    border-radius: 34px;
+    background: #101820;
+    opacity: .20;
+    transform: scale(.84);
+    filter: saturate(.55) brightness(.72);
     cursor: pointer;
+    box-shadow: 0 12px 34px rgba(10, 25, 38, .13);
     transition:
-        opacity 650ms ease,
-        transform 750ms cubic-bezier(.22, .61, .36, 1),
-        box-shadow 650ms ease;
+        opacity 750ms ease,
+        transform 850ms cubic-bezier(.22, .61, .36, 1),
+        filter 750ms ease,
+        box-shadow 750ms ease;
 }
 
 .cw-showcase-slide img {
@@ -52,73 +59,142 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
 }
 
 .cw-showcase-slide.is-active {
     z-index: 2;
     opacity: 1;
     transform: scale(1);
-    box-shadow: 0 24px 58px rgba(16, 43, 64, .22);
+    filter: none;
+    box-shadow: 0 22px 58px rgba(10, 25, 38, .24);
     cursor: default;
 }
 
-.cw-showcase-slide:focus-visible {
-    outline: 3px solid #C5A46D;
-    outline-offset: 5px;
+/* ثابت روی تصویر مرکزی: بدنه فلزی و حاشیه نمایشگر آیفون */
+.cw-showcase-phone-frame {
+    position: absolute;
+    z-index: 5;
+    top: 50%;
+    left: 50%;
+    width: clamp(240px, calc(22vw + 22px), 308px);
+    aspect-ratio: 9 / 19.5;
+    transform: translate(-50%, -50%);
+    border: 9px solid #171c22;
+    border-radius: 43px;
+    box-shadow:
+        0 0 0 2px rgba(210, 218, 224, .95),
+        0 0 0 4px rgba(35, 43, 51, .85),
+        0 24px 64px rgba(7, 20, 32, .30),
+        inset 0 0 0 1px rgba(255,255,255,.32);
+    pointer-events: none;
+}
+
+.cw-showcase-phone-frame::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(255,255,255,.28);
+    border-radius: 34px;
+}
+
+.cw-showcase-phone-island {
+    position: absolute;
+    z-index: 2;
+    top: 9px;
+    left: 50%;
+    width: 31%;
+    height: 19px;
+    transform: translateX(-50%);
+    border-radius: 20px;
+    background: #080b0f;
+    box-shadow: inset 0 1px 2px rgba(255,255,255,.12);
+}
+
+.cw-showcase-phone-island::after {
+    content: "";
+    position: absolute;
+    top: 6px;
+    right: 12px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #182b3c;
+    box-shadow: 0 0 4px rgba(65, 135, 190, .55);
 }
 
 .cw-showcase-dots {
-    position: relative;
+    position: absolute;
+    z-index: 7;
+    right: 0;
+    bottom: 12px;
+    left: 0;
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 9px;
-    margin-top: 24px;
 }
 
 .cw-showcase-dot {
-    width: 9px;
-    height: 9px;
-    min-width: 9px;
+    width: 8px;
+    height: 8px;
+    min-width: 8px;
     padding: 0;
     border: 0;
     border-radius: 20px;
-    background: rgba(22, 74, 104, .28);
+    background: rgba(22, 74, 104, .30);
     cursor: pointer;
     transition: width 300ms ease, background 300ms ease;
 }
 
 .cw-showcase-dot.is-active {
-    width: 28px;
+    width: 27px;
     background: #C5A46D;
+}
+
+.cw-showcase-slide:focus-visible,
+.cw-showcase-dot:focus-visible {
+    outline: 3px solid #C5A46D;
+    outline-offset: 5px;
 }
 
 @media (max-width: 768px) {
     .cw-homepage .cw-showcase {
-        padding: 48px 0 42px;
+        padding: 34px 0 30px;
     }
 
     .cw-showcase-stage {
-        padding: 12px 0 24px;
+        height: min(690px, 76vh);
+        min-height: 490px;
     }
 
     .cw-showcase-track {
-        gap: 12px;
+        gap: 25px;
     }
 
     .cw-showcase-slide {
-        flex-basis: 82vw;
-        width: 82vw;
-        border-radius: 15px;
-        transform: scale(.88);
+        flex-basis: clamp(205px, 58vw, 250px);
+        width: clamp(205px, 58vw, 250px);
+        border-radius: 29px;
     }
 
-    .cw-showcase-slide.is-active {
-        transform: scale(1);
+    .cw-showcase-phone-frame {
+        width: calc(clamp(205px, 58vw, 250px) + 18px);
+        border-width: 8px;
+        border-radius: 37px;
+    }
+
+    .cw-showcase-phone-frame::before {
+        border-radius: 29px;
+    }
+
+    .cw-showcase-phone-island {
+        top: 8px;
+        height: 17px;
     }
 
     .cw-showcase-dots {
-        margin-top: 16px;
+        bottom: 8px;
     }
 }
 
