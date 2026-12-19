@@ -621,3 +621,13 @@
         grid-template-columns: 100px minmax(0, 1fr);
     }
 }
+
+
+/* Display the complete doctor portrait without cropping. */
+.cw-doctor-profile-image {
+    background: #fff;
+}
+.cw-doctor-profile-image img {
+    object-fit: contain;
+    object-position: center;
+}
