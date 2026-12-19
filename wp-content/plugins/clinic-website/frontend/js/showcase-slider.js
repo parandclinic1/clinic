@@ -2,7 +2,6 @@ document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("[data-cw-showcase-slider]").forEach(function (stage) {
     const track = stage.querySelector(".cw-showcase-track");
     const slides = Array.from(stage.querySelectorAll(".cw-showcase-slide"));
-    const dots = Array.from(stage.querySelectorAll(".cw-showcase-dot"));
 
     if (!track || slides.length === 0) return;
 
@@ -28,16 +27,6 @@ document.addEventListener("DOMContentLoaded", function () {
         slide.setAttribute("aria-pressed", active ? "true" : "false");
       });
 
-      dots.forEach(function (dot, i) {
-        const active = i === currentIndex;
-        dot.classList.toggle("is-active", active);
-        if (active) {
-          dot.setAttribute("aria-current", "true");
-        } else {
-          dot.removeAttribute("aria-current");
-        }
-      });
-
       positionTrack();
     }
 
@@ -57,14 +46,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     slides.forEach(function (slide, index) {
       slide.addEventListener("click", function () {
-        showSlide(index);
-        stopAutoplay();
-        startAutoplay();
-      });
-    });
-
-    dots.forEach(function (dot, index) {
-      dot.addEventListener("click", function () {
         showSlide(index);
         stopAutoplay();
         startAutoplay();
