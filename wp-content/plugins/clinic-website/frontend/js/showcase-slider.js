@@ -13,9 +13,10 @@ document.addEventListener("DOMContentLoaded", function () {
       const activeSlide = slides[currentIndex];
       if (!activeSlide) return;
 
-      const center = activeSlide.offsetLeft + activeSlide.offsetWidth / 2;
-      const offset = stage.clientWidth / 2 - center;
-      track.style.transform = "translate3d(" + offset + "px, 0, 0)";
+      // هر تصویر عمودی دقیقاً پشت قاب ثابت گوشی در مرکز قرار می‌گیرد.
+      const slideCenter = activeSlide.offsetLeft + activeSlide.offsetWidth / 2;
+      const offset = stage.clientWidth / 2 - slideCenter;
+      track.style.transform = "translate3d(" + offset + "px, -50%, 0)";
     }
 
     function showSlide(index) {
