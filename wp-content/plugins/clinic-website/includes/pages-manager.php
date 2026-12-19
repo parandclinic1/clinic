@@ -514,6 +514,8 @@ function clinic_website_render_home_settings($section = 'hero')
                             <?php endforeach; ?>
                         </table>
 
+                        <?php submit_button('ذخیره تغییرات اسلاید شماره ' . ($i + 1)); ?>
+
                     </div>
                         </div>
                     </section>
