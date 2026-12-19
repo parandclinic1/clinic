@@ -523,9 +523,9 @@
     color: #ffffff;
 }
 
-.cw-slide-content h2 {
+.cw-homepage .cw-slider .cw-slide-content h2 {
     margin: 0 0 18px;
-    color: #ffffff;
+    color: #ffffff !important;
     font-size: clamp(24px, 3vw, 36px);
     font-weight: 800;
     line-height: 1.7;
