@@ -70,6 +70,36 @@ $week_label = $lang === 'en'
 
 $grouped_schedule = [];
 
+// ارتباط بخش و پزشک را از هر دو سمت رابطه می‌خوانیم تا داده‌های قدیمی هم پوشش داده شوند.
+$service_ids_by_doctor = [];
+$published_service_ids = get_posts([
+    'post_type'      => 'clinic_service',
+    'post_status'    => 'publish',
+    'posts_per_page' => -1,
+    'fields'         => 'ids',
+]);
+$published_doctor_ids = get_posts([
+    'post_type'      => 'clinic_doctor',
+    'post_status'    => 'publish',
+    'posts_per_page' => -1,
+    'fields'         => 'ids',
+]);
+$published_doctor_lookup = array_fill_keys(array_map('intval', $published_doctor_ids), true);
+
+foreach ($published_service_ids as $published_service_id) {
+    $related_doctors = get_post_meta($published_service_id, '_clinic_service_doctors', true);
+    if (!is_array($related_doctors)) {
+        continue;
+    }
+
+    foreach ($related_doctors as $related_doctor_id) {
+        $related_doctor_id = absint($related_doctor_id);
+        if ($related_doctor_id && isset($published_doctor_lookup[$related_doctor_id])) {
+            $service_ids_by_doctor[$related_doctor_id][] = (int) $published_service_id;
+        }
+    }
+}
+
 $doctors_query = new WP_Query([
     'post_type'      => 'clinic_doctor',
     'post_status'    => 'publish',
@@ -147,6 +177,13 @@ if ($doctors_query->have_posts()) {
 
         $service_ids = get_post_meta($doctor_id, '_clinic_doctor_services', true);
         $service_ids = is_array($service_ids) ? array_values(array_unique(array_filter(array_map('absint', $service_ids)))) : [];
+        $service_ids = array_values(array_unique(array_merge(
+            $service_ids,
+            $service_ids_by_doctor[$doctor_id] ?? []
+        )));
+        $service_ids = array_values(array_filter($service_ids, function ($service_id) {
+            return get_post_type($service_id) === 'clinic_service' && get_post_status($service_id) === 'publish';
+        }));
 
         $doctor_data = [
             'id'          => $doctor_id,
@@ -236,17 +273,37 @@ wp_reset_postdata();
 
 $filter_specialties = [];
 $filter_services = [];
+
+// بخش‌ها از تمام خدمات منتشرشده‌ای ساخته می‌شوند که دست‌کم یک پزشک منتشرشده به آن‌ها متصل است.
+foreach ($published_service_ids as $published_service_id) {
+    $related_doctors = get_post_meta($published_service_id, '_clinic_service_doctors', true);
+    $related_doctors = is_array($related_doctors) ? array_map('absint', $related_doctors) : [];
+    $doctor_has_service = !empty($related_doctors);
+
+    if (!$doctor_has_service) {
+        foreach ($service_ids_by_doctor as $doctor_services) {
+            if (in_array((int) $published_service_id, $doctor_services, true)) {
+                $doctor_has_service = true;
+                break;
+            }
+        }
+    }
+
+    if ($doctor_has_service) {
+        $filter_services[(int) $published_service_id] = function_exists('clinic_website_get_service_title')
+            ? clinic_website_get_service_title($published_service_id, $lang)
+            : get_the_title($published_service_id);
+    }
+}
+
 foreach ($grouped_schedule as $day_doctors) {
     foreach ($day_doctors as $doctor) {
         foreach (($doctor['specialty_ids'] ?? []) as $term_id) {
             $term = get_term((int) $term_id, 'doctor_specialty');
             if ($term && !is_wp_error($term)) {
-                $filter_specialties[(int) $term_id] = function_exists('clinic_website_get_specialty_name') ? clinic_website_get_specialty_name($term, $lang) : $term->name;
-            }
-        }
-        foreach (($doctor['service_ids'] ?? []) as $service_id) {
-            if (get_post_status($service_id) === 'publish') {
-                $filter_services[(int) $service_id] = function_exists('clinic_website_get_service_title') ? clinic_website_get_service_title($service_id, $lang) : get_the_title($service_id);
+                $filter_specialties[(int) $term_id] = function_exists('clinic_website_get_specialty_name')
+                    ? clinic_website_get_specialty_name($term, $lang)
+                    : $term->name;
             }
         }
     }
