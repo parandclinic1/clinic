@@ -147,7 +147,8 @@
     transform: translateY(0);
 }
 
-.cw-showcase-caption h3 {
+.cw-showcase-caption-title {
+    display: block;
     max-width: 850px;
     margin: 0;
     color: #fff !important;
@@ -157,7 +158,8 @@
     text-shadow: 0 2px 18px rgba(0,0,0,.24);
 }
 
-.cw-showcase-caption p {
+.cw-showcase-caption-description {
+    display: block;
     max-width: 680px;
     margin: 0;
     color: rgba(255,255,255,.92) !important;
@@ -279,11 +281,11 @@
         gap: 8px;
     }
 
-    .cw-showcase-caption h3 {
+    .cw-showcase-caption-title {
         font-size: clamp(23px, 6vw, 34px);
     }
 
-    .cw-showcase-caption p {
+    .cw-showcase-caption-description {
         font-size: 13px;
         line-height: 1.75;
     }
