@@ -170,3 +170,50 @@
         grid-template-columns: 1fr;
     }
 }
+
+
+/* Collapsible homepage slider editors */
+.cws-slide-accordion {
+    max-width: 950px;
+    margin: 14px 0;
+    border: 1px solid #dce4ec;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+}
+.cws-slide-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    padding: 17px 20px;
+    border: 0;
+    background: #f3f7fa;
+    color: #173b55;
+    text-align: right;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.cws-slide-toggle:hover,
+.cws-slide-toggle[aria-expanded="true"] {
+    background: #eaf2f7;
+}
+.cws-slide-toggle-action {
+    flex: 0 0 auto;
+    color: #17658a;
+    font-size: 13px;
+    font-weight: 600;
+}
+.cws-slide-editor[hidden] {
+    display: none !important;
+}
+.cws-slide-editor > .cws-settings-panel {
+    max-width: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    padding: 22px;
+}

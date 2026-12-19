@@ -80,4 +80,22 @@ jQuery(function ($) {
         $(this).closest('.cws-footer-link-row').remove();
     });
 
+
+    // باز و بسته کردن فرم ویرایش هر اسلاید (فقط یک اسلاید هم‌زمان باز باشد)
+    $(document).on('click', '.cws-slide-toggle', function () {
+        const button = $(this);
+        const editor = $('#' + button.attr('aria-controls'));
+        const shouldOpen = button.attr('aria-expanded') !== 'true';
+
+        $('.cws-slide-toggle').not(button).attr('aria-expanded', 'false')
+            .find('.cws-slide-toggle-action').html('ویرایش <span aria-hidden="true">⌄</span>');
+        $('.cws-slide-editor').not(editor).prop('hidden', true);
+
+        button.attr('aria-expanded', shouldOpen ? 'true' : 'false');
+        editor.prop('hidden', !shouldOpen);
+        button.find('.cws-slide-toggle-action').html(
+            shouldOpen ? 'بستن ویرایش <span aria-hidden="true">⌃</span>' : 'ویرایش <span aria-hidden="true">⌄</span>'
+        );
+    });
+
 });

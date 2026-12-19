@@ -387,9 +387,17 @@ function clinic_website_render_home_settings($section = 'hero')
 
                 ?>
 
+                    <section class="cws-slide-accordion">
+                        <button
+                            type="button"
+                            class="cws-slide-toggle"
+                            aria-expanded="false"
+                            aria-controls="cws-slide-editor-<?php echo $i; ?>">
+                            <span class="cws-slide-toggle-title">اسلاید شماره <?php echo $i + 1; ?></span>
+                            <span class="cws-slide-toggle-action">ویرایش <span aria-hidden="true">⌄</span></span>
+                        </button>
+                        <div id="cws-slide-editor-<?php echo $i; ?>" class="cws-slide-editor" hidden>
                     <div class="cws-settings-panel">
-
-                        <h3>اسلاید شماره <?php echo $i + 1; ?></h3>
 
                         <input
                             type="hidden"
@@ -506,7 +514,11 @@ function clinic_website_render_home_settings($section = 'hero')
                             <?php endforeach; ?>
                         </table>
 
+                        <?php submit_button('ذخیره تغییرات اسلاید شماره ' . ($i + 1)); ?>
+
                     </div>
+                        </div>
+                    </section>
 
                 <?php endfor; ?>
 
