@@ -81,6 +81,41 @@ jQuery(function ($) {
     });
 
 
+    // مدیریت تصاویر اسلایدر نمایشی صفحه اصلی
+    $(document).on('click', '.cws-showcase-add-row', function () {
+        const list = $('.cws-showcase-image-list');
+        const id = 'clinic_showcase_image_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+        const row = $('<div class="cws-showcase-image-row"></div>');
+        const field = $('<input type="hidden" class="cws-showcase-image-id">')
+            .attr('id', id)
+            .attr('name', 'clinic_website_showcase_images[]')
+            .val('');
+        const preview = $('<div class="cws-image-preview"></div>')
+            .attr('id', id + '_preview')
+            .append($('<span>').text('هنوز تصویری انتخاب نشده است'));
+        const actions = $('<div class="cws-showcase-image-actions"></div>');
+        actions.append($('<button type="button" class="button button-primary cws-select-image">انتخاب تصویر</button>').attr('data-target', id));
+        actions.append($('<button type="button" class="button cws-showcase-move-up">انتقال به بالا</button>'));
+        actions.append($('<button type="button" class="button cws-showcase-move-down">انتقال به پایین</button>'));
+        actions.append($('<button type="button" class="button cws-showcase-remove-row">حذف اسلاید</button>'));
+        row.append(field, preview, actions);
+        list.append(row);
+    });
+
+    $(document).on('click', '.cws-showcase-remove-row', function () {
+        $(this).closest('.cws-showcase-image-row').remove();
+    });
+
+    $(document).on('click', '.cws-showcase-move-up', function () {
+        const row = $(this).closest('.cws-showcase-image-row');
+        row.prev('.cws-showcase-image-row').before(row);
+    });
+
+    $(document).on('click', '.cws-showcase-move-down', function () {
+        const row = $(this).closest('.cws-showcase-image-row');
+        row.next('.cws-showcase-image-row').after(row);
+    });
+
     // باز و بسته کردن فرم ویرایش هر اسلاید (فقط یک اسلاید هم‌زمان باز باشد)
     $(document).on('click', '.cws-slide-toggle', function () {
         const button = $(this);
