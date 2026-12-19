@@ -306,50 +306,75 @@ $services_query = new WP_Query([
     <?php endif; ?>
 
     <?php
-    // اسلایدر نمایشی تصاویر، مستقل از اسلایدر بنر اصلی
-    $showcase_image_ids = get_option('clinic_website_showcase_images', []);
-    $showcase_images = [];
+    // دریافت اسلایدهای گالری؛ سازگاری با داده‌های قدیمیِ تصویرمحور
+    $showcase_saved = get_option('clinic_website_showcase_images', []);
+    $showcase_slides = [];
 
-    if (is_array($showcase_image_ids)) {
-        foreach ($showcase_image_ids as $attachment_id) {
-            $attachment_id = absint($attachment_id);
-            if ($attachment_id && wp_attachment_is_image($attachment_id)) {
-                $image_url = wp_get_attachment_image_url($attachment_id, 'large');
-                if ($image_url) {
-                    $showcase_images[] = [
-                        'id' => $attachment_id,
-                        'url' => $image_url,
-                        'alt' => get_post_meta($attachment_id, '_wp_attachment_image_alt', true),
-                    ];
-                }
+    if (is_array($showcase_saved)) {
+        foreach ($showcase_saved as $saved_slide) {
+            if (!is_array($saved_slide)) {
+                $saved_slide = ['image' => absint($saved_slide)];
             }
+
+            $attachment_id = absint($saved_slide['image'] ?? 0);
+            if (!$attachment_id || !wp_attachment_is_image($attachment_id)) {
+                continue;
+            }
+
+            $image_url = wp_get_attachment_image_url($attachment_id, 'full');
+            if (!$image_url) {
+                continue;
+            }
+
+            $showcase_slides[] = [
+                'url' => $image_url,
+                'alt' => get_post_meta($attachment_id, '_wp_attachment_image_alt', true),
+                'title' => $saved_slide[$is_english ? 'title_en' : 'title_fa'] ?? '',
+                'description' => $saved_slide[$is_english ? 'description_en' : 'description_fa'] ?? '',
+            ];
         }
     }
     ?>
 
-    <?php if (!empty($showcase_images)) : ?>
-        <section class="cw-showcase" aria-label="<?php echo esc_attr($is_english ? 'Clinic image showcase' : 'گالری تصاویر درمانگاه'); ?>">
-            <div class="cw-showcase-stage" data-cw-showcase-slider>
+    <!-- گالری تمام‌عرض با اسلاید مرکزی و حرکت پیوسته -->
+    <?php if (!empty($showcase_slides)) : ?>
+        <section class="cw-showcase" aria-label="<?php echo esc_attr($is_english ? 'Clinic gallery' : 'گالری تصاویر درمانگاه'); ?>">
+            <div class="cw-showcase-stage" data-cw-showcase-slider tabindex="0">
                 <div class="cw-showcase-track">
-                    <?php foreach ($showcase_images as $index => $image) : ?>
+                    <?php foreach ($showcase_slides as $index => $slide) : ?>
                         <button
                             type="button"
-                            class="cw-showcase-slide<?php echo $index === 0 ? ' is-active' : ''; ?>"
+                            class="cw-showcase-slide"
                             data-showcase-index="<?php echo esc_attr($index); ?>"
-                            aria-label="<?php echo esc_attr(($is_english ? 'Show image ' : 'نمایش تصویر شماره ') . ($index + 1)); ?>"
-                            aria-pressed="<?php echo $index === 0 ? 'true' : 'false'; ?>">
+                            aria-label="<?php echo esc_attr(($slide['title'] ?: ($is_english ? 'Slide ' : 'اسلاید ')) . ' ' . ($index + 1)); ?>">
                             <img
-                                src="<?php echo esc_url($image['url']); ?>"
-                                alt="<?php echo esc_attr($image['alt']); ?>"
-                                loading="lazy">
+                                src="<?php echo esc_url($slide['url']); ?>"
+                                alt="<?php echo esc_attr($slide['alt'] ?: $slide['title']); ?>"
+                                loading="<?php echo $index < 2 ? 'eager' : 'lazy'; ?>">
+                            <?php if ($slide['title'] || $slide['description']) : ?>
+                                <span class="cw-showcase-caption" dir="<?php echo $is_english ? 'ltr' : 'rtl'; ?>">
+                                    <?php if ($slide['title']) : ?>
+                                        <span class="cw-showcase-caption-title"><?php echo esc_html($slide['title']); ?></span>
+                                    <?php endif; ?>
+                                    <?php if ($slide['description']) : ?>
+                                        <span class="cw-showcase-caption-description"><?php echo esc_html($slide['description']); ?></span>
+                                    <?php endif; ?>
+                                </span>
+                            <?php endif; ?>
                         </button>
                     <?php endforeach; ?>
                 </div>
 
-                <div class="cw-showcase-phone-frame" aria-hidden="true">
-                    <span class="cw-showcase-phone-island"></span>
+                <div class="cw-showcase-controls" aria-label="<?php echo esc_attr($is_english ? 'Slider navigation' : 'پیمایش اسلایدر'); ?>">
+                    <button type="button" class="cw-showcase-arrow cw-showcase-prev" data-showcase-prev aria-label="<?php echo esc_attr($is_english ? 'Previous slide' : 'اسلاید قبلی'); ?>">&#8592;</button>
+                    <button type="button" class="cw-showcase-arrow cw-showcase-next" data-showcase-next aria-label="<?php echo esc_attr($is_english ? 'Next slide' : 'اسلاید بعدی'); ?>">&#8594;</button>
                 </div>
 
+                <div class="cw-showcase-pagination" aria-live="polite">
+                    <span class="cw-showcase-pagination-current">01</span>
+                    <span class="cw-showcase-pagination-separator">/</span>
+                    <span class="cw-showcase-pagination-total"><?php echo esc_html(str_pad((string) count($showcase_slides), 2, '0', STR_PAD_LEFT)); ?></span>
+                </div>
             </div>
         </section>
     <?php endif; ?>
