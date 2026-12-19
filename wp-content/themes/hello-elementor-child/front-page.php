@@ -189,19 +189,7 @@ $services_query = new WP_Query([
 
                 </div>
 
-                <?php if (count($active_slides) > 1) : ?>
-
-                    <button type="button" class="cw-slider-arrow cw-slider-prev"
-                        aria-label="<?php echo $is_english ? 'Previous slide' : 'اسلاید قبلی'; ?>">
-                        &#10094;
-                    </button>
-
-                    <button type="button" class="cw-slider-arrow cw-slider-next"
-                        aria-label="<?php echo $is_english ? 'Next slide' : 'اسلاید بعدی'; ?>">
-                        &#10095;
-                    </button>
-
-                    <div class="cw-slider-dots">
+                <?php if (count($active_slides) > 1) : ?><div class="cw-slider-dots">
                         <?php foreach ($active_slides as $index => $slide) : ?>
                             <button
                                 type="button"
