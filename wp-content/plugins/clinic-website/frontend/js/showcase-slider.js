@@ -17,6 +17,7 @@ document.addEventListener("DOMContentLoaded", function () {
     let pointerStartY = 0;
     let isPointerDown = false;
     let isAnimating = false;
+    let transitionFallback = null;
 
     // دو clone ابتدا و انتها، حرکت loop را بدون پرش ممکن می‌کنند.
     const firstClone = originalSlides[0].cloneNode(true);
@@ -58,12 +59,37 @@ document.addEventListener("DOMContentLoaded", function () {
       if (currentCounter) currentCounter.textContent = String(realIndex + 1).padStart(2, "0");
     }
 
+    function finishTransition() {
+      if (transitionFallback) {
+        window.clearTimeout(transitionFallback);
+        transitionFallback = null;
+      }
+
+      if (currentIndex === 0) {
+        currentIndex = total;
+        positionTrack(false);
+      } else if (currentIndex === total + 1) {
+        currentIndex = 1;
+        positionTrack(false);
+      }
+
+      updateActiveState();
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(function () {
+          track.style.transition = "";
+          isAnimating = false;
+        });
+      });
+    }
+
     function goTo(index) {
       if (isAnimating) return;
       currentIndex = index;
       isAnimating = true;
       updateActiveState();
       positionTrack(true);
+      // fallback برای مرورگرهایی که transitionend را ارسال نمی‌کنند.
+      transitionFallback = window.setTimeout(finishTransition, 1050);
     }
 
     function next() {
@@ -77,22 +103,7 @@ document.addEventListener("DOMContentLoaded", function () {
     track.addEventListener("transitionend", function (event) {
       if (event.target !== track || event.propertyName !== "transform") return;
 
-      if (currentIndex === 0) {
-        currentIndex = total;
-        positionTrack(false);
-      } else if (currentIndex === total + 1) {
-        currentIndex = 1;
-        positionTrack(false);
-      }
-
-      updateActiveState();
-      // فعال‌سازی مجدد transition پس از جابه‌جایی نامرئی clone
-      requestAnimationFrame(function () {
-        requestAnimationFrame(function () {
-          track.style.transition = "";
-          isAnimating = false;
-        });
-      });
+      finishTransition();
     });
 
     function stopAutoplay() {
