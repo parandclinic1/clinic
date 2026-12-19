@@ -3,8 +3,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
   sliders.forEach(function (slider) {
     const slides = Array.from(slider.querySelectorAll(".cw-slide"));
-    const prevButton = slider.querySelector(".cw-slider-prev");
-    const nextButton = slider.querySelector(".cw-slider-next");
     const dots = Array.from(slider.querySelectorAll(".cw-slider-dot"));
 
     if (slides.length <= 1) {
@@ -44,18 +42,6 @@ document.addEventListener("DOMContentLoaded", function () {
     function stopAutoplay() {
       clearInterval(autoplay);
       autoplay = null;
-    }
-
-    if (prevButton) {
-      prevButton.addEventListener("click", function () {
-        showSlide(currentIndex - 1);
-      });
-    }
-
-    if (nextButton) {
-      nextButton.addEventListener("click", function () {
-        showSlide(currentIndex + 1);
-      });
     }
 
     dots.forEach(function (dot, index) {
