@@ -372,16 +372,6 @@ $services_query = new WP_Query([
                                 src="<?php echo esc_url($slide['url']); ?>"
                                 alt="<?php echo esc_attr($slide['alt'] ?: $slide['title']); ?>"
                                 loading="<?php echo $index < 2 ? 'eager' : 'lazy'; ?>">
-                            <?php if (false) : ?>
-                                <span class="cw-showcase-caption" dir="<?php echo $is_english ? 'ltr' : 'rtl'; ?>">
-                                    <?php if ($slide['title']) : ?>
-                                        <span class="cw-showcase-caption-title"><?php echo esc_html($slide['title']); ?></span>
-                                    <?php endif; ?>
-                                    <?php if ($slide['description']) : ?>
-                                        <span class="cw-showcase-caption-description"><?php echo esc_html($slide['description']); ?></span>
-                                    <?php endif; ?>
-                                </span>
-                            <?php endif; ?>
                         </button>
                     <?php endforeach; ?>
                 </div>
