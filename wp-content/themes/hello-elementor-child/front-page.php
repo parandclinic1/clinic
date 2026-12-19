@@ -309,6 +309,13 @@ $services_query = new WP_Query([
     // دریافت اسلایدهای گالری؛ سازگاری با داده‌های قدیمیِ تصویرمحور
     $showcase_saved = get_option('clinic_website_showcase_images', []);
     $showcase_slides = [];
+    $showcase_heading_saved = get_option('clinic_website_showcase_heading', []);
+    $showcase_heading_saved = is_array($showcase_heading_saved) ? $showcase_heading_saved : [];
+    $showcase_heading = [
+        'eyebrow' => $showcase_heading_saved[$is_english ? 'eyebrow_en' : 'eyebrow_fa'] ?? '',
+        'title' => $showcase_heading_saved[$is_english ? 'title_en' : 'title_fa'] ?? '',
+        'description' => $showcase_heading_saved[$is_english ? 'description_en' : 'description_fa'] ?? '',
+    ];
 
     if (is_array($showcase_saved)) {
         foreach ($showcase_saved as $saved_slide) {
@@ -329,6 +336,7 @@ $services_query = new WP_Query([
             $showcase_slides[] = [
                 'url' => $image_url,
                 'alt' => get_post_meta($attachment_id, '_wp_attachment_image_alt', true),
+                'region' => $saved_slide[$is_english ? 'region_en' : 'region_fa'] ?? '',
                 'title' => $saved_slide[$is_english ? 'title_en' : 'title_fa'] ?? '',
                 'description' => $saved_slide[$is_english ? 'description_en' : 'description_fa'] ?? '',
             ];
@@ -339,6 +347,14 @@ $services_query = new WP_Query([
     <!-- گالری تمام‌عرض با اسلاید مرکزی و حرکت پیوسته -->
     <?php if (!empty($showcase_slides)) : ?>
         <section class="cw-showcase" aria-label="<?php echo esc_attr($is_english ? 'Clinic gallery' : 'گالری تصاویر درمانگاه'); ?>">
+            <div class="cw-showcase-container">
+                <?php if ($showcase_heading['eyebrow'] || $showcase_heading['title'] || $showcase_heading['description']) : ?>
+                    <header class="cw-showcase-heading" dir="<?php echo $is_english ? 'ltr' : 'rtl'; ?>">
+                        <?php if ($showcase_heading['eyebrow']) : ?><span class="cw-showcase-eyebrow"><?php echo esc_html($showcase_heading['eyebrow']); ?></span><?php endif; ?>
+                        <?php if ($showcase_heading['title']) : ?><h2><?php echo esc_html($showcase_heading['title']); ?></h2><?php endif; ?>
+                        <?php if ($showcase_heading['description']) : ?><p><?php echo esc_html($showcase_heading['description']); ?></p><?php endif; ?>
+                    </header>
+                <?php endif; ?>
             <div class="cw-showcase-stage" data-cw-showcase-slider tabindex="0">
                 <div class="cw-showcase-track">
                     <?php foreach ($showcase_slides as $index => $slide) : ?>
@@ -347,11 +363,16 @@ $services_query = new WP_Query([
                             class="cw-showcase-slide"
                             data-showcase-index="<?php echo esc_attr($index); ?>"
                             aria-label="<?php echo esc_attr(($slide['title'] ?: ($is_english ? 'Slide ' : 'اسلاید ')) . ' ' . ($index + 1)); ?>">
+                            <span class="cw-showcase-caption" dir="<?php echo $is_english ? 'ltr' : 'rtl'; ?>">
+                                <?php if ($slide['region']) : ?><span class="cw-showcase-caption-region"><?php echo esc_html($slide['region']); ?></span><?php endif; ?>
+                                <?php if ($slide['title']) : ?><span class="cw-showcase-caption-title"><?php echo esc_html($slide['title']); ?></span><?php endif; ?>
+                                <?php if ($slide['description']) : ?><span class="cw-showcase-caption-description"><?php echo esc_html($slide['description']); ?></span><?php endif; ?>
+                            </span>
                             <img
                                 src="<?php echo esc_url($slide['url']); ?>"
                                 alt="<?php echo esc_attr($slide['alt'] ?: $slide['title']); ?>"
                                 loading="<?php echo $index < 2 ? 'eager' : 'lazy'; ?>">
-                            <?php if ($slide['title'] || $slide['description']) : ?>
+                            <?php if (false) : ?>
                                 <span class="cw-showcase-caption" dir="<?php echo $is_english ? 'ltr' : 'rtl'; ?>">
                                     <?php if ($slide['title']) : ?>
                                         <span class="cw-showcase-caption-title"><?php echo esc_html($slide['title']); ?></span>
@@ -375,6 +396,7 @@ $services_query = new WP_Query([
                     <span class="cw-showcase-pagination-separator">/</span>
                     <span class="cw-showcase-pagination-total"><?php echo esc_html(str_pad((string) count($showcase_slides), 2, '0', STR_PAD_LEFT)); ?></span>
                 </div>
+            </div>
             </div>
         </section>
     <?php endif; ?>
