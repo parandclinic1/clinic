@@ -34,8 +34,8 @@
 .cw-showcase-slide {
     position: relative;
     display: block;
-    flex: 0 0 clamp(218px, 22vw, 286px);
-    width: clamp(218px, 22vw, 286px);
+    flex: 0 0 clamp(190px, min(22vw, 31vh), 286px);
+    width: clamp(190px, min(22vw, 31vh), 286px);
     aspect-ratio: 9 / 19.5;
     padding: 0;
     overflow: hidden;
@@ -173,13 +173,13 @@
     }
 
     .cw-showcase-slide {
-        flex-basis: clamp(205px, 58vw, 250px);
-        width: clamp(205px, 58vw, 250px);
+        flex-basis: clamp(185px, min(58vw, 32vh), 250px);
+        width: clamp(185px, min(58vw, 32vh), 250px);
         border-radius: 29px;
     }
 
     .cw-showcase-phone-frame {
-        width: calc(clamp(205px, 58vw, 250px) + 18px);
+        width: calc(clamp(185px, min(58vw, 32vh), 250px) + 18px);
         border-width: 8px;
         border-radius: 37px;
     }
