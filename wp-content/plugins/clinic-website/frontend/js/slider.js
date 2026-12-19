@@ -3,16 +3,10 @@ document.addEventListener("DOMContentLoaded", function () {
     const slides = Array.from(slider.querySelectorAll(".cw-slide"));
     const dots = Array.from(slider.querySelectorAll(".cw-slider-dot"));
 
-    if (!slides.length) return;
+    if (slides.length <= 1) return;
 
     let currentIndex = 0;
     let autoplay = null;
-    let isHovered = false;
-    let hasFocus = false;
-
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
 
     function showSlide(index) {
       currentIndex = (index + slides.length) % slides.length;
@@ -38,16 +32,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function startAutoplay() {
-      if (
-        slides.length <= 1 ||
-        reducedMotion ||
-        document.hidden ||
-        isHovered ||
-        hasFocus ||
-        autoplay
-      ) {
-        return;
-      }
+      if (autoplay || document.hidden) return;
 
       autoplay = window.setInterval(function () {
         showSlide(currentIndex + 1);
@@ -60,28 +45,6 @@ document.addEventListener("DOMContentLoaded", function () {
         stopAutoplay();
         startAutoplay();
       });
-    });
-
-    slider.addEventListener("mouseenter", function () {
-      isHovered = true;
-      stopAutoplay();
-    });
-
-    slider.addEventListener("mouseleave", function () {
-      isHovered = false;
-      startAutoplay();
-    });
-
-    slider.addEventListener("focusin", function () {
-      hasFocus = true;
-      stopAutoplay();
-    });
-
-    slider.addEventListener("focusout", function (event) {
-      if (!slider.contains(event.relatedTarget)) {
-        hasFocus = false;
-        startAutoplay();
-      }
     });
 
     document.addEventListener("visibilitychange", function () {
