@@ -88,7 +88,7 @@ jQuery(function ($) {
         const row = $('<div class="cws-showcase-image-row"></div>');
         const field = $('<input type="hidden" class="cws-showcase-image-id">')
             .attr('id', id)
-            .attr('name', 'clinic_website_showcase_images[]')
+            .attr('name', 'clinic_website_showcase_images[0]')
             .val('');
         const preview = $('<div class="cws-image-preview"></div>')
             .attr('id', id + '_preview')
@@ -114,6 +114,14 @@ jQuery(function ($) {
     $(document).on('click', '.cws-showcase-move-down', function () {
         const row = $(this).closest('.cws-showcase-image-row');
         row.next('.cws-showcase-image-row').after(row);
+    });
+
+    // Reindexar los campos antes de enviar el formulario para conservar el orden exacto.
+    $('.cws-showcase-admin form').on('submit', function () {
+        $(this).find('.cws-showcase-image-row').each(function (index) {
+            $(this).find('.cws-showcase-image-id')
+                .attr('name', 'clinic_website_showcase_images[' + index + ']');
+        });
     });
 
     // باز و بسته کردن فرم ویرایش هر اسلاید (فقط یک اسلاید هم‌زمان باز باشد)
