@@ -360,12 +360,11 @@ $current_url = remove_query_arg('week', get_permalink());
         }
         .cw-schedules-week-current strong {font-size:15px}
         .cw-schedules-week-current span {font-size:12px;color:#718096}
-        .cw-schedules-filters {display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:12px;align-items:end;margin:0 0 24px;padding:18px;background:#fff;border:1px solid #e4eaf1;border-radius:14px}
+        .cw-schedules-filters {display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:12px;align-items:end;margin:0 0 24px;padding:18px;background:#fff;border:1px solid #e4eaf1;border-radius:14px}
         .cw-schedules-filter-field {display:flex;flex-direction:column;gap:7px;min-width:0}
         .cw-schedules-filter-field label {font-size:12px;font-weight:700;color:#40566b}
         .cw-schedules-filter-field input,.cw-schedules-filter-field select {width:100%;min-height:43px;padding:8px 11px;border:1px solid #d8e2ed;border-radius:9px;background:#fff;color:#263b4a;font:inherit;font-size:13px}
         .cw-schedules-filter-reset {min-height:43px;padding:8px 15px;border:1px solid #cbd8e4;border-radius:9px;background:#f5f8fb;color:#31516d;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
-        .cw-schedules-filter-result {display:none;margin:-10px 0 20px;color:#718096;font-size:13px}
         .cw-schedules-filter-no-results {display:none;padding:22px;text-align:center;border:1px dashed #d8e2ed;border-radius:12px;background:#f8fafc;color:#718096}
         .cw-schedules-day-date {
             display:inline-block;
@@ -456,12 +455,10 @@ $current_url = remove_query_arg('week', get_permalink());
             </nav>
 
             <div class="cw-schedules-filters" role="search" aria-label="<?php echo esc_attr($lang === 'en' ? 'Schedule filters' : 'فیلتر برنامه پزشکان'); ?>">
-                <div class="cw-schedules-filter-field"><label for="cw-filter-service"><?php echo $lang === 'en' ? 'Department' : 'بخش'; ?></label><select id="cw-filter-service"><option value=""><?php echo $lang === 'en' ? 'All departments' : 'همه بخش‌ها'; ?></option><?php foreach ($filter_services as $service_id => $service_name) : ?><option value="<?php echo esc_attr($service_id); ?>"><?php echo esc_html($service_name); ?></option><?php endforeach; ?></select></div>
                 <div class="cw-schedules-filter-field"><label for="cw-filter-specialty"><?php echo $lang === 'en' ? 'Specialty' : 'تخصص'; ?></label><select id="cw-filter-specialty"><option value=""><?php echo $lang === 'en' ? 'All specialties' : 'همه تخصص‌ها'; ?></option><?php foreach ($filter_specialties as $term_id => $specialty_name) : ?><option value="<?php echo esc_attr($term_id); ?>"><?php echo esc_html($specialty_name); ?></option><?php endforeach; ?></select></div>
                 <div class="cw-schedules-filter-field"><label for="cw-filter-name"><?php echo $lang === 'en' ? 'Doctor name' : 'نام پزشک'; ?></label><input type="search" id="cw-filter-name" placeholder="<?php echo esc_attr($lang === 'en' ? 'Search doctor name...' : 'جست‌وجوی نام پزشک...'); ?>"></div>
                 <button type="button" class="cw-schedules-filter-reset" id="cw-filter-reset"><?php echo $lang === 'en' ? 'Clear filters' : 'پاک‌کردن فیلترها'; ?></button>
             </div>
-            <p class="cw-schedules-filter-result" id="cw-filter-result" aria-live="polite"></p>
             <div class="cw-schedules-filter-no-results" id="cw-filter-no-results"><?php echo $lang === 'en' ? 'No matching doctors found.' : 'پزشکی با فیلترهای انتخاب‌شده یافت نشد.'; ?></div>
 
             <div class="cw-schedules-day-list">
@@ -609,27 +606,23 @@ $current_url = remove_query_arg('week', get_permalink());
 
             <script>
             document.addEventListener('DOMContentLoaded', function () {
-                const service = document.getElementById('cw-filter-service');
                 const specialty = document.getElementById('cw-filter-specialty');
                 const name = document.getElementById('cw-filter-name');
                 const reset = document.getElementById('cw-filter-reset');
-                const result = document.getElementById('cw-filter-result');
                 const empty = document.getElementById('cw-filter-no-results');
-                if (!service || !specialty || !name) return;
+                if (!specialty || !name) return;
                 const cards = Array.from(document.querySelectorAll('.cw-schedule-doctor'));
                 const days = Array.from(document.querySelectorAll('[data-schedule-day]'));
                 const links = Array.from(document.querySelectorAll('.cw-schedules-week-nav a'));
                 const params = new URLSearchParams(window.location.search);
-                service.value = params.get('department') || '';
                 specialty.value = params.get('specialty') || '';
                 name.value = params.get('doctor') || '';
                 function norm(v) {return String(v || '').toLocaleLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\u064B-\u065F\u0670]/g,'').replace(/\s+/g,' ').trim();}
                 function apply() {
                     const q = norm(name.value); let total = 0;
                     cards.forEach(function(card) {
-                        const sv = (card.dataset.serviceIds || '').split(',').filter(Boolean);
                         const tv = (card.dataset.specialtyIds || '').split(',').filter(Boolean);
-                        const show = (!service.value || sv.includes(service.value)) && (!specialty.value || tv.includes(specialty.value)) && (!q || norm(card.dataset.doctorName).includes(q));
+                        const show = (!specialty.value || tv.includes(specialty.value)) && (!q || norm(card.dataset.doctorName).includes(q));
                         card.hidden = !show; if (show) total++;
                     });
                     days.forEach(function(day) {
@@ -639,14 +632,12 @@ $current_url = remove_query_arg('week', get_permalink());
                         if (label) label.textContent = count + ' ' + <?php echo wp_json_encode($lang === 'en' ? 'doctors' : 'پزشک'); ?>;
                     });
                     empty.style.display = total ? 'none' : 'block';
-                    result.style.display = 'block';
-                    result.textContent = <?php echo wp_json_encode($lang === 'en' ? 'Matching doctors: ' : 'تعداد پزشکان منطبق: '); ?> + total;
                     const state = new URLSearchParams(window.location.search);
-                    [['department',service.value],['specialty',specialty.value],['doctor',name.value]].forEach(function(pair){if(pair[1])state.set(pair[0],pair[1]);else state.delete(pair[0]);});
-                    links.forEach(function(link){const u=new URL(link.href,window.location.origin);['department','specialty','doctor'].forEach(function(k){if(state.has(k))u.searchParams.set(k,state.get(k));else u.searchParams.delete(k);});link.href=u.toString();});
+                    [['specialty',specialty.value],['doctor',name.value]].forEach(function(pair){if(pair[1])state.set(pair[0],pair[1]);else state.delete(pair[0]);});
+                    links.forEach(function(link){const u=new URL(link.href,window.location.origin);['specialty','doctor'].forEach(function(k){if(state.has(k))u.searchParams.set(k,state.get(k));else u.searchParams.delete(k);});link.href=u.toString();});
                 }
-                service.addEventListener('change',apply); specialty.addEventListener('change',apply); name.addEventListener('input',apply);
-                reset.addEventListener('click',function(){service.value='';specialty.value='';name.value='';apply();});
+                specialty.addEventListener('change',apply); name.addEventListener('input',apply);
+                reset.addEventListener('click',function(){specialty.value='';name.value='';apply();});
                 apply();
             });
             </script>
