@@ -583,3 +583,110 @@ function clinic_core_initial_services_published_notice() {
     );
 }
 add_action('admin_notices', 'clinic_core_initial_services_published_notice');
+
+
+/*
+|--------------------------------------------------------------------------
+| Seed Additional Clinic Services (2026-12)
+|--------------------------------------------------------------------------
+| خدمات تخصصی و پاراکلینیکی تکمیلی را فقط یک‌بار ثبت می‌کند.
+| رکوردهای موجود تکرار نمی‌شوند و عنوان انگلیسی در همان رکورد ذخیره می‌شود.
+*/
+function clinic_core_seed_additional_services_2026_12() {
+
+    if (!current_user_can('manage_options') || get_option('clinic_core_additional_services_2026_12_seeded')) {
+        return;
+    }
+
+    $services = [
+        ['title' => 'اورولوژی', 'title_en' => 'Urology'],
+        ['title' => 'ارتوپدی', 'title_en' => 'Orthopedics'],
+        ['title' => 'داخلی مغز و اعصاب', 'title_en' => 'Neurology'],
+        ['title' => 'تغذیه', 'title_en' => 'Nutrition'],
+        ['title' => 'جراح عمومی', 'title_en' => 'General Surgery'],
+        ['title' => 'پزشکی ورزشی', 'title_en' => 'Sports Medicine'],
+        ['title' => 'اطفال', 'title_en' => 'Pediatrics'],
+        ['title' => 'چشم پزشکی', 'title_en' => 'Ophthalmology'],
+        ['title' => 'بینایی سنجی', 'title_en' => 'Optometry'],
+        ['title' => 'شنوایی سنجی', 'title_en' => 'Audiology'],
+        ['title' => 'گوش، حلق و بینی', 'title_en' => 'ENT (Otolaryngology)'],
+        ['title' => 'روانشناسی', 'title_en' => 'Psychology'],
+        ['title' => 'زنان و زایمان', 'title_en' => 'Obstetrics and Gynecology'],
+        ['title' => 'مامایی', 'title_en' => 'Midwifery'],
+        ['title' => 'قلب و عروق', 'title_en' => 'Cardiology'],
+        ['title' => 'داخلی', 'title_en' => 'Internal Medicine'],
+        ['title' => 'آزمایشگاه', 'title_en' => 'Laboratory'],
+        ['title' => 'نوار مغزی', 'title_en' => 'Electroencephalography (EEG)'],
+        ['title' => 'هولتر ریتم و فشار', 'title_en' => 'Holter Rhythm and Blood Pressure Monitoring'],
+        ['title' => 'اسپیرومتری', 'title_en' => 'Spirometry'],
+    ];
+
+    $created = 0;
+    $updated = 0;
+    $all_successful = true;
+
+    foreach ($services as $service) {
+        $existing = get_page_by_title($service['title'], OBJECT, 'clinic_service');
+
+        if ($existing) {
+            $english_title = get_post_meta($existing->ID, '_clinic_service_title_en', true);
+            if (empty($english_title)) {
+                update_post_meta($existing->ID, '_clinic_service_title_en', $service['title_en']);
+                $updated++;
+            }
+            continue;
+        }
+
+        $post_id = wp_insert_post([
+            'post_type'      => 'clinic_service',
+            'post_status'    => 'publish',
+            'post_title'     => $service['title'],
+            'post_content'   => '',
+            'post_excerpt'   => '',
+            'comment_status' => 'closed',
+        ], true);
+
+        if (is_wp_error($post_id) || !$post_id) {
+            $all_successful = false;
+            continue;
+        }
+
+        update_post_meta($post_id, '_clinic_service_title_en', $service['title_en']);
+        update_post_meta($post_id, '_clinic_core_additional_service_seed', '2026-12');
+        $created++;
+    }
+
+    if ($all_successful) {
+        update_option('clinic_core_additional_services_2026_12_seeded', '1', false);
+        set_transient('clinic_core_additional_services_2026_12_notice', [
+            'created' => $created,
+            'updated' => $updated,
+        ], MINUTE_IN_SECONDS);
+    }
+}
+add_action('admin_init', 'clinic_core_seed_additional_services_2026_12');
+
+
+function clinic_core_additional_services_2026_12_admin_notice() {
+    if (!current_user_can('manage_options')) {
+        return;
+    }
+
+    $result = get_transient('clinic_core_additional_services_2026_12_notice');
+    if ($result === false) {
+        return;
+    }
+
+    delete_transient('clinic_core_additional_services_2026_12_notice');
+
+    printf(
+        '<div class="notice notice-success is-dismissible"><p>%s</p></div>',
+        esc_html(sprintf(
+            '%1$d خدمت جدید منتشر شد و عنوان انگلیسی %2$d خدمت موجود تکمیل شد.',
+            (int) $result['created'],
+            (int) $result['updated']
+        ))
+    );
+}
+add_action('admin_notices', 'clinic_core_additional_services_2026_12_admin_notice');
+
