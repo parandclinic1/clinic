@@ -75,6 +75,7 @@ function clinic_website_render_showcase_settings()
 
         <form method="post" action="options.php">
             <?php settings_fields('clinic_website_showcase_group'); ?>
+            <input type="hidden" name="clinic_website_showcase_images[]" value="0">
 
             <div class="cws-showcase-image-list">
                 <?php foreach ($image_ids as $index => $attachment_id) :
