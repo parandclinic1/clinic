@@ -1,21 +1,23 @@
-/* iPhone-style portrait image showcase */
+/* Swipeflow-inspired full-width centered carousel */
 .cw-homepage .cw-showcase {
     position: relative;
     width: 100%;
-    padding: 58px 0 54px;
+    min-height: min(900px, 88vh);
+    padding: clamp(42px, 6vw, 88px) 0;
     overflow: hidden;
+    isolation: isolate;
     background:
-        radial-gradient(ellipse at 50% 46%, rgba(197, 164, 109, .16), transparent 54%),
-        var(--cw-background, #F4F8FA);
+        radial-gradient(ellipse at 50% 48%, rgba(197, 164, 109, .17), transparent 55%),
+        linear-gradient(180deg, var(--cw-background, #F4F8FA), var(--cw-surface, #fff));
 }
 
 .cw-showcase-stage {
     position: relative;
     width: 100%;
-    height: clamp(510px, 76vh, 740px);
-    min-height: 510px;
+    height: clamp(540px, 76vh, 790px);
+    min-height: 500px;
     overflow: hidden;
-    isolation: isolate;
+    touch-action: pan-y;
 }
 
 .cw-showcase-track {
@@ -23,213 +25,292 @@
     top: 50%;
     left: 0;
     display: flex;
-    direction: ltr;
     align-items: center;
-    gap: clamp(30px, 5vw, 76px);
+    gap: clamp(18px, 2.4vw, 38px);
     width: max-content;
+    direction: ltr;
     will-change: transform;
-    transition: transform 850ms cubic-bezier(.22, .61, .36, 1);
+    transition: transform 900ms cubic-bezier(.22, .72, .18, 1);
 }
 
 .cw-showcase-slide {
     position: relative;
     display: block;
-    flex: 0 0 clamp(190px, min(22vw, 31vh), 286px);
-    width: clamp(190px, min(22vw, 31vh), 286px);
-    aspect-ratio: 9 / 19.5;
-    padding: 0;
+    flex: 0 0 clamp(300px, 47vw, 760px);
+    width: clamp(300px, 47vw, 760px);
+    height: clamp(360px, 63vh, 650px);
+    padding: 0 !important;
     overflow: hidden;
-    border: 0;
-    border-radius: 34px;
-    background: #101820;
-    opacity: .20;
-    transform: scale(.84);
-    filter: saturate(.55) brightness(.72);
+    border: 0 !important;
+    border-radius: clamp(16px, 2vw, 28px);
+    outline: 0 !important;
+    background: #152431 !important;
+    color: #fff !important;
+    text-align: left;
     cursor: pointer;
-    box-shadow: 0 12px 34px rgba(10, 25, 38, .13);
+    opacity: .38;
+    transform: scale(.86);
+    filter: saturate(.72) brightness(.76);
+    box-shadow: none !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
     transition:
-        opacity 750ms ease,
-        transform 850ms cubic-bezier(.22, .61, .36, 1),
-        filter 750ms ease,
-        box-shadow 750ms ease;
+        opacity 800ms ease,
+        transform 900ms cubic-bezier(.22, .72, .18, 1),
+        filter 800ms ease;
 }
 
 .cw-showcase-slide img {
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    margin: 0;
+    border: 0 !important;
+    border-radius: inherit;
+    outline: 0 !important;
+    box-shadow: none !important;
+    object-fit: cover;
     object-position: center;
-    background: #101820;
-    object-position: center;
+    transition: transform 1.2s ease;
+}
+
+.cw-showcase-slide::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(180deg, rgba(7, 18, 29, .02) 25%, rgba(7, 18, 29, .18) 48%, rgba(7, 18, 29, .88) 100%);
+    pointer-events: none;
 }
 
 .cw-showcase-slide.is-active {
-    z-index: 2;
+    z-index: 3;
     opacity: 1;
     transform: scale(1);
     filter: none;
-    box-shadow: 0 22px 58px rgba(10, 25, 38, .24);
-    cursor: default;
+    cursor: pointer;
 }
 
-
-/* Hover must not change the visual state of carousel images. */
-.cw-showcase-slide:hover {
-    opacity: .20;
-    transform: scale(.84);
-    filter: saturate(.55) brightness(.72);
-    box-shadow: 0 12px 34px rgba(10, 25, 38, .13);
+.cw-showcase-slide.is-active img {
+    transform: scale(1.015);
 }
+
+.cw-showcase-slide:hover,
+.cw-showcase-slide:focus,
+.cw-showcase-slide:active {
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    background: #152431 !important;
+}
+
+.cw-showcase-slide:not(.is-active):hover {
+    opacity: .48;
+    transform: scale(.88);
+    filter: saturate(.8) brightness(.82);
+}
+
 .cw-showcase-slide.is-active:hover {
     opacity: 1;
     transform: scale(1);
     filter: none;
-    box-shadow: 0 22px 58px rgba(10, 25, 38, .24);
-}
-
-/* ثابت روی تصویر مرکزی: بدنه فلزی و حاشیه نمایشگر آیفون */
-.cw-showcase-phone-frame {
-    position: absolute;
-    z-index: 5;
-    top: 50%;
-    left: 50%;
-    width: clamp(240px, calc(22vw + 22px), 308px);
-    aspect-ratio: 9 / 19.5;
-    transform: translate(-50%, -50%);
-    border: 9px solid #171c22;
-    border-radius: 43px;
-    box-shadow:
-        0 0 0 2px rgba(210, 218, 224, .95),
-        0 0 0 4px rgba(35, 43, 51, .85),
-        0 24px 64px rgba(7, 20, 32, .30),
-        inset 0 0 0 1px rgba(255,255,255,.32);
-    pointer-events: none;
-}
-
-.cw-showcase-phone-frame::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border: 1px solid rgba(255,255,255,.28);
-    border-radius: 34px;
-}
-
-.cw-showcase-phone-island {
-    position: absolute;
-    z-index: 2;
-    top: 9px;
-    left: 50%;
-    width: 31%;
-    height: 19px;
-    transform: translateX(-50%);
-    border-radius: 20px;
-    background: #080b0f;
-    box-shadow: inset 0 1px 2px rgba(255,255,255,.12);
-}
-
-.cw-showcase-phone-island::after {
-    content: "";
-    position: absolute;
-    top: 6px;
-    right: 12px;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #182b3c;
-    box-shadow: 0 0 4px rgba(65, 135, 190, .55);
 }
 
 .cw-showcase-slide:focus-visible {
-    outline: 3px solid #C5A46D;
+    outline: 3px solid var(--cw-gold, #C5A46D) !important;
     outline-offset: 5px;
+}
+
+.cw-showcase-caption {
+    position: absolute;
+    z-index: 2;
+    right: clamp(22px, 4vw, 54px);
+    bottom: clamp(24px, 4vw, 54px);
+    left: clamp(22px, 4vw, 54px);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    color: #fff;
+    text-align: start;
+    direction: inherit;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 550ms ease 180ms, transform 650ms ease 180ms;
+    pointer-events: none;
+}
+
+.cw-showcase-slide.is-active .cw-showcase-caption {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.cw-showcase-caption h3 {
+    max-width: 850px;
+    margin: 0;
+    color: #fff !important;
+    font-size: clamp(25px, 3.2vw, 48px);
+    font-weight: 800;
+    line-height: 1.25;
+    text-shadow: 0 2px 18px rgba(0,0,0,.24);
+}
+
+.cw-showcase-caption p {
+    max-width: 680px;
+    margin: 0;
+    color: rgba(255,255,255,.92) !important;
+    font-size: clamp(14px, 1.15vw, 18px);
+    line-height: 1.9;
+    text-shadow: 0 1px 12px rgba(0,0,0,.3);
+}
+
+.cw-showcase-controls {
+    position: absolute;
+    z-index: 6;
+    top: 50%;
+    right: clamp(12px, 3vw, 44px);
+    left: clamp(12px, 3vw, 44px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.cw-showcase-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 1px solid rgba(255,255,255,.5) !important;
+    border-radius: 50%;
+    background: rgba(15, 31, 44, .58) !important;
+    color: #fff !important;
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0,0,0,.16) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    pointer-events: auto;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.cw-showcase-arrow:hover,
+.cw-showcase-arrow:focus,
+.cw-showcase-arrow:active {
+    border-color: rgba(255,255,255,.75) !important;
+    background: rgba(15, 31, 44, .88) !important;
+    color: #fff !important;
+    box-shadow: 0 8px 24px rgba(0,0,0,.2) !important;
+}
+
+.cw-showcase-arrow:hover {
+    transform: scale(1.06);
+}
+
+.cw-showcase-pagination {
+    position: absolute;
+    z-index: 6;
+    right: clamp(22px, 4vw, 54px);
+    bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    text-shadow: 0 1px 8px rgba(0,0,0,.5);
+    direction: ltr;
+    pointer-events: none;
+}
+
+.cw-showcase-pagination-current {
+    font-size: 19px;
+}
+
+.cw-showcase-pagination-separator {
+    opacity: .65;
+}
+
+.cw-showcase-pagination-total {
+    opacity: .8;
 }
 
 @media (max-width: 768px) {
     .cw-homepage .cw-showcase {
-        padding: 34px 0 30px;
+        min-height: 0;
+        padding: 28px 0 38px;
     }
 
     .cw-showcase-stage {
         height: min(690px, 76vh);
-        min-height: 490px;
+        min-height: 470px;
     }
 
     .cw-showcase-track {
-        gap: 25px;
+        gap: 14px;
     }
 
     .cw-showcase-slide {
-        flex-basis: clamp(185px, min(58vw, 32vh), 250px);
-        width: clamp(185px, min(58vw, 32vh), 250px);
-        border-radius: 29px;
+        flex-basis: min(78vw, 460px);
+        width: min(78vw, 460px);
+        height: min(590px, 68vh);
+        min-height: 410px;
+        border-radius: 18px;
+        opacity: .28;
+        transform: scale(.88);
     }
 
-    .cw-showcase-phone-frame {
-        width: calc(clamp(185px, min(58vw, 32vh), 250px) + 18px);
-        border-width: 8px;
-        border-radius: 37px;
+    .cw-showcase-slide:not(.is-active):hover {
+        opacity: .32;
+        transform: scale(.88);
     }
 
-    .cw-showcase-phone-frame::before {
-        border-radius: 29px;
+    .cw-showcase-caption {
+        right: 22px;
+        bottom: 26px;
+        left: 22px;
+        gap: 8px;
     }
 
-    .cw-showcase-phone-island {
-        top: 8px;
-        height: 17px;
+    .cw-showcase-caption h3 {
+        font-size: clamp(23px, 6vw, 34px);
     }
 
+    .cw-showcase-caption p {
+        font-size: 13px;
+        line-height: 1.75;
+    }
+
+    .cw-showcase-controls {
+        right: 10px;
+        left: 10px;
+    }
+
+    .cw-showcase-arrow {
+        width: 40px;
+        height: 40px;
+        font-size: 22px;
+    }
+
+    .cw-showcase-pagination {
+        right: 22px;
+        bottom: 12px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .cw-showcase-track,
     .cw-showcase-slide,
-    .cw-showcase-dot {
+    .cw-showcase-slide img,
+    .cw-showcase-caption,
+    .cw-showcase-arrow {
         transition: none !important;
     }
-}
-
-
-/* سخت‌گیری در برابر استایل عمومی دکمه‌های قالب؛ بدون بوردر/هاور رنگی */
-html body .cw-homepage .cw-showcase .cw-showcase-slide,
-html body .cw-homepage .cw-showcase .cw-showcase-slide:hover,
-html body .cw-homepage .cw-showcase .cw-showcase-slide:focus,
-html body .cw-homepage .cw-showcase .cw-showcase-slide:focus-visible,
-html body .cw-homepage .cw-showcase .cw-showcase-slide:active {
-    border: 0 !important;
-    outline: 0 !important;
-    background: #101820 !important;
-    color: inherit !important;
-    text-decoration: none !important;
-    -webkit-appearance: none !important;
-    appearance: none !important;
-    box-shadow: none !important;
-}
-
-html body .cw-homepage .cw-showcase .cw-showcase-slide img,
-html body .cw-homepage .cw-showcase .cw-showcase-slide:hover img,
-html body .cw-homepage .cw-showcase .cw-showcase-slide:focus img {
-    display: block !important;
-    border: 0 !important;
-    outline: 0 !important;
-    box-shadow: none !important;
-}
-
-html body .cw-homepage .cw-showcase .cw-showcase-slide:hover {
-    opacity: .20 !important;
-    filter: saturate(.55) brightness(.72) !important;
-}
-
-html body .cw-homepage .cw-showcase .cw-showcase-slide.is-active,
-html body .cw-homepage .cw-showcase .cw-showcase-slide.is-active:hover,
-html body .cw-homepage .cw-showcase .cw-showcase-slide.is-active:focus,
-html body .cw-homepage .cw-showcase .cw-showcase-slide.is-active:active {
-    opacity: 1 !important;
-    filter: none !important;
-    background: #101820 !important;
-}
-
-html body .cw-homepage .cw-showcase .cw-showcase-slide:focus-visible {
-    outline: 0 !important;
 }
