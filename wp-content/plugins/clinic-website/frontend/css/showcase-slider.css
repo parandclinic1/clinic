@@ -189,3 +189,47 @@
         transition: none !important;
     }
 }
+
+
+/* سخت‌گیری در برابر استایل عمومی دکمه‌های قالب؛ بدون بوردر/هاور رنگی */
+html body .cw-homepage .cw-showcase .cw-showcase-slide,
+html body .cw-homepage .cw-showcase .cw-showcase-slide:hover,
+html body .cw-homepage .cw-showcase .cw-showcase-slide:focus,
+html body .cw-homepage .cw-showcase .cw-showcase-slide:focus-visible,
+html body .cw-homepage .cw-showcase .cw-showcase-slide:active {
+    border: 0 !important;
+    outline: 0 !important;
+    background: #101820 !important;
+    color: inherit !important;
+    text-decoration: none !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    box-shadow: none !important;
+}
+
+html body .cw-homepage .cw-showcase .cw-showcase-slide img,
+html body .cw-homepage .cw-showcase .cw-showcase-slide:hover img,
+html body .cw-homepage .cw-showcase .cw-showcase-slide:focus img {
+    display: block !important;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+}
+
+html body .cw-homepage .cw-showcase .cw-showcase-slide:hover {
+    opacity: .20 !important;
+    filter: saturate(.55) brightness(.72) !important;
+}
+
+html body .cw-homepage .cw-showcase .cw-showcase-slide.is-active,
+html body .cw-homepage .cw-showcase .cw-showcase-slide.is-active:hover,
+html body .cw-homepage .cw-showcase .cw-showcase-slide.is-active:focus,
+html body .cw-homepage .cw-showcase .cw-showcase-slide.is-active:active {
+    opacity: 1 !important;
+    filter: none !important;
+    background: #101820 !important;
+}
+
+html body .cw-homepage .cw-showcase .cw-showcase-slide:focus-visible {
+    outline: 0 !important;
+}
