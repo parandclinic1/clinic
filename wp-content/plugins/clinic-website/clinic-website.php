@@ -3,7 +3,7 @@
  * Plugin Name: Clinic Website
  * Plugin URI: https://clinic20ramezan.ir
  * Description: سیستم اختصاصی طراحی، مدیریت صفحات و محتوای وب‌سایت درمانگاه ۲۰ رمضان.
- * Version: 1.2.2
+ * Version: 1.2.3
  * Author: Clinic Development Team
  * Text Domain: clinic-website
  */
@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
 /**
  * اطلاعات و مسیرهای اصلی افزونه
  */
-define('CLINIC_WEBSITE_VERSION', '1.2.2');
+define('CLINIC_WEBSITE_VERSION', '1.2.3');
 define('CLINIC_WEBSITE_FILE', __FILE__);
 define('CLINIC_WEBSITE_PATH', plugin_dir_path(__FILE__));
 define('CLINIC_WEBSITE_URL', plugin_dir_url(__FILE__));
@@ -29,6 +29,7 @@ $clinic_website_files = [
     'includes/page-translations.php',
     'includes/admin-menu.php',
     'includes/pages-manager.php',
+    'includes/showcase-slider.php',
     'includes/site-settings.php',
     'includes/about-settings.php',
     'includes/theme-settings.php',
@@ -261,6 +262,13 @@ function clinic_website_home_styles()
         [],
         CLINIC_WEBSITE_VERSION
     );
+
+    wp_enqueue_style(
+        'clinic-website-showcase',
+        CLINIC_WEBSITE_URL . 'frontend/css/showcase-slider.css',
+        ['clinic-website-home'],
+        CLINIC_WEBSITE_VERSION
+    );
 }
 add_action('wp_enqueue_scripts', 'clinic_website_home_styles');
 
@@ -276,6 +284,14 @@ function clinic_website_slider_scripts()
     wp_enqueue_script(
         'clinic-website-slider',
         CLINIC_WEBSITE_URL . 'frontend/js/slider.js',
+        [],
+        CLINIC_WEBSITE_VERSION,
+        true
+    );
+
+    wp_enqueue_script(
+        'clinic-website-showcase-slider',
+        CLINIC_WEBSITE_URL . 'frontend/js/showcase-slider.js',
         [],
         CLINIC_WEBSITE_VERSION,
         true
