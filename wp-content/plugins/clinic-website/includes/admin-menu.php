@@ -22,6 +22,15 @@ function clinic_website_register_admin_menu() {
 
     add_submenu_page(
         'clinic-website-settings',
+        'اسلایدر تصاویر',
+        'اسلایدر تصاویر',
+        'manage_options',
+        'clinic-website-showcase',
+        'clinic_website_render_showcase_settings'
+    );
+
+    add_submenu_page(
+        'clinic-website-settings',
         'تنظیمات وب‌سایت',
         'تنظیمات وب‌سایت',
         'manage_options',
