@@ -346,6 +346,10 @@ $services_query = new WP_Query([
                     <?php endforeach; ?>
                 </div>
 
+                <div class="cw-showcase-phone-frame" aria-hidden="true">
+                    <span class="cw-showcase-phone-island"></span>
+                </div>
+
                 <?php if (count($showcase_images) > 1) : ?>
                     <div class="cw-showcase-dots" aria-label="<?php echo esc_attr($is_english ? 'Choose image' : 'انتخاب تصویر'); ?>">
                         <?php foreach ($showcase_images as $index => $image) : ?>
