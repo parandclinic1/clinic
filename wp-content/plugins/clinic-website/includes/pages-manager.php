@@ -363,6 +363,8 @@ function clinic_website_render_home_settings($section = 'hero')
 
                 <hr>
 
+                <?php submit_button('ذخیره اطلاعات معرفی درمانگاه'); ?>
+
             </div>
             <?php endif; ?>
 
