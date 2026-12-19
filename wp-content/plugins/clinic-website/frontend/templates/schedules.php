@@ -134,14 +134,19 @@ if ($doctors_query->have_posts()) {
 
         $specialties = get_the_terms($doctor_id, 'doctor_specialty');
         $specialty_names = [];
+        $specialty_ids = [];
 
         if ($specialties && !is_wp_error($specialties)) {
             foreach ($specialties as $specialty) {
                 $specialty_names[] = function_exists('clinic_website_get_specialty_name')
                     ? clinic_website_get_specialty_name($specialty, $lang)
                     : $specialty->name;
+                $specialty_ids[] = (int) $specialty->term_id;
             }
         }
+
+        $service_ids = get_post_meta($doctor_id, '_clinic_doctor_services', true);
+        $service_ids = is_array($service_ids) ? array_values(array_unique(array_filter(array_map('absint', $service_ids)))) : [];
 
         $doctor_data = [
             'id'          => $doctor_id,
@@ -151,6 +156,8 @@ if ($doctors_query->have_posts()) {
             'url'         => get_permalink(),
             'image'       => get_the_post_thumbnail_url($doctor_id, 'thumbnail'),
             'specialties' => $specialty_names,
+            'specialty_ids' => $specialty_ids,
+            'service_ids' => $service_ids,
         ];
 
         foreach ($week_dates as $iso_date => $date_object) {
@@ -227,6 +234,26 @@ if ($doctors_query->have_posts()) {
 
 wp_reset_postdata();
 
+$filter_specialties = [];
+$filter_services = [];
+foreach ($grouped_schedule as $day_doctors) {
+    foreach ($day_doctors as $doctor) {
+        foreach (($doctor['specialty_ids'] ?? []) as $term_id) {
+            $term = get_term((int) $term_id, 'doctor_specialty');
+            if ($term && !is_wp_error($term)) {
+                $filter_specialties[(int) $term_id] = function_exists('clinic_website_get_specialty_name') ? clinic_website_get_specialty_name($term, $lang) : $term->name;
+            }
+        }
+        foreach (($doctor['service_ids'] ?? []) as $service_id) {
+            if (get_post_status($service_id) === 'publish') {
+                $filter_services[(int) $service_id] = function_exists('clinic_website_get_service_title') ? clinic_website_get_service_title($service_id, $lang) : get_the_title($service_id);
+            }
+        }
+    }
+}
+asort($filter_specialties);
+asort($filter_services);
+
 $previous_url = add_query_arg('week', $week_offset - 1, get_permalink());
 $next_url = add_query_arg('week', $week_offset + 1, get_permalink());
 $current_url = remove_query_arg('week', get_permalink());
@@ -276,6 +303,13 @@ $current_url = remove_query_arg('week', get_permalink());
         }
         .cw-schedules-week-current strong {font-size:15px}
         .cw-schedules-week-current span {font-size:12px;color:#718096}
+        .cw-schedules-filters {display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:12px;align-items:end;margin:0 0 24px;padding:18px;background:#fff;border:1px solid #e4eaf1;border-radius:14px}
+        .cw-schedules-filter-field {display:flex;flex-direction:column;gap:7px;min-width:0}
+        .cw-schedules-filter-field label {font-size:12px;font-weight:700;color:#40566b}
+        .cw-schedules-filter-field input,.cw-schedules-filter-field select {width:100%;min-height:43px;padding:8px 11px;border:1px solid #d8e2ed;border-radius:9px;background:#fff;color:#263b4a;font:inherit;font-size:13px}
+        .cw-schedules-filter-reset {min-height:43px;padding:8px 15px;border:1px solid #cbd8e4;border-radius:9px;background:#f5f8fb;color:#31516d;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+        .cw-schedules-filter-result {display:none;margin:-10px 0 20px;color:#718096;font-size:13px}
+        .cw-schedules-filter-no-results {display:none;padding:22px;text-align:center;border:1px dashed #d8e2ed;border-radius:12px;background:#f8fafc;color:#718096}
         .cw-schedules-day-date {
             display:inline-block;
             margin-inline-start:8px;
@@ -306,6 +340,8 @@ $current_url = remove_query_arg('week', get_permalink());
             border-radius:10px;
             font-size:13px;
         }
+        @media(max-width:760px) {.cw-schedules-filters {grid-template-columns:repeat(2,minmax(0,1fr));padding:14px}}
+        @media(max-width:480px) {.cw-schedules-filters {grid-template-columns:1fr}.cw-schedules-filter-reset {width:100%}}
         @media(max-width:600px) {
             .cw-schedules-week-nav {gap:8px;padding:12px}
             .cw-schedules-week-nav a {padding:7px 10px;font-size:12px}
@@ -362,6 +398,15 @@ $current_url = remove_query_arg('week', get_permalink());
 
             </nav>
 
+            <div class="cw-schedules-filters" role="search" aria-label="<?php echo esc_attr($lang === 'en' ? 'Schedule filters' : 'فیلتر برنامه پزشکان'); ?>">
+                <div class="cw-schedules-filter-field"><label for="cw-filter-service"><?php echo $lang === 'en' ? 'Department' : 'بخش'; ?></label><select id="cw-filter-service"><option value=""><?php echo $lang === 'en' ? 'All departments' : 'همه بخش‌ها'; ?></option><?php foreach ($filter_services as $service_id => $service_name) : ?><option value="<?php echo esc_attr($service_id); ?>"><?php echo esc_html($service_name); ?></option><?php endforeach; ?></select></div>
+                <div class="cw-schedules-filter-field"><label for="cw-filter-specialty"><?php echo $lang === 'en' ? 'Specialty' : 'تخصص'; ?></label><select id="cw-filter-specialty"><option value=""><?php echo $lang === 'en' ? 'All specialties' : 'همه تخصص‌ها'; ?></option><?php foreach ($filter_specialties as $term_id => $specialty_name) : ?><option value="<?php echo esc_attr($term_id); ?>"><?php echo esc_html($specialty_name); ?></option><?php endforeach; ?></select></div>
+                <div class="cw-schedules-filter-field"><label for="cw-filter-name"><?php echo $lang === 'en' ? 'Doctor name' : 'نام پزشک'; ?></label><input type="search" id="cw-filter-name" placeholder="<?php echo esc_attr($lang === 'en' ? 'Search doctor name...' : 'جست‌وجوی نام پزشک...'); ?>"></div>
+                <button type="button" class="cw-schedules-filter-reset" id="cw-filter-reset"><?php echo $lang === 'en' ? 'Clear filters' : 'پاک‌کردن فیلترها'; ?></button>
+            </div>
+            <p class="cw-schedules-filter-result" id="cw-filter-result" aria-live="polite"></p>
+            <div class="cw-schedules-filter-no-results" id="cw-filter-no-results"><?php echo $lang === 'en' ? 'No matching doctors found.' : 'پزشکی با فیلترهای انتخاب‌شده یافت نشد.'; ?></div>
+
             <div class="cw-schedules-day-list">
 
                 <?php foreach ($days as $day_key => $day_labels) : ?>
@@ -378,7 +423,7 @@ $current_url = remove_query_arg('week', get_permalink());
                     $day_doctors = $grouped_schedule[$day_key] ?? [];
                     ?>
 
-                    <section class="cw-schedules-day">
+                    <section class="cw-schedules-day" data-schedule-day>
 
                         <div class="cw-schedules-day-heading">
                             <span class="cw-schedules-day-icon">▦</span>
@@ -392,7 +437,7 @@ $current_url = remove_query_arg('week', get_permalink());
                                 <?php endif; ?>
                             </h2>
 
-                            <span class="cw-schedules-doctor-count">
+                            <span class="cw-schedules-doctor-count" data-day-count>
                                 <?php
                                 $count = count($day_doctors);
                                 echo esc_html(
@@ -410,7 +455,7 @@ $current_url = remove_query_arg('week', get_permalink());
 
                                 <?php foreach ($day_doctors as $doctor) : ?>
 
-                                    <article class="cw-schedule-doctor <?php echo $doctor['status'] === 'cancelled' ? 'cw-schedule-cancelled' : ''; ?>">
+                                    <article class="cw-schedule-doctor <?php echo $doctor['status'] === 'cancelled' ? 'cw-schedule-cancelled' : ''; ?>" data-doctor-name="<?php echo esc_attr($doctor['name']); ?>" data-specialty-ids="<?php echo esc_attr(implode(',', $doctor['specialty_ids'] ?? [])); ?>" data-service-ids="<?php echo esc_attr(implode(',', $doctor['service_ids'] ?? [])); ?>">
 
                                         <div class="cw-schedule-doctor-info">
 
@@ -505,6 +550,49 @@ $current_url = remove_query_arg('week', get_permalink());
 
             </div>
 
+            <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                const service = document.getElementById('cw-filter-service');
+                const specialty = document.getElementById('cw-filter-specialty');
+                const name = document.getElementById('cw-filter-name');
+                const reset = document.getElementById('cw-filter-reset');
+                const result = document.getElementById('cw-filter-result');
+                const empty = document.getElementById('cw-filter-no-results');
+                if (!service || !specialty || !name) return;
+                const cards = Array.from(document.querySelectorAll('.cw-schedule-doctor'));
+                const days = Array.from(document.querySelectorAll('[data-schedule-day]'));
+                const links = Array.from(document.querySelectorAll('.cw-schedules-week-nav a'));
+                const params = new URLSearchParams(window.location.search);
+                service.value = params.get('department') || '';
+                specialty.value = params.get('specialty') || '';
+                name.value = params.get('doctor') || '';
+                function norm(v) {return String(v || '').toLocaleLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\u064B-\u065F\u0670]/g,'').replace(/\s+/g,' ').trim();}
+                function apply() {
+                    const q = norm(name.value); let total = 0;
+                    cards.forEach(function(card) {
+                        const sv = (card.dataset.serviceIds || '').split(',').filter(Boolean);
+                        const tv = (card.dataset.specialtyIds || '').split(',').filter(Boolean);
+                        const show = (!service.value || sv.includes(service.value)) && (!specialty.value || tv.includes(specialty.value)) && (!q || norm(card.dataset.doctorName).includes(q));
+                        card.hidden = !show; if (show) total++;
+                    });
+                    days.forEach(function(day) {
+                        const count = day.querySelectorAll('.cw-schedule-doctor:not([hidden])').length;
+                        day.hidden = count === 0;
+                        const label = day.querySelector('[data-day-count]');
+                        if (label) label.textContent = count + ' ' + <?php echo wp_json_encode($lang === 'en' ? 'doctors' : 'پزشک'); ?>;
+                    });
+                    empty.style.display = total ? 'none' : 'block';
+                    result.style.display = 'block';
+                    result.textContent = <?php echo wp_json_encode($lang === 'en' ? 'Matching doctors: ' : 'تعداد پزشکان منطبق: '); ?> + total;
+                    const state = new URLSearchParams(window.location.search);
+                    [['department',service.value],['specialty',specialty.value],['doctor',name.value]].forEach(function(pair){if(pair[1])state.set(pair[0],pair[1]);else state.delete(pair[0]);});
+                    links.forEach(function(link){const u=new URL(link.href,window.location.origin);['department','specialty','doctor'].forEach(function(k){if(state.has(k))u.searchParams.set(k,state.get(k));else u.searchParams.delete(k);});link.href=u.toString();});
+                }
+                service.addEventListener('change',apply); specialty.addEventListener('change',apply); name.addEventListener('input',apply);
+                reset.addEventListener('click',function(){service.value='';specialty.value='';name.value='';apply();});
+                apply();
+            });
+            </script>
         </div>
     </section>
 
