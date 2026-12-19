@@ -305,6 +305,63 @@ $services_query = new WP_Query([
 
     <?php endif; ?>
 
+    <?php
+    // اسلایدر نمایشی تصاویر، مستقل از اسلایدر بنر اصلی
+    $showcase_image_ids = get_option('clinic_website_showcase_images', []);
+    $showcase_images = [];
+
+    if (is_array($showcase_image_ids)) {
+        foreach ($showcase_image_ids as $attachment_id) {
+            $attachment_id = absint($attachment_id);
+            if ($attachment_id && wp_attachment_is_image($attachment_id)) {
+                $image_url = wp_get_attachment_image_url($attachment_id, 'large');
+                if ($image_url) {
+                    $showcase_images[] = [
+                        'id' => $attachment_id,
+                        'url' => $image_url,
+                        'alt' => get_post_meta($attachment_id, '_wp_attachment_image_alt', true),
+                    ];
+                }
+            }
+        }
+    }
+    ?>
+
+    <?php if (!empty($showcase_images)) : ?>
+        <section class="cw-showcase" aria-label="<?php echo esc_attr($is_english ? 'Clinic image showcase' : 'گالری تصاویر درمانگاه'); ?>">
+            <div class="cw-showcase-stage" data-cw-showcase-slider>
+                <div class="cw-showcase-track">
+                    <?php foreach ($showcase_images as $index => $image) : ?>
+                        <button
+                            type="button"
+                            class="cw-showcase-slide<?php echo $index === 0 ? ' is-active' : ''; ?>"
+                            data-showcase-index="<?php echo esc_attr($index); ?>"
+                            aria-label="<?php echo esc_attr(($is_english ? 'Show image ' : 'نمایش تصویر شماره ') . ($index + 1)); ?>"
+                            aria-pressed="<?php echo $index === 0 ? 'true' : 'false'; ?>">
+                            <img
+                                src="<?php echo esc_url($image['url']); ?>"
+                                alt="<?php echo esc_attr($image['alt']); ?>"
+                                loading="lazy">
+                        </button>
+                    <?php endforeach; ?>
+                </div>
+
+                <?php if (count($showcase_images) > 1) : ?>
+                    <div class="cw-showcase-dots" aria-label="<?php echo esc_attr($is_english ? 'Choose image' : 'انتخاب تصویر'); ?>">
+                        <?php foreach ($showcase_images as $index => $image) : ?>
+                            <button
+                                type="button"
+                                class="cw-showcase-dot<?php echo $index === 0 ? ' is-active' : ''; ?>"
+                                data-showcase-dot="<?php echo esc_attr($index); ?>"
+                                aria-label="<?php echo esc_attr(($is_english ? 'Image ' : 'تصویر ') . ($index + 1)); ?>"
+                                aria-current="<?php echo $index === 0 ? 'true' : 'false'; ?>"></button>
+                        <?php endforeach; ?>
+                    </div>
+                <?php endif; ?>
+            </div>
+        </section>
+    <?php endif; ?>
+
     <?php wp_reset_postdata(); ?>
 
 </main>
