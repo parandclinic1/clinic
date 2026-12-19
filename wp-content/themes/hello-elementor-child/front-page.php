@@ -350,18 +350,6 @@ $services_query = new WP_Query([
                     <span class="cw-showcase-phone-island"></span>
                 </div>
 
-                <?php if (count($showcase_images) > 1) : ?>
-                    <div class="cw-showcase-dots" aria-label="<?php echo esc_attr($is_english ? 'Choose image' : 'انتخاب تصویر'); ?>">
-                        <?php foreach ($showcase_images as $index => $image) : ?>
-                            <button
-                                type="button"
-                                class="cw-showcase-dot<?php echo $index === 0 ? ' is-active' : ''; ?>"
-                                data-showcase-dot="<?php echo esc_attr($index); ?>"
-                                aria-label="<?php echo esc_attr(($is_english ? 'Image ' : 'تصویر ') . ($index + 1)); ?>"
-                                aria-current="<?php echo $index === 0 ? 'true' : 'false'; ?>"></button>
-                        <?php endforeach; ?>
-                    </div>
-                <?php endif; ?>
             </div>
         </section>
     <?php endif; ?>
