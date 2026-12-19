@@ -59,14 +59,39 @@ function clinic_website_sanitize_showcase_images($input)
 
         $slides[] = [
             'image' => $image_id,
+            'region_fa' => sanitize_text_field($item['region_fa'] ?? ''),
             'title_fa' => sanitize_text_field($item['title_fa'] ?? ''),
             'description_fa' => sanitize_textarea_field($item['description_fa'] ?? ''),
+            'region_en' => sanitize_text_field($item['region_en'] ?? ''),
             'title_en' => sanitize_text_field($item['title_en'] ?? ''),
             'description_en' => sanitize_textarea_field($item['description_en'] ?? ''),
         ];
     }
 
     return $slides;
+}
+
+/**
+ * تنظیمات عنوان و معرفی کلی اسلایدر
+ */
+add_action('admin_init', 'clinic_website_register_showcase_heading_settings');
+function clinic_website_register_showcase_heading_settings()
+{
+    register_setting('clinic_website_showcase_group', 'clinic_website_showcase_heading', [
+        'type' => 'array',
+        'sanitize_callback' => function ($input) {
+            $input = is_array($input) ? $input : [];
+            return [
+                'eyebrow_fa' => sanitize_text_field($input['eyebrow_fa'] ?? ''),
+                'title_fa' => sanitize_text_field($input['title_fa'] ?? ''),
+                'description_fa' => sanitize_textarea_field($input['description_fa'] ?? ''),
+                'eyebrow_en' => sanitize_text_field($input['eyebrow_en'] ?? ''),
+                'title_en' => sanitize_text_field($input['title_en'] ?? ''),
+                'description_en' => sanitize_textarea_field($input['description_en'] ?? ''),
+            ];
+        },
+        'default' => [],
+    ]);
 }
 
 /**
@@ -108,6 +133,12 @@ function clinic_website_render_showcase_slide_row($index, $slide)
             <div class="cws-showcase-language-fields">
                 <h3>محتوای فارسی</h3>
                 <label>
+                    موقعیت / برچسب بالای عنوان
+                    <input type="text" class="regular-text" data-field="region_fa"
+                        name="clinic_website_showcase_images[<?php echo esc_attr($index); ?>][region_fa]"
+                        value="<?php echo esc_attr($slide['region_fa'] ?? ''); ?>" placeholder="مثلاً پرند، فاز ۵">
+                </label>
+                <label>
                     عنوان اسلاید
                     <input type="text" class="regular-text" data-field="title_fa"
                         name="clinic_website_showcase_images[<?php echo esc_attr($index); ?>][title_fa]"
@@ -123,6 +154,12 @@ function clinic_website_render_showcase_slide_row($index, $slide)
 
             <div class="cws-showcase-language-fields" dir="ltr">
                 <h3>English content</h3>
+                <label>
+                    Location / eyebrow
+                    <input type="text" class="regular-text" data-field="region_en"
+                        name="clinic_website_showcase_images[<?php echo esc_attr($index); ?>][region_en]"
+                        value="<?php echo esc_attr($slide['region_en'] ?? ''); ?>" placeholder="e.g. Parand, Phase 5">
+                </label>
                 <label>
                     Slide title
                     <input type="text" class="regular-text" data-field="title_en"
@@ -161,6 +198,18 @@ function clinic_website_render_showcase_settings()
             <?php settings_fields('clinic_website_showcase_group'); ?>
             <input type="hidden" name="clinic_website_showcase_images[__empty][image]" value="0">
 
+            <?php $heading = get_option('clinic_website_showcase_heading', []); $heading = is_array($heading) ? $heading : []; ?>
+            <div class="cws-showcase-heading-settings">
+                <h2>عنوان کلی اسلایدر</h2>
+                <div class="cws-showcase-heading-grid">
+                    <label>عبارت کوچک فارسی<input type="text" name="clinic_website_showcase_heading[eyebrow_fa]" value="<?php echo esc_attr($heading['eyebrow_fa'] ?? ''); ?>"></label>
+                    <label>عنوان اصلی فارسی<input type="text" name="clinic_website_showcase_heading[title_fa]" value="<?php echo esc_attr($heading['title_fa'] ?? ''); ?>"></label>
+                    <label>توضیح کلی فارسی<textarea rows="2" name="clinic_website_showcase_heading[description_fa]"><?php echo esc_textarea($heading['description_fa'] ?? ''); ?></textarea></label>
+                    <label dir="ltr">English eyebrow<input type="text" dir="ltr" name="clinic_website_showcase_heading[eyebrow_en]" value="<?php echo esc_attr($heading['eyebrow_en'] ?? ''); ?>"></label>
+                    <label dir="ltr">English heading<input type="text" dir="ltr" name="clinic_website_showcase_heading[title_en]" value="<?php echo esc_attr($heading['title_en'] ?? ''); ?>"></label>
+                    <label dir="ltr">English description<textarea rows="2" dir="ltr" name="clinic_website_showcase_heading[description_en]"><?php echo esc_textarea($heading['description_en'] ?? ''); ?></textarea></label>
+                </div>
+            </div>
             <div class="cws-showcase-image-list">
                 <?php foreach ($slides as $index => $slide) :
                     if (!is_array($slide)) {

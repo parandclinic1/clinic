@@ -124,8 +124,10 @@ jQuery(function ($) {
             container.append(wrapper);
         }
 
+        addField(fa, 'موقعیت / برچسب بالای عنوان', 'region_fa', 'region_fa', 'مثلاً پرند، فاز ۵', false);
         addField(fa, 'عنوان اسلاید', 'title_fa', 'title_fa', 'مثلاً بخش تصویربرداری', false);
         addField(fa, 'توضیحات', 'description_fa', 'description_fa', 'توضیح کوتاه درباره این تصویر', true);
+        addField(en, 'Location / eyebrow', 'region_en', 'region_en', 'e.g. Parand, Phase 5', false);
         addField(en, 'Slide title', 'title_en', 'title_en', 'e.g. Imaging Department', false);
         addField(en, 'Description', 'description_en', 'description_en', 'A short description of this image', true);
         fields.append(fa, en);
