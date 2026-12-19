@@ -4,7 +4,7 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * ثبت صفحه مستقل مدیریت اسلایدر نمایشی تصاویر
+ * ثبت صفحه مستقل مدیریت اسلایدر گالری صفحه اصلی
  */
 add_action('admin_menu', 'clinic_website_register_showcase_menu');
 
@@ -12,8 +12,8 @@ function clinic_website_register_showcase_menu()
 {
     add_submenu_page(
         'clinic-website-settings',
-        'مدیریت اسلایدر تصاویر',
-        'اسلایدر تصاویر',
+        'مدیریت اسلایدر گالری',
+        'اسلایدر گالری',
         'manage_options',
         'clinic-website-showcase',
         'clinic_website_render_showcase_settings'
@@ -21,7 +21,8 @@ function clinic_website_register_showcase_menu()
 }
 
 /**
- * ثبت و اعتبارسنجی تصاویر اسلایدر نمایشی
+ * ثبت و پاک‌سازی اسلایدها؛ ساختار جدید شامل تصویر و متن فارسی/انگلیسی است.
+ * مقادیر قدیمی که فقط شناسه تصویر هستند نیز برای سازگاری پذیرفته می‌شوند.
  */
 add_action('admin_init', 'clinic_website_register_showcase_settings');
 
@@ -44,21 +45,104 @@ function clinic_website_sanitize_showcase_images($input)
         return [];
     }
 
-    $images = [];
+    $slides = [];
 
-    foreach ($input as $attachment_id) {
-        $attachment_id = absint($attachment_id);
-
-        if ($attachment_id && wp_attachment_is_image($attachment_id)) {
-            $images[] = $attachment_id;
+    foreach ($input as $item) {
+        if (!is_array($item)) {
+            $item = ['image' => $item];
         }
+
+        $image_id = absint($item['image'] ?? 0);
+        if (!$image_id || !wp_attachment_is_image($image_id)) {
+            continue;
+        }
+
+        $slides[] = [
+            'image' => $image_id,
+            'title_fa' => sanitize_text_field($item['title_fa'] ?? ''),
+            'description_fa' => sanitize_textarea_field($item['description_fa'] ?? ''),
+            'title_en' => sanitize_text_field($item['title_en'] ?? ''),
+            'description_en' => sanitize_textarea_field($item['description_en'] ?? ''),
+        ];
     }
 
-    return array_values(array_unique($images));
+    return $slides;
 }
 
 /**
- * رابط مدیریت؛ هر اسلاید فقط یک تصویر دارد.
+ * نمایش فرم یک اسلاید در پنل مدیریت
+ */
+function clinic_website_render_showcase_slide_row($index, $slide)
+{
+    $image_id = absint($slide['image'] ?? (is_numeric($slide) ? $slide : 0));
+    $image_url = $image_id ? wp_get_attachment_image_url($image_id, 'large') : '';
+    $field_id = 'clinic_showcase_image_' . $index;
+    ?>
+    <div class="cws-showcase-image-row">
+        <input
+            type="hidden"
+            class="cws-showcase-image-id"
+            id="<?php echo esc_attr($field_id); ?>"
+            name="clinic_website_showcase_images[<?php echo esc_attr($index); ?>][image]"
+            value="<?php echo esc_attr($image_id); ?>">
+
+        <div class="cws-showcase-row-heading">
+            <strong class="cws-showcase-row-number"><?php echo esc_html(sprintf('اسلاید %d', $index + 1)); ?></strong>
+            <div class="cws-showcase-image-actions">
+                <button type="button" class="button button-primary cws-select-image" data-target="<?php echo esc_attr($field_id); ?>">انتخاب تصویر</button>
+                <button type="button" class="button cws-showcase-move-up">انتقال به بالا</button>
+                <button type="button" class="button cws-showcase-move-down">انتقال به پایین</button>
+                <button type="button" class="button cws-showcase-remove-row">حذف اسلاید</button>
+            </div>
+        </div>
+
+        <div id="<?php echo esc_attr($field_id); ?>_preview" class="cws-image-preview">
+            <?php if ($image_url) : ?>
+                <img src="<?php echo esc_url($image_url); ?>" alt="">
+            <?php else : ?>
+                <span>هنوز تصویری انتخاب نشده است</span>
+            <?php endif; ?>
+        </div>
+
+        <div class="cws-showcase-fields">
+            <div class="cws-showcase-language-fields">
+                <h3>محتوای فارسی</h3>
+                <label>
+                    عنوان اسلاید
+                    <input type="text" class="regular-text" data-field="title_fa"
+                        name="clinic_website_showcase_images[<?php echo esc_attr($index); ?>][title_fa]"
+                        value="<?php echo esc_attr($slide['title_fa'] ?? ''); ?>" placeholder="مثلاً بخش تصویربرداری">
+                </label>
+                <label>
+                    توضیحات
+                    <textarea rows="3" class="large-text" data-field="description_fa"
+                        name="clinic_website_showcase_images[<?php echo esc_attr($index); ?>][description_fa]"
+                        placeholder="توضیح کوتاه درباره این تصویر"><?php echo esc_textarea($slide['description_fa'] ?? ''); ?></textarea>
+                </label>
+            </div>
+
+            <div class="cws-showcase-language-fields" dir="ltr">
+                <h3>English content</h3>
+                <label>
+                    Slide title
+                    <input type="text" class="regular-text" data-field="title_en"
+                        name="clinic_website_showcase_images[<?php echo esc_attr($index); ?>][title_en]"
+                        value="<?php echo esc_attr($slide['title_en'] ?? ''); ?>" placeholder="e.g. Imaging Department">
+                </label>
+                <label>
+                    Description
+                    <textarea rows="3" class="large-text" data-field="description_en"
+                        name="clinic_website_showcase_images[<?php echo esc_attr($index); ?>][description_en]"
+                        placeholder="A short description of this image"><?php echo esc_textarea($slide['description_en'] ?? ''); ?></textarea>
+                </label>
+            </div>
+        </div>
+    </div>
+    <?php
+}
+
+/**
+ * صفحه مدیریت اسلایدر
  */
 function clinic_website_render_showcase_settings()
 {
@@ -66,53 +150,31 @@ function clinic_website_render_showcase_settings()
         return;
     }
 
-    $image_ids = get_option('clinic_website_showcase_images', []);
-    $image_ids = is_array($image_ids) ? $image_ids : [];
+    $slides = get_option('clinic_website_showcase_images', []);
+    $slides = is_array($slides) ? $slides : [];
     ?>
     <div class="wrap cws-showcase-admin" dir="rtl">
-        <h1>مدیریت اسلایدر تصاویر صفحه اصلی</h1>
-        <p>تصاویر این اسلایدر بعد از بخش معرفی خدمات در صفحه اصلی نمایش داده می‌شوند. ترتیب تصاویر را با دکمه‌های جابه‌جایی تنظیم کنید.</p>
+        <h1>مدیریت اسلایدر گالری صفحه اصلی</h1>
+        <p class="description">این گالری بعد از بخش خدمات صفحه اصلی نمایش داده می‌شود. برای هر اسلاید تصویر، عنوان و توضیحات فارسی و انگلیسی تعریف کنید. ترتیب اسلایدها با دکمه‌های جابه‌جایی قابل تنظیم است.</p>
 
         <form method="post" action="options.php">
             <?php settings_fields('clinic_website_showcase_group'); ?>
-            <input type="hidden" name="clinic_website_showcase_images[__empty]" value="0">
+            <input type="hidden" name="clinic_website_showcase_images[__empty][image]" value="0">
 
             <div class="cws-showcase-image-list">
-                <?php foreach ($image_ids as $index => $attachment_id) :
-                    $attachment_id = absint($attachment_id);
-                    if (!$attachment_id || !wp_attachment_is_image($attachment_id)) {
-                        continue;
+                <?php foreach ($slides as $index => $slide) :
+                    if (!is_array($slide)) {
+                        $slide = ['image' => absint($slide)];
                     }
-                    $image_url = wp_get_attachment_image_url($attachment_id, 'large');
-                    $field_id = 'clinic_showcase_image_' . $index;
-                ?>
-                    <div class="cws-showcase-image-row">
-                        <input
-                            type="hidden"
-                            class="cws-showcase-image-id"
-                            id="<?php echo esc_attr($field_id); ?>"
-                            name="clinic_website_showcase_images[<?php echo esc_attr($index); ?>]"
-                            value="<?php echo esc_attr($attachment_id); ?>">
-
-                        <div id="<?php echo esc_attr($field_id); ?>_preview" class="cws-image-preview">
-                            <img src="<?php echo esc_url($image_url); ?>" alt="">
-                        </div>
-
-                        <div class="cws-showcase-image-actions">
-                            <button type="button" class="button button-primary cws-select-image" data-target="<?php echo esc_attr($field_id); ?>">انتخاب تصویر</button>
-                            <button type="button" class="button cws-showcase-move-up">انتقال به بالا</button>
-                            <button type="button" class="button cws-showcase-move-down">انتقال به پایین</button>
-                            <button type="button" class="button cws-showcase-remove-row">حذف اسلاید</button>
-                        </div>
-                    </div>
-                <?php endforeach; ?>
+                    clinic_website_render_showcase_slide_row((int) $index, $slide);
+                endforeach; ?>
             </div>
 
-            <p>
-                <button type="button" class="button cws-showcase-add-row">افزودن تصویر</button>
+            <p class="cws-showcase-add-wrap">
+                <button type="button" class="button cws-showcase-add-row">افزودن اسلاید جدید</button>
             </p>
 
-            <?php submit_button('ذخیره اسلایدر تصاویر'); ?>
+            <?php submit_button('ذخیره اسلایدر گالری'); ?>
         </form>
     </div>
     <?php
