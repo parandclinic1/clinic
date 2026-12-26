@@ -1714,3 +1714,22 @@ html[data-theme="dark"] body .cw-homepage .cw-services-footer a:hover{
         display: none !important;
     }
 }
+
+
+/* Homepage hero video background */
+.cw-hero-video-background {
+    overflow: hidden;
+}
+.cw-hero-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 560px;
+    object-fit: cover;
+    object-position: center;
+}
+@media (max-width: 768px) {
+    .cw-hero-video {
+        min-height: 430px;
+    }
+}
