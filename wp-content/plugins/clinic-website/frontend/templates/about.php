@@ -67,7 +67,11 @@ $map_link = $s['map_url']??'';
        <div class="cw-about-phone-group">
         <div class="cw-about-phone-main">
          <?php if($label!==''): ?><span class="cw-about-phone-label"><?php echo esc_html($label); ?></span><?php endif; ?>
-         <a dir="ltr" href="<?php echo esc_attr('tel:'.$tel); ?>"><?php echo esc_html($number); ?></a>
+         <a class="cw-about-phone-number" dir="ltr"
+            href="<?php echo esc_attr('tel:'.$tel); ?>"
+            data-phone-copy="<?php echo esc_attr($tel); ?>"
+            title="<?php echo esc_attr($en ? 'Click to call on mobile or copy on desktop' : 'در موبایل برای تماس و در رایانه برای کپی شماره کلیک کنید'); ?>"><?php echo esc_html($number); ?></a>
+         <span class="cw-about-phone-copy-status" aria-live="polite" data-success="<?php echo esc_attr($en ? 'Copied' : 'شماره کپی شد'); ?>"></span>
         </div>
         <?php if(!empty($p['extensions']) && is_array($p['extensions'])): ?>
          <ul class="cw-about-extension-list">
@@ -107,4 +111,42 @@ $map_link = $s['map_url']??'';
   </section>
  </div>
 </main>
+<script>
+(function () {
+    document.addEventListener('click', function (event) {
+        const link = event.target.closest('.cw-about-phone-number');
+        if (!link) return;
+
+        const isTouchDevice = window.matchMedia('(max-width: 700px), (pointer: coarse)').matches;
+        if (isTouchDevice) return;
+
+        event.preventDefault();
+        const phone = link.getAttribute('data-phone-copy') || link.textContent.trim();
+        const status = link.parentElement.querySelector('.cw-about-phone-copy-status');
+
+        function showCopied() {
+            if (!status) return;
+            status.textContent = status.getAttribute('data-success') || 'Copied';
+            window.setTimeout(function () { status.textContent = ''; }, 1800);
+        }
+
+        function fallbackCopy() {
+            const field = document.createElement('textarea');
+            field.value = phone;
+            field.setAttribute('readonly', '');
+            field.style.position = 'absolute';
+            field.style.left = '-9999px';
+            document.body.appendChild(field);
+            field.select();
+            try { document.execCommand('copy'); showCopied(); } finally { field.remove(); }
+        }
+
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(phone).then(showCopied).catch(fallbackCopy);
+        } else {
+            fallbackCopy();
+        }
+    });
+})();
+</script>
 <?php get_footer(); ?>
