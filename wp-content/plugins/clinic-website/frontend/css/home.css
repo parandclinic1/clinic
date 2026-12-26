@@ -1702,3 +1702,15 @@ html[data-theme="dark"] body .cw-homepage .cw-services-footer a:hover{
     .cw-homepage .cw-service-description{font-size:11px;line-height:1.7}
     .cw-homepage .cw-service-link{font-size:10px;padding:5px 10px}
 }
+
+
+/* Mobile homepage: show a shorter services and doctors preview */
+@media (max-width: 600px) {
+    .cw-homepage .cw-services-grid > .cw-service-card:nth-child(n + 3) {
+        display: none !important;
+    }
+
+    .cw-homepage .cw-home-doctors-grid > .cw-home-doctor-card:nth-child(n + 4) {
+        display: none !important;
+    }
+}
