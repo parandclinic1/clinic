@@ -20,13 +20,6 @@ $button_url = $hero['button_url'] ?? '';
 
 $image_id = absint($settings['hero_image'] ?? 0);
 $image_url = $image_id ? wp_get_attachment_image_url($image_id, 'full') : '';
-$hero_video_id = absint($settings['hero_video'] ?? 0);
-$hero_video_url = $hero_video_id ? wp_get_attachment_url($hero_video_id) : '';
-$hero_video_mime = $hero_video_id ? get_post_mime_type($hero_video_id) : '';
-if (!$hero_video_url || !is_string($hero_video_mime) || strpos($hero_video_mime, 'video/') !== 0) {
-    $hero_video_url = '';
-}
-
 // اطلاعات بخش معرفی
 $about_title = $hero['about_title'] ?? '';
 $about_description = $hero['about_description'] ?? '';
@@ -35,6 +28,12 @@ $about_image_id = absint($settings['about_image'] ?? 0);
 $about_image_url = $about_image_id
     ? wp_get_attachment_image_url($about_image_id, 'large')
     : '';
+$about_video_id = absint($settings['about_video'] ?? 0);
+$about_video_url = $about_video_id ? wp_get_attachment_url($about_video_id) : '';
+$about_video_mime = $about_video_id ? get_post_mime_type($about_video_id) : '';
+if (!$about_video_url || !is_string($about_video_mime) || strpos($about_video_mime, 'video/') !== 0) {
+    $about_video_url = '';
+}
 
 // دریافت خدمات منتشرشده
 $services_query = new WP_Query([
@@ -51,21 +50,7 @@ $services_query = new WP_Query([
     <!-- بنر اصلی -->
     <section class="cw-hero">
 
-        <?php if ($hero_video_url) : ?>
-            <div class="cw-hero-background cw-hero-video-background">
-                <video
-                    class="cw-hero-video"
-                    autoplay
-                    muted
-                    loop
-                    playsinline
-                    preload="metadata"
-                    <?php if ($image_url) : ?>poster="<?php echo esc_url($image_url); ?>"<?php endif; ?>
-                    aria-hidden="true">
-                    <source src="<?php echo esc_url($hero_video_url); ?>" type="<?php echo esc_attr($hero_video_mime); ?>">
-                </video>
-            </div>
-        <?php elseif ($image_url) : ?>
+        <?php if ($image_url) : ?>
             <div class="cw-hero-background">
                 <img
                     src="<?php echo esc_url($image_url); ?>"
@@ -95,17 +80,28 @@ $services_query = new WP_Query([
     </section>
 
     <!-- معرفی درمانگاه -->
-    <?php if ($about_title || $about_description || $about_image_url) : ?>
+    <?php if ($about_title || $about_description || $about_image_url || $about_video_url) : ?>
 
         <section class="cw-about">
 
             <div class="cw-about-container">
 
-                <?php if ($about_image_url) : ?>
+                <?php if ($about_video_url || $about_image_url) : ?>
                     <div class="cw-about-image">
-                        <img
-                            src="<?php echo esc_url($about_image_url); ?>"
-                            alt="<?php echo esc_attr($about_title); ?>">
+                        <?php if ($about_video_url) : ?>
+                            <video
+                                class="cw-about-video"
+                                controls
+                                playsinline
+                                preload="metadata"
+                                <?php if ($about_image_url) : ?>poster="<?php echo esc_url($about_image_url); ?>"<?php endif; ?>>
+                                <source src="<?php echo esc_url($about_video_url); ?>" type="<?php echo esc_attr($about_video_mime); ?>">
+                            </video>
+                        <?php else : ?>
+                            <img
+                                src="<?php echo esc_url($about_image_url); ?>"
+                                alt="<?php echo esc_attr($about_title); ?>">
+                        <?php endif; ?>
                     </div>
                 <?php endif; ?>
 
