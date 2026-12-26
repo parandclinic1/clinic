@@ -306,87 +306,87 @@ $services_query = new WP_Query([
     <?php endif; ?>
 
     <?php
-    // دریافت اسلایدهای گالری؛ سازگاری با داده‌های قدیمیِ تصویرمحور
-    $showcase_saved = get_option('clinic_website_showcase_images', []);
-    $showcase_slides = [];
-    $showcase_heading_saved = get_option('clinic_website_showcase_heading', []);
-    $showcase_heading_saved = is_array($showcase_heading_saved) ? $showcase_heading_saved : [];
-    $showcase_heading = [
-        'eyebrow' => $showcase_heading_saved[$is_english ? 'eyebrow_en' : 'eyebrow_fa'] ?? '',
-        'title' => $showcase_heading_saved[$is_english ? 'title_en' : 'title_fa'] ?? '',
-        'description' => $showcase_heading_saved[$is_english ? 'description_en' : 'description_fa'] ?? '',
-    ];
-
-    if (is_array($showcase_saved)) {
-        foreach ($showcase_saved as $saved_slide) {
-            if (!is_array($saved_slide)) {
-                $saved_slide = ['image' => absint($saved_slide)];
-            }
-
-            $attachment_id = absint($saved_slide['image'] ?? 0);
-            if (!$attachment_id || !wp_attachment_is_image($attachment_id)) {
-                continue;
-            }
-
-            $image_url = wp_get_attachment_image_url($attachment_id, 'full');
-            if (!$image_url) {
-                continue;
-            }
-
-            $showcase_slides[] = [
-                'url' => $image_url,
-                'alt' => get_post_meta($attachment_id, '_wp_attachment_image_alt', true),
-                'region' => $saved_slide[$is_english ? 'region_en' : 'region_fa'] ?? '',
-                'title' => $saved_slide[$is_english ? 'title_en' : 'title_fa'] ?? '',
-                'description' => $saved_slide[$is_english ? 'description_en' : 'description_fa'] ?? '',
-            ];
-        }
-    }
+    // پزشکان فعال برای بخش معرفی در صفحه اصلی
+    $home_doctors_query = new WP_Query([
+        'post_type' => 'clinic_doctor',
+        'post_status' => 'publish',
+        'posts_per_page' => 6,
+        'orderby' => ['menu_order' => 'ASC', 'date' => 'DESC'],
+        'meta_query' => [
+            'relation' => 'OR',
+            ['key' => '_clinic_doctor_status', 'value' => 'active', 'compare' => '='],
+            ['key' => '_clinic_doctor_status', 'compare' => 'NOT EXISTS'],
+            ['key' => '_clinic_doctor_status', 'value' => '', 'compare' => '='],
+        ],
+    ]);
     ?>
 
-    <!-- گالری تمام‌عرض با اسلاید مرکزی و حرکت پیوسته -->
-    <?php if (!empty($showcase_slides)) : ?>
-        <section class="cw-showcase" aria-label="<?php echo esc_attr($is_english ? 'Clinic gallery' : 'گالری تصاویر درمانگاه'); ?>">
-            <div class="cw-showcase-container">
-                <?php if ($showcase_heading['eyebrow'] || $showcase_heading['title'] || $showcase_heading['description']) : ?>
-                    <header class="cw-showcase-heading" dir="<?php echo $is_english ? 'ltr' : 'rtl'; ?>">
-                        <?php if ($showcase_heading['eyebrow']) : ?><span class="cw-showcase-eyebrow"><?php echo esc_html($showcase_heading['eyebrow']); ?></span><?php endif; ?>
-                        <?php if ($showcase_heading['title']) : ?><h2><?php echo esc_html($showcase_heading['title']); ?></h2><?php endif; ?>
-                        <?php if ($showcase_heading['description']) : ?><p><?php echo esc_html($showcase_heading['description']); ?></p><?php endif; ?>
-                    </header>
-                <?php endif; ?>
-            <div class="cw-showcase-stage" data-cw-showcase-slider tabindex="0">
-                <div class="cw-showcase-track">
-                    <?php foreach ($showcase_slides as $index => $slide) : ?>
-                        <button
-                            type="button"
-                            class="cw-showcase-slide"
-                            data-showcase-index="<?php echo esc_attr($index); ?>"
-                            aria-label="<?php echo esc_attr(($slide['title'] ?: ($is_english ? 'Slide ' : 'اسلاید ')) . ' ' . ($index + 1)); ?>">
-                            <span class="cw-showcase-caption" dir="<?php echo $is_english ? 'ltr' : 'rtl'; ?>">
-                                <?php if ($slide['region']) : ?><span class="cw-showcase-caption-region"><?php echo esc_html($slide['region']); ?></span><?php endif; ?>
-                                <?php if ($slide['title']) : ?><span class="cw-showcase-caption-title"><?php echo esc_html($slide['title']); ?></span><?php endif; ?>
-                                <?php if ($slide['description']) : ?><span class="cw-showcase-caption-description"><?php echo esc_html($slide['description']); ?></span><?php endif; ?>
-                            </span>
-                            <img
-                                src="<?php echo esc_url($slide['url']); ?>"
-                                alt="<?php echo esc_attr($slide['alt'] ?: $slide['title']); ?>"
-                                loading="<?php echo $index < 2 ? 'eager' : 'lazy'; ?>">
-                        </button>
-                    <?php endforeach; ?>
+    <!-- معرفی پزشکان درمانگاه -->
+    <?php if ($home_doctors_query->have_posts()) : ?>
+        <section class="cw-home-doctors" aria-labelledby="cw-home-doctors-title">
+            <div class="cw-home-doctors-inner">
+                <header class="cw-home-doctors-heading">
+                    <span class="cw-home-doctors-eyebrow">
+                        <?php echo esc_html($is_english ? 'OUR MEDICAL TEAM' : 'پزشکان درمانگاه ۲۰ رمضان'); ?>
+                    </span>
+                    <h2 id="cw-home-doctors-title">
+                        <?php echo esc_html($is_english ? 'Meet Our Doctors' : 'پزشکان متخصص و مجرب'); ?>
+                    </h2>
+                    <p>
+                        <?php echo esc_html($is_english
+                            ? 'Experienced physicians and specialists, committed to your health.'
+                            : 'با پزشکان متخصص و باتجربه درمانگاه آشنا شوید.'); ?>
+                    </p>
+                </header>
+
+                <div class="cw-home-doctors-grid">
+                    <?php while ($home_doctors_query->have_posts()) : $home_doctors_query->the_post(); ?>
+                        <?php
+                        $home_doctor_id = get_the_ID();
+                        $home_doctor_name = clinic_website_get_doctor_name($home_doctor_id, $lang);
+                        $home_doctor_terms = get_the_terms($home_doctor_id, 'doctor_specialty');
+                        $home_doctor_specialties = [];
+
+                        if ($home_doctor_terms && !is_wp_error($home_doctor_terms)) {
+                            foreach ($home_doctor_terms as $home_doctor_term) {
+                                $home_doctor_specialties[] = clinic_website_get_specialty_name($home_doctor_term, $lang);
+                            }
+                        }
+
+                        $home_doctor_profile = clinic_website_get_post_url($home_doctor_id, $lang);
+                        ?>
+                        <article class="cw-home-doctor-card">
+                            <a class="cw-home-doctor-photo" href="<?php echo esc_url($home_doctor_profile); ?>"
+                               aria-label="<?php echo esc_attr($home_doctor_name); ?>">
+                                <?php if (has_post_thumbnail($home_doctor_id)) : ?>
+                                    <?php echo get_the_post_thumbnail($home_doctor_id, 'thumbnail', [
+                                        'alt' => $home_doctor_name,
+                                        'loading' => 'lazy',
+                                    ]); ?>
+                                <?php else : ?>
+                                    <span class="cw-home-doctor-placeholder" aria-hidden="true">✚</span>
+                                <?php endif; ?>
+                            </a>
+                            <div class="cw-home-doctor-info">
+                                <h3><a href="<?php echo esc_url($home_doctor_profile); ?>"><?php echo esc_html($home_doctor_name); ?></a></h3>
+                                <p><?php echo esc_html(!empty($home_doctor_specialties)
+                                    ? implode('، ', $home_doctor_specialties)
+                                    : ($is_english ? 'Medical specialist' : 'پزشک')); ?></p>
+                                <a class="cw-home-doctor-link" href="<?php echo esc_url($home_doctor_profile); ?>">
+                                    <?php echo esc_html($is_english ? 'View profile' : 'مشاهده پروفایل'); ?>
+                                    <span aria-hidden="true">←</span>
+                                </a>
+                            </div>
+                        </article>
+                    <?php endwhile; ?>
                 </div>
 
-                <div class="cw-showcase-controls" aria-label="<?php echo esc_attr($is_english ? 'Slider navigation' : 'پیمایش اسلایدر'); ?>">
-                    <button type="button" class="cw-showcase-arrow cw-showcase-prev" data-showcase-prev aria-label="<?php echo esc_attr($is_english ? 'Previous slide' : 'اسلاید قبلی'); ?>">&#8592;</button>
-                    <button type="button" class="cw-showcase-arrow cw-showcase-next" data-showcase-next aria-label="<?php echo esc_attr($is_english ? 'Next slide' : 'اسلاید بعدی'); ?>">&#8594;</button>
+                <div class="cw-home-doctors-footer">
+                    <a href="<?php echo esc_url(clinic_website_get_post_type_archive_url('clinic_doctor', $lang)); ?>">
+                        <?php echo esc_html($is_english ? 'View all doctors' : 'مشاهده همه پزشکان'); ?>
+                        <span aria-hidden="true">←</span>
+                    </a>
                 </div>
-
-                <div class="cw-showcase-pagination" aria-live="polite">
-                    <span class="cw-showcase-pagination-current">01</span>
-                    <span class="cw-showcase-pagination-separator">/</span>
-                    <span class="cw-showcase-pagination-total"><?php echo esc_html(str_pad((string) count($showcase_slides), 2, '0', STR_PAD_LEFT)); ?></span>
-                </div>
-            </div>
             </div>
         </section>
     <?php endif; ?>
