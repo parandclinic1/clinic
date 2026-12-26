@@ -129,6 +129,34 @@ function clinic_website_render_home_settings($section = 'hero')
 
                 <p>تصویر پس‌زمینه بنر صفحه اصلی را انتخاب کنید.</p>
 
+                <input
+                    type="hidden"
+                    id="clinic_home_hero_image"
+                    name="clinic_website_home_settings[hero_image]"
+                    value="<?php echo esc_attr($settings['hero_image']); ?>">
+
+                <div id="clinic_home_hero_image_preview" class="cws-image-preview">
+                    <?php if ($image_url) : ?>
+                        <img src="<?php echo esc_url($image_url); ?>" alt="">
+                    <?php else : ?>
+                        <span>هنوز تصویری برای بنر اصلی انتخاب نشده است</span>
+                    <?php endif; ?>
+                </div>
+
+                <button
+                    type="button"
+                    class="button button-primary cws-select-image"
+                    data-target="clinic_home_hero_image">
+                    انتخاب تصویر بنر اصلی
+                </button>
+
+                <button
+                    type="button"
+                    class="button cws-remove-image"
+                    data-target="clinic_home_hero_image">
+                    حذف تصویر بنر اصلی
+                </button>
+
                 <hr>
 
                 <h2>محتوای فارسی بنر</h2>
