@@ -34,7 +34,7 @@ $about_image_url = $about_image_id
 $services_query = new WP_Query([
     'post_type'      => 'clinic_service',
     'post_status'    => 'publish',
-    'posts_per_page' => 3,
+    'posts_per_page' => 4,
     'orderby'        => 'date',
     'order'          => 'DESC',
 ]);
