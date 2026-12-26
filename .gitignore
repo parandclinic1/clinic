@@ -1,5 +1,4 @@
 /sitemap.xml
 
-# WPForms cache
-/wp-content/uploads/wpforms/cache/templates.json
-/wp-content/uploads/wpforms/cache/splash.json
+# WPForms cache (ignore the entire generated cache directory)
+/wp-content/uploads/wpforms/cache/
