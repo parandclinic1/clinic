@@ -15,6 +15,7 @@ function clinic_website_render_home_settings($section = 'hero')
 
     $defaults = [
         'hero_image' => 0,
+        'hero_video' => 0,
         'about_image' => 0,
         'slides' => [
             [
@@ -96,6 +97,9 @@ function clinic_website_render_home_settings($section = 'hero')
         ? wp_get_attachment_image_url($settings['hero_image'], 'large')
         : '';
 
+    $hero_video_id = absint($settings['hero_video'] ?? 0);
+    $hero_video_url = $hero_video_id ? wp_get_attachment_url($hero_video_id) : '';
+
     $about_image_url = !empty($settings['about_image'])
         ? wp_get_attachment_image_url($settings['about_image'], 'large')
         : '';
@@ -122,36 +126,36 @@ function clinic_website_render_home_settings($section = 'hero')
             <?php if ($section === 'hero') : ?>
             <div class="cws-settings-panel">
 
-                <h2>تصویر بنر اصلی</h2>
+                <h2>ویدئوی بنر اصلی</h2>
+
+                <p>یک ویدئوی کوتاه برای پس‌زمینه بنر صفحه اصلی انتخاب کنید. فرمت MP4 با کُدک H.264 پیشنهاد می‌شود.</p>
 
                 <input
                     type="hidden"
-                    id="clinic_home_hero_image"
-                    name="clinic_website_home_settings[hero_image]"
-                    value="<?php echo esc_attr($settings['hero_image']); ?>">
+                    id="clinic_home_hero_video"
+                    name="clinic_website_home_settings[hero_video]"
+                    value="<?php echo esc_attr($hero_video_id); ?>">
 
-                <div id="clinic_home_hero_image_preview" class="cws-image-preview">
-
-                    <?php if ($image_url) : ?>
-                        <img src="<?php echo esc_url($image_url); ?>" alt="">
+                <div id="clinic_home_hero_video_preview" class="cws-image-preview">
+                    <?php if ($hero_video_url) : ?>
+                        <video src="<?php echo esc_url($hero_video_url); ?>" controls muted playsinline style="max-width:100%;height:auto;"></video>
                     <?php else : ?>
-                        <span>هنوز تصویری انتخاب نشده است</span>
+                        <span>هنوز ویدئویی انتخاب نشده است</span>
                     <?php endif; ?>
-
                 </div>
 
                 <button
                     type="button"
-                    class="button button-primary cws-select-image"
-                    data-target="clinic_home_hero_image">
-                    انتخاب تصویر بنر
+                    class="button button-primary cws-select-video"
+                    data-target="clinic_home_hero_video">
+                    انتخاب ویدئوی بنر
                 </button>
 
                 <button
                     type="button"
-                    class="button cws-remove-image"
-                    data-target="clinic_home_hero_image">
-                    حذف تصویر
+                    class="button cws-remove-video"
+                    data-target="clinic_home_hero_video">
+                    حذف ویدئو
                 </button>
 
                 <hr>
@@ -582,6 +586,16 @@ function clinic_website_sanitize_home_settings($input)
     $output['hero_image'] = (
         $image_id && wp_attachment_is_image($image_id)
     ) ? $image_id : 0;
+
+    // ویدئوی بنر اصلی
+    $hero_video_id = absint($input['hero_video'] ?? 0);
+    $hero_video_mime = $hero_video_id ? get_post_mime_type($hero_video_id) : '';
+    $output['hero_video'] = (
+        $hero_video_id &&
+        get_post_type($hero_video_id) === 'attachment' &&
+        is_string($hero_video_mime) &&
+        strpos($hero_video_mime, 'video/') === 0
+    ) ? $hero_video_id : 0;
 
     // تصویر معرفی
     $about_image_id = absint($input['about_image'] ?? 0);
