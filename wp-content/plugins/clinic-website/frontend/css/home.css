@@ -1251,3 +1251,154 @@ html[data-theme="dark"] body .cw-homepage .cw-home-doctors-footer>a:hover{
     background:var(--cw-gold,#d8bc82) !important;
     border-color:var(--cw-gold,#d8bc82) !important;
 }
+
+
+/* =====================================
+   Featured doctors — layered 3D platform
+===================================== */
+.cw-home-doctors-grid{
+    position:relative;
+    isolation:isolate;
+    perspective:1400px;
+    padding:34px 28px;
+    transform-style:preserve-3d;
+}
+.cw-home-doctors-grid:before{
+    content:"";
+    position:absolute;
+    z-index:-2;
+    inset:12px 0 4px;
+    border:1px solid rgba(183,204,224,.78);
+    border-radius:42px;
+    background:
+      radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.96),rgba(239,245,251,.88) 65%),
+      linear-gradient(145deg,#f9fbfd,#eaf1f8);
+    box-shadow:
+      0 3px 0 rgba(255,255,255,.95) inset,
+      0 12px 0 -5px rgba(205,219,233,.72),
+      0 24px 38px -20px rgba(26,69,105,.24),
+      0 42px 65px -36px rgba(26,69,105,.22);
+    transform:rotateX(2deg) translateY(5px);
+    transform-origin:center bottom;
+}
+.cw-home-doctors-grid:after{
+    content:"✚";
+    position:absolute;
+    z-index:-1;
+    top:-14px;
+    inset-inline-end:34px;
+    display:grid;
+    place-items:center;
+    width:58px;height:58px;
+    border:1px solid rgba(197,164,109,.34);
+    border-radius:18px;
+    color:rgba(197,164,109,.7);
+    background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(235,242,249,.8));
+    box-shadow:0 12px 24px rgba(29,70,105,.12),inset 0 2px 3px #fff;
+    font-size:30px;
+    transform:rotate(15deg) translateZ(22px);
+}
+.cw-home-doctor-card{
+    position:relative;
+    z-index:1;
+    transform:translateZ(18px);
+    border-color:rgba(214,226,238,.95);
+    background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(247,250,253,.94));
+    box-shadow:
+      0 2px 3px rgba(255,255,255,.95) inset,
+      0 -2px 4px rgba(32,73,109,.035) inset,
+      0 8px 14px rgba(28,66,99,.055),
+      0 18px 26px -18px rgba(28,66,99,.24);
+    transform-style:preserve-3d;
+    transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease,border-color .3s ease;
+}
+.cw-home-doctor-card:hover{
+    transform:translate3d(0,-7px,28px) rotateX(2deg) rotateY(-1deg);
+    box-shadow:
+      0 2px 3px rgba(255,255,255,.95) inset,
+      0 14px 22px rgba(28,66,99,.10),
+      0 28px 42px -20px rgba(28,66,99,.32);
+}
+.cw-home-doctor-photo{
+    position:relative;
+    z-index:2;
+    transform:translateZ(24px);
+    border:4px solid rgba(255,255,255,.98);
+    box-shadow:
+      0 0 0 2px rgba(197,164,109,.34),
+      0 7px 16px rgba(21,62,96,.16),
+      0 0 0 7px rgba(226,237,247,.5);
+    transition:transform .35s ease,box-shadow .35s ease;
+}
+.cw-home-doctor-card:hover .cw-home-doctor-photo{
+    transform:translateZ(38px) scale(1.035);
+    box-shadow:
+      0 0 0 2px rgba(197,164,109,.62),
+      0 12px 22px rgba(21,62,96,.2),
+      0 0 0 8px rgba(226,237,247,.64);
+}
+.cw-home-doctor-info{transform:translateZ(14px)}
+.cw-home-doctor-link{
+    box-shadow:0 4px 10px rgba(22,74,104,.08);
+}
+html[data-theme="dark"] body .cw-homepage .cw-home-doctors-grid:before{
+    border-color:rgba(91,126,151,.42);
+    background:
+      radial-gradient(ellipse at 50% 0%,rgba(42,69,88,.92),rgba(23,43,58,.94) 68%),
+      linear-gradient(145deg,#20394b,#142b3b);
+    box-shadow:
+      0 3px 0 rgba(93,129,153,.16) inset,
+      0 12px 0 -5px rgba(10,27,39,.72),
+      0 24px 40px -20px rgba(0,0,0,.52),
+      0 42px 65px -36px rgba(0,0,0,.5);
+}
+html[data-theme="dark"] body .cw-homepage .cw-home-doctors-grid:after{
+    border-color:rgba(216,188,130,.32);
+    color:rgba(216,188,130,.72);
+    background:linear-gradient(145deg,#294354,#1a3040);
+    box-shadow:0 12px 24px rgba(0,0,0,.28),inset 0 2px 3px rgba(255,255,255,.06);
+}
+html[data-theme="dark"] body .cw-homepage .cw-home-doctor-card{
+    background:linear-gradient(145deg,#213b4d,#192f3f) !important;
+    border-color:rgba(88,122,146,.55) !important;
+    box-shadow:
+      0 2px 3px rgba(255,255,255,.035) inset,
+      0 9px 18px rgba(0,0,0,.22),
+      0 18px 28px -18px rgba(0,0,0,.45) !important;
+}
+html[data-theme="dark"] body .cw-homepage .cw-home-doctor-card:hover{
+    background:linear-gradient(145deg,#29495c,#1c3547) !important;
+    border-color:rgba(216,188,130,.65) !important;
+    box-shadow:
+      0 2px 3px rgba(255,255,255,.045) inset,
+      0 16px 26px rgba(0,0,0,.28),
+      0 28px 42px -20px rgba(0,0,0,.58) !important;
+}
+html[data-theme="dark"] body .cw-homepage .cw-home-doctor-photo{
+    border-color:#294354 !important;
+    box-shadow:
+      0 0 0 2px rgba(216,188,130,.34),
+      0 8px 18px rgba(0,0,0,.38),
+      0 0 0 7px rgba(91,126,151,.16) !important;
+}
+html[data-theme="dark"] body .cw-homepage .cw-home-doctor-card:hover .cw-home-doctor-photo{
+    box-shadow:
+      0 0 0 2px rgba(216,188,130,.68),
+      0 12px 22px rgba(0,0,0,.48),
+      0 0 0 8px rgba(91,126,151,.2) !important;
+}
+@media(max-width:1050px){
+    .cw-home-doctors-grid{padding:28px 20px}
+}
+@media(max-width:620px){
+    .cw-home-doctors-grid{padding:24px 12px}
+    .cw-home-doctors-grid:before{inset:8px 0 0;border-radius:28px}
+    .cw-home-doctors-grid:after{width:42px;height:42px;top:-9px;font-size:23px}
+    .cw-home-doctor-card,.cw-home-doctor-card:hover{transform:translateZ(10px)}
+    .cw-home-doctor-photo,.cw-home-doctor-card:hover .cw-home-doctor-photo{transform:translateZ(12px)}
+    .cw-home-doctor-info{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+    .cw-home-doctor-card,.cw-home-doctor-photo{transition:none!important}
+    .cw-home-doctor-card:hover,.cw-home-doctor-card:hover .cw-home-doctor-photo{transform:none!important}
+}
