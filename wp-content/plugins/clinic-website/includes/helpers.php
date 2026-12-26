@@ -43,6 +43,29 @@ function clinic_website_is_core_active() {
 function clinic_website_get_social_links() {
     $settings = clinic_website_get_settings();
 
+    // اگر فهرست جدید ثبت شده باشد، همان فهرست (حتی در حالت خالی) ملاک است.
+    if (array_key_exists('footer_socials', $settings) && is_array($settings['footer_socials'])) {
+        $socials = [];
+        foreach ($settings['footer_socials'] as $index => $item) {
+            if (!is_array($item)) {
+                continue;
+            }
+            $label = sanitize_text_field($item['label'] ?? '');
+            $url = esc_url($item['url'] ?? '');
+            $logo_id = absint($item['logo_id'] ?? 0);
+            if ($label === '' && $url === '') {
+                continue;
+            }
+            $socials[(string) $index] = [
+                'label' => $label,
+                'url' => $url,
+                'logo_id' => $logo_id,
+            ];
+        }
+        return $socials;
+    }
+
+    // سازگاری با تنظیمات قدیمی ایتا، روبیکا و بله
     return [
         'eitaa' => [
             'label' => 'ایتا',
