@@ -60,6 +60,7 @@ $services_query = new WP_Query([
                     loop
                     playsinline
                     preload="metadata"
+                    <?php if ($image_url) : ?>poster="<?php echo esc_url($image_url); ?>"<?php endif; ?>
                     aria-hidden="true">
                     <source src="<?php echo esc_url($hero_video_url); ?>" type="<?php echo esc_attr($hero_video_mime); ?>">
                 </video>
