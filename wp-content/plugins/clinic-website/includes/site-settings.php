@@ -127,6 +127,36 @@ function clinic_website_sanitize_settings($input)
         );
     }
 
+    // شبکه‌های اجتماعی قابل افزودن و حذف
+    $social_rows = array_key_exists('footer_socials', $submitted_input)
+        ? $submitted_input['footer_socials']
+        : (isset($submitted_input['footer_socials_present'])
+            ? []
+            : ($existing['footer_socials'] ?? null));
+
+    if (is_array($social_rows)) {
+        $clean_social_rows = [];
+        foreach ($social_rows as $row) {
+            if (!is_array($row)) {
+                continue;
+            }
+            $label = sanitize_text_field($row['label'] ?? '');
+            $url = esc_url_raw(trim($row['url'] ?? ''));
+            $logo_id = absint($row['logo_id'] ?? 0);
+            if ($logo_id && !wp_attachment_is_image($logo_id)) {
+                $logo_id = 0;
+            }
+            if ($label !== '' || $url !== '' || $logo_id) {
+                $clean_social_rows[] = [
+                    'label' => $label,
+                    'url' => $url,
+                    'logo_id' => $logo_id,
+                ];
+            }
+        }
+        $output['footer_socials'] = array_values($clean_social_rows);
+    }
+
     // لینک‌های سریع مستقل فارسی و انگلیسی (عنوان و آدرس)
     foreach (['footer_links_fa', 'footer_links_en'] as $field) {
         $language_marker = $field === 'footer_links_fa' ? 'footer_links_fa_present' : 'footer_links_en_present';
@@ -340,87 +370,59 @@ function clinic_website_render_general_settings($section = 'logos')
 
                 <?php if ($section === 'social') : ?>
                 <h2>شبکه‌های اجتماعی درمانگاه</h2>
-
-                <p>برای هر شبکه، لوگو و لینک اختصاصی را انتخاب کنید.</p>
-
-                <div class="cws-social-settings-grid">
-
+                <p>می‌توانید هر تعداد شبکه اجتماعی اضافه یا حذف کنید. برای هر مورد، نام، لینک و در صورت نیاز لوگو را ثبت کنید.</p>
+                <?php
+                $saved_settings = get_option('clinic_website_settings', []);
+                if (array_key_exists('footer_socials', $saved_settings) && is_array($settings['footer_socials'] ?? null)) {
+                    $social_rows = $settings['footer_socials'];
+                } else {
+                    $social_rows = [
+                        ['label' => 'ایتا', 'url' => $settings['footer_eitaa'], 'logo_id' => $settings['footer_eitaa_logo']],
+                        ['label' => 'روبیکا', 'url' => $settings['footer_rubika'], 'logo_id' => $settings['footer_rubika_logo']],
+                        ['label' => 'بله', 'url' => $settings['footer_bale'], 'logo_id' => $settings['footer_bale_logo']],
+                    ];
+                }
+                ?>
+                <input type="hidden" name="clinic_website_settings[footer_socials_present]" value="1">
+                <div id="cws-social-settings-list" class="cws-social-settings-grid">
+                    <?php foreach ($social_rows as $i => $social) :
+                        $logo_id = absint($social['logo_id'] ?? 0);
+                        $logo_url = $logo_id ? wp_get_attachment_image_url($logo_id, 'thumbnail') : '';
+                        $image_target = 'clinic_social_logo_' . sanitize_html_class((string) $i);
+                    ?>
                     <div class="cws-social-setting-card">
-
-                        <h3>ایتا</h3>
-
-                        <?php
-                        clinic_website_render_image_field(
-                            'footer_eitaa_logo',
-                            'لوگوی ایتا',
-                            $settings['footer_eitaa_logo']
-                        );
-                        ?>
-
-                        <label>لینک صفحه ایتا</label>
-
-                        <input
-                            type="url"
-                            class="regular-text"
-                            dir="ltr"
-                            name="clinic_website_settings[footer_eitaa]"
-                            value="<?php echo esc_attr($settings['footer_eitaa']); ?>"
-                            placeholder="https://eitaa.com/...">
-
+                        <label>نام شبکه اجتماعی
+                            <input type="text" class="regular-text"
+                                name="clinic_website_settings[footer_socials][<?php echo esc_attr($i); ?>][label]"
+                                value="<?php echo esc_attr($social['label'] ?? ''); ?>"
+                                placeholder="مثلاً ایتا">
+                        </label>
+                        <label>لینک صفحه
+                            <input type="url" class="regular-text" dir="ltr"
+                                name="clinic_website_settings[footer_socials][<?php echo esc_attr($i); ?>][url]"
+                                value="<?php echo esc_attr($social['url'] ?? ''); ?>"
+                                placeholder="https://...">
+                        </label>
+                        <input type="hidden" id="<?php echo esc_attr($image_target); ?>"
+                            name="clinic_website_settings[footer_socials][<?php echo esc_attr($i); ?>][logo_id]"
+                            value="<?php echo esc_attr($logo_id); ?>">
+                        <div id="<?php echo esc_attr($image_target); ?>_preview" class="cws-image-preview">
+                            <?php if ($logo_url) : ?>
+                                <img src="<?php echo esc_url($logo_url); ?>" alt="">
+                            <?php else : ?>
+                                <span>بدون لوگو</span>
+                            <?php endif; ?>
+                        </div>
+                        <button type="button" class="button button-primary cws-select-image"
+                            data-target="<?php echo esc_attr($image_target); ?>">انتخاب لوگو</button>
+                        <button type="button" class="button cws-remove-image"
+                            data-target="<?php echo esc_attr($image_target); ?>">حذف لوگو</button>
+                        <button type="button" class="button cws-remove-social">حذف شبکه</button>
                     </div>
-
-                    <div class="cws-social-setting-card">
-
-                        <h3>روبیکا</h3>
-
-                        <?php
-                        clinic_website_render_image_field(
-                            'footer_rubika_logo',
-                            'لوگوی روبیکا',
-                            $settings['footer_rubika_logo']
-                        );
-                        ?>
-
-                        <label>لینک صفحه روبیکا</label>
-
-                        <input
-                            type="url"
-                            class="regular-text"
-                            dir="ltr"
-                            name="clinic_website_settings[footer_rubika]"
-                            value="<?php echo esc_attr($settings['footer_rubika']); ?>"
-                            placeholder="https://rubika.ir/...">
-
-                    </div>
-
-                    <div class="cws-social-setting-card">
-
-                        <h3>بله</h3>
-
-                        <?php
-                        clinic_website_render_image_field(
-                            'footer_bale_logo',
-                            'لوگوی بله',
-                            $settings['footer_bale_logo']
-                        );
-                        ?>
-
-                        <label>لینک صفحه بله</label>
-
-                        <input
-                            type="url"
-                            class="regular-text"
-                            dir="ltr"
-                            name="clinic_website_settings[footer_bale]"
-                            value="<?php echo esc_attr($settings['footer_bale']); ?>"
-                            placeholder="https://ble.ir/...">
-
-                    </div>
-
+                    <?php endforeach; ?>
                 </div>
-
+                <button type="button" class="button button-primary cws-add-social">افزودن شبکه اجتماعی</button>
                 <hr>
-
                 <?php endif; ?>
 
                 <?php if ($section === 'footer') : ?>
