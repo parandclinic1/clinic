@@ -20,6 +20,12 @@ $button_url = $hero['button_url'] ?? '';
 
 $image_id = absint($settings['hero_image'] ?? 0);
 $image_url = $image_id ? wp_get_attachment_image_url($image_id, 'full') : '';
+$hero_video_id = absint($settings['hero_video'] ?? 0);
+$hero_video_url = $hero_video_id ? wp_get_attachment_url($hero_video_id) : '';
+$hero_video_mime = $hero_video_id ? get_post_mime_type($hero_video_id) : '';
+if (!$hero_video_url || !is_string($hero_video_mime) || strpos($hero_video_mime, 'video/') !== 0) {
+    $hero_video_url = '';
+}
 
 // اطلاعات بخش معرفی
 $about_title = $hero['about_title'] ?? '';
@@ -45,7 +51,20 @@ $services_query = new WP_Query([
     <!-- بنر اصلی -->
     <section class="cw-hero">
 
-        <?php if ($image_url) : ?>
+        <?php if ($hero_video_url) : ?>
+            <div class="cw-hero-background cw-hero-video-background">
+                <video
+                    class="cw-hero-video"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="metadata"
+                    aria-hidden="true">
+                    <source src="<?php echo esc_url($hero_video_url); ?>" type="<?php echo esc_attr($hero_video_mime); ?>">
+                </video>
+            </div>
+        <?php elseif ($image_url) : ?>
             <div class="cw-hero-background">
                 <img
                     src="<?php echo esc_url($image_url); ?>"
