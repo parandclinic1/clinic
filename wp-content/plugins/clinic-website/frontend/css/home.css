@@ -1675,3 +1675,30 @@ html[data-theme="dark"] body .cw-homepage .cw-services-footer a:hover{
     .cw-homepage .cw-service-card,.cw-homepage .cw-service-image img,.cw-homepage .cw-service-link{transition:none!important}
     .cw-homepage .cw-service-card:hover,.cw-homepage .cw-service-card:hover .cw-service-image img{transform:none!important}
 }
+
+
+/* Homepage services: four compact cards per row */
+.cw-homepage .cw-services-grid{
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:16px;
+    padding:24px 18px 30px;
+}
+.cw-homepage .cw-service-card{border-radius:18px}
+.cw-homepage .cw-service-image img{aspect-ratio:16/9}
+.cw-homepage .cw-service-content{
+    min-height:175px;
+    padding:17px 18px 19px;
+}
+.cw-homepage .cw-service-content h3{font-size:16px;line-height:1.65}
+.cw-homepage .cw-service-description{font-size:12px;line-height:1.8;margin-bottom:13px}
+.cw-homepage .cw-service-link{min-height:35px;padding:6px 13px;font-size:11px}
+@media(max-width:1050px){
+    .cw-homepage .cw-services-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+}
+@media(max-width:600px){
+    .cw-homepage .cw-services-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;padding:16px 8px 22px}
+    .cw-homepage .cw-service-content{min-height:155px;padding:13px}
+    .cw-homepage .cw-service-content h3{font-size:14px}
+    .cw-homepage .cw-service-description{font-size:11px;line-height:1.7}
+    .cw-homepage .cw-service-link{font-size:10px;padding:5px 10px}
+}
