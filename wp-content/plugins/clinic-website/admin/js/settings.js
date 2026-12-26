@@ -114,6 +114,70 @@ jQuery(function ($) {
         );
     });
 
+    // باز و بسته کردن فرم ویرایش هر اسلاید صفحه اصلی
+    $(document).on('click', '.cws-slide-toggle', function (e) {
+        e.preventDefault();
+        const button = $(this);
+        const editorId = button.attr('aria-controls');
+        const editor = $('#' + editorId);
+        if (!editor.length) return;
+
+        const isExpanded = button.attr('aria-expanded') === 'true';
+        button.attr('aria-expanded', isExpanded ? 'false' : 'true');
+        editor.prop('hidden', isExpanded);
+        button.find('.cws-slide-toggle-action').html(
+            isExpanded ? 'ویرایش <span aria-hidden="true">⌄</span>' : 'بستن <span aria-hidden="true">⌃</span>'
+        );
+    });
+
+    // افزودن و حذف شبکه‌های اجتماعی دلخواه
+    $(document).on('click', '.cws-add-social', function (e) {
+        e.preventDefault();
+        const index = 'new_' + Date.now();
+        const imageId = 'clinic_social_logo_' + index;
+        const row = $('<div class="cws-social-setting-card"></div>');
+        row.append(
+            $('<label>').text('نام شبکه اجتماعی').append(
+                $('<input type="text" class="regular-text">')
+                    .attr('name', 'clinic_website_settings[footer_socials][' + index + '][label]')
+                    .attr('placeholder', 'مثلاً اینستاگرام')
+            )
+        );
+        row.append(
+            $('<label>').text('لینک صفحه').append(
+                $('<input type="url" class="regular-text" dir="ltr">')
+                    .attr('name', 'clinic_website_settings[footer_socials][' + index + '][url]')
+                    .attr('placeholder', 'https://...')
+            )
+        );
+        row.append(
+            $('<input type="hidden">')
+                .attr('id', imageId)
+                .attr('name', 'clinic_website_settings[footer_socials][' + index + '][logo_id]')
+                .val('0')
+        );
+        row.append(
+            $('<div class="cws-image-preview"></div>')
+                .attr('id', imageId + '_preview')
+                .append($('<span>').text('بدون لوگو'))
+        );
+        row.append(
+            $('<button type="button" class="button button-primary cws-select-image">انتخاب لوگو</button>')
+                .attr('data-target', imageId)
+        );
+        row.append(
+            $('<button type="button" class="button cws-remove-image">حذف لوگو</button>')
+                .attr('data-target', imageId)
+        );
+        row.append($('<button type="button" class="button cws-remove-social">حذف شبکه</button>'));
+        $('#cws-social-settings-list').append(row);
+    });
+
+    $(document).on('click', '.cws-remove-social', function (e) {
+        e.preventDefault();
+        $(this).closest('.cws-social-setting-card').remove();
+    });
+
     // مدیریت ردیف‌های لینک سریع فارسی و انگلیسی
     $(document).on('click', '.cws-add-footer-link', function () {
         const editor = $(this).closest('.cws-footer-links-editor');
