@@ -1177,3 +1177,77 @@
  .cw-home-doctor-info p{font-size:12px}
  .cw-home-doctor-link{font-size:11px}
 }
+
+
+/* =====================================
+   Featured doctors — dark theme
+===================================== */
+html[data-theme="dark"] body .cw-homepage .cw-home-doctors{
+    background:
+      radial-gradient(ellipse at 12% 8%,rgba(197,164,109,.09),transparent 42%),
+      radial-gradient(ellipse at 88% 92%,rgba(75,145,190,.12),transparent 46%),
+      var(--cw-background,#101f2b) !important;
+    color:var(--cw-text,#eaf1f4) !important;
+}
+html[data-theme="dark"] body .cw-homepage .cw-home-doctors-heading h2{
+    color:var(--cw-text,#eaf1f4) !important;
+}
+html[data-theme="dark"] body .cw-homepage .cw-home-doctors-heading p{
+    color:var(--cw-muted,#a9bbc4) !important;
+}
+html[data-theme="dark"] body .cw-homepage .cw-home-doctors-eyebrow{
+    color:var(--cw-gold,#d8bc82) !important;
+}
+html[data-theme="dark"] body .cw-homepage .cw-home-doctors-eyebrow:before,
+html[data-theme="dark"] body .cw-homepage .cw-home-doctors-eyebrow:after{
+    background:var(--cw-gold,#d8bc82) !important;
+}
+html[data-theme="dark"] body .cw-homepage .cw-home-doctor-card{
+    background:var(--cw-card-bg,#1d3443) !important;
+    border-color:var(--cw-border,#304858) !important;
+    box-shadow:0 9px 28px rgba(0,0,0,.2) !important;
+}
+html[data-theme="dark"] body .cw-homepage .cw-home-doctor-card:hover{
+    background:var(--cw-surface,#192d3b) !important;
+    border-color:var(--cw-gold,#d8bc82) !important;
+    box-shadow:0 13px 32px rgba(0,0,0,.3) !important;
+}
+html[data-theme="dark"] body .cw-homepage .cw-home-doctor-info h3,
+html[data-theme="dark"] body .cw-homepage .cw-home-doctor-info h3 a{
+    color:var(--cw-text,#eaf1f4) !important;
+}
+html[data-theme="dark"] body .cw-homepage .cw-home-doctor-info h3 a:hover{
+    color:var(--cw-gold,#d8bc82) !important;
+}
+html[data-theme="dark"] body .cw-homepage .cw-home-doctor-info p{
+    color:var(--cw-muted,#a9bbc4) !important;
+}
+html[data-theme="dark"] body .cw-homepage .cw-home-doctor-link{
+    color:var(--cw-primary,#78b8c6) !important;
+    background:var(--cw-input-bg,#152a38) !important;
+    border:1px solid var(--cw-border,#304858) !important;
+}
+html[data-theme="dark"] body .cw-homepage .cw-home-doctor-link:hover{
+    color:#101f2b !important;
+    background:var(--cw-gold,#d8bc82) !important;
+    border-color:var(--cw-gold,#d8bc82) !important;
+}
+html[data-theme="dark"] body .cw-homepage .cw-home-doctor-photo{
+    background:var(--cw-input-bg,#152a38) !important;
+    border-color:var(--cw-card-bg,#1d3443) !important;
+    box-shadow:0 0 0 1px var(--cw-border,#304858) !important;
+}
+html[data-theme="dark"] body .cw-homepage .cw-home-doctor-placeholder{
+    color:var(--cw-primary,#78b8c6) !important;
+}
+html[data-theme="dark"] body .cw-homepage .cw-home-doctors-footer>a{
+    color:#101f2b !important;
+    background:var(--cw-primary,#78b8c6) !important;
+    border-color:var(--cw-primary,#78b8c6) !important;
+    box-shadow:0 8px 22px rgba(0,0,0,.24) !important;
+}
+html[data-theme="dark"] body .cw-homepage .cw-home-doctors-footer>a:hover{
+    color:#101f2b !important;
+    background:var(--cw-gold,#d8bc82) !important;
+    border-color:var(--cw-gold,#d8bc82) !important;
+}
