@@ -128,7 +128,7 @@ function clinic_website_render_home_settings($section = 'hero')
 
                 <h2>ویدئوی بنر اصلی</h2>
 
-                <p>یک ویدئوی کوتاه برای پس‌زمینه بنر صفحه اصلی انتخاب کنید. فرمت MP4 با کُدک H.264 پیشنهاد می‌شود.</p>
+                <p>مدت ویدئوی قابل قبول باید حداقل ۱ دقیقه و حداکثر ۵ دقیقه باشد (۶۰ تا ۳۰۰ ثانیه). فرمت MP4 با کُدک H.264 پیشنهاد می‌شود.</p>
 
                 <input
                     type="hidden"
@@ -587,15 +587,65 @@ function clinic_website_sanitize_home_settings($input)
         $image_id && wp_attachment_is_image($image_id)
     ) ? $image_id : 0;
 
-    // ویدئوی بنر اصلی
+    // ویدئوی بنر اصلی: فقط ویدئوهای ۶۰ تا ۳۰۰ ثانیه پذیرفته می‌شوند.
     $hero_video_id = absint($input['hero_video'] ?? 0);
     $hero_video_mime = $hero_video_id ? get_post_mime_type($hero_video_id) : '';
-    $output['hero_video'] = (
+    $hero_video_valid = (
         $hero_video_id &&
         get_post_type($hero_video_id) === 'attachment' &&
         is_string($hero_video_mime) &&
         strpos($hero_video_mime, 'video/') === 0
-    ) ? $hero_video_id : 0;
+    );
+
+    $hero_video_duration = 0;
+    if ($hero_video_valid) {
+        $video_metadata = wp_get_attachment_metadata($hero_video_id);
+        if (is_array($video_metadata) && !empty($video_metadata['length'])) {
+            $hero_video_duration = (float) $video_metadata['length'];
+        }
+
+        if ($hero_video_duration <= 0 && function_exists('wp_read_video_metadata')) {
+            $video_file = get_attached_file($hero_video_id);
+            if ($video_file && file_exists($video_file)) {
+                $read_metadata = wp_read_video_metadata($video_file);
+                if (is_array($read_metadata) && !empty($read_metadata['length'])) {
+                    $hero_video_duration = (float) $read_metadata['length'];
+                }
+            }
+        }
+    }
+
+    if ($hero_video_valid && $hero_video_duration >= 60 && $hero_video_duration <= 300) {
+        $output['hero_video'] = $hero_video_id;
+    } else {
+        $previous_video_id = absint($existing['hero_video'] ?? 0);
+        $previous_video_mime = $previous_video_id ? get_post_mime_type($previous_video_id) : '';
+        $previous_video_valid = (
+            $previous_video_id &&
+            get_post_type($previous_video_id) === 'attachment' &&
+            is_string($previous_video_mime) &&
+            strpos($previous_video_mime, 'video/') === 0
+        );
+        $previous_metadata = $previous_video_valid ? wp_get_attachment_metadata($previous_video_id) : [];
+        $previous_duration = (is_array($previous_metadata) && !empty($previous_metadata['length']))
+            ? (float) $previous_metadata['length']
+            : 0;
+
+        $output['hero_video'] = (
+            $previous_video_valid &&
+            $previous_duration >= 60 &&
+            $previous_duration <= 300
+        ) ? $previous_video_id : 0;
+
+        if ($hero_video_id) {
+            add_settings_error(
+                'clinic_website_home_settings',
+                'hero_video_duration',
+                'ویدئوی انتخاب‌شده باید بین ۱ تا ۵ دقیقه باشد. ویدئوی قبلی در صورت معتبر بودن حفظ شد.',
+                'error'
+            );
+        }
+    }
 
     // تصویر معرفی
     $about_image_id = absint($input['about_image'] ?? 0);
