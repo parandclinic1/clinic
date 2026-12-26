@@ -1068,3 +1068,48 @@ html[data-theme="dark"] .cw-primary-menu .sub-menu .current-menu-item > a {
         transition: none;
     }
 }
+
+
+/* Mobile menu button — navy palette in light mode */
+html body .cw-site-header .cw-mobile-menu-toggle,
+html body .cw-site-header .cw-mobile-menu-toggle:hover,
+html body .cw-site-header .cw-mobile-menu-toggle:focus,
+html body .cw-site-header .cw-mobile-menu-toggle:focus-visible,
+html body .cw-site-header .cw-mobile-menu-toggle:active {
+    color: #164a68 !important;
+    background: linear-gradient(145deg, #ffffff 0%, #eaf1f5 100%) !important;
+    border: 1px solid rgba(22,74,104,.42) !important;
+    box-shadow: 0 3px 0 #cbdbe3, 0 6px 13px rgba(22,74,104,.14), inset 0 1px 0 #fff !important;
+    outline: none !important;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html body .cw-site-header .cw-mobile-menu-toggle:hover,
+html body .cw-site-header .cw-mobile-menu-toggle:focus-visible {
+    border-color: #164a68 !important;
+    background: linear-gradient(145deg, #f3f8fa 0%, #dce9ef 100%) !important;
+    box-shadow: 0 2px 0 #b9ced9, 0 8px 16px rgba(22,74,104,.19), inset 0 1px 0 #fff !important;
+    transform: translateY(-1px);
+}
+
+html body .cw-site-header .cw-mobile-menu-toggle:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 0 #b9ced9, 0 2px 6px rgba(22,74,104,.12) !important;
+}
+
+html body .cw-site-header .cw-mobile-menu-toggle .cw-mobile-menu-toggle-lines span {
+    background: #164a68 !important;
+}
+
+html[data-theme="dark"] body .cw-site-header .cw-mobile-menu-toggle,
+html[data-theme="dark"] body .cw-site-header .cw-mobile-menu-toggle:hover,
+html[data-theme="dark"] body .cw-site-header .cw-mobile-menu-toggle:focus,
+html[data-theme="dark"] body .cw-site-header .cw-mobile-menu-toggle:focus-visible,
+html[data-theme="dark"] body .cw-site-header .cw-mobile-menu-toggle:active {
+    color: var(--cw-text) !important;
+    background: var(--cw-card-bg, #1d3443) !important;
+    border-color: rgba(216,188,130,.65) !important;
+}
+html[data-theme="dark"] body .cw-site-header .cw-mobile-menu-toggle .cw-mobile-menu-toggle-lines span {
+    background: currentColor !important;
+}
