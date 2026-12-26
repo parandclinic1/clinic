@@ -15,8 +15,8 @@ function clinic_website_render_home_settings($section = 'hero')
 
     $defaults = [
         'hero_image' => 0,
-        'hero_video' => 0,
         'about_image' => 0,
+        'about_video' => 0,
         'slides' => [
             [
                 'image' => 0,
@@ -97,12 +97,11 @@ function clinic_website_render_home_settings($section = 'hero')
         ? wp_get_attachment_image_url($settings['hero_image'], 'large')
         : '';
 
-    $hero_video_id = absint($settings['hero_video'] ?? 0);
-    $hero_video_url = $hero_video_id ? wp_get_attachment_url($hero_video_id) : '';
-
     $about_image_url = !empty($settings['about_image'])
         ? wp_get_attachment_image_url($settings['about_image'], 'large')
         : '';
+    $about_video_id = absint($settings['about_video'] ?? 0);
+    $about_video_url = $about_video_id ? wp_get_attachment_url($about_video_id) : '';
 
 ?>
 
@@ -126,37 +125,9 @@ function clinic_website_render_home_settings($section = 'hero')
             <?php if ($section === 'hero') : ?>
             <div class="cws-settings-panel">
 
-                <h2>ویدئوی بنر اصلی</h2>
+                <h2>تصویر بنر اصلی</h2>
 
-                <p>مدت ویدئوی قابل قبول باید حداقل ۱ دقیقه و حداکثر ۵ دقیقه باشد (۶۰ تا ۳۰۰ ثانیه). فرمت MP4 با کُدک H.264 پیشنهاد می‌شود.</p>
-
-                <input
-                    type="hidden"
-                    id="clinic_home_hero_video"
-                    name="clinic_website_home_settings[hero_video]"
-                    value="<?php echo esc_attr($hero_video_id); ?>">
-
-                <div id="clinic_home_hero_video_preview" class="cws-image-preview">
-                    <?php if ($hero_video_url) : ?>
-                        <video src="<?php echo esc_url($hero_video_url); ?>" controls muted playsinline style="max-width:100%;height:auto;"></video>
-                    <?php else : ?>
-                        <span>هنوز ویدئویی انتخاب نشده است</span>
-                    <?php endif; ?>
-                </div>
-
-                <button
-                    type="button"
-                    class="button button-primary cws-select-video"
-                    data-target="clinic_home_hero_video">
-                    انتخاب ویدئوی بنر
-                </button>
-
-                <button
-                    type="button"
-                    class="button cws-remove-video"
-                    data-target="clinic_home_hero_video">
-                    حذف ویدئو
-                </button>
+                <p>تصویر پس‌زمینه بنر صفحه اصلی را انتخاب کنید.</p>
 
                 <hr>
 
@@ -279,7 +250,9 @@ function clinic_website_render_home_settings($section = 'hero')
 
                 <p>تصویر و محتوای معرفی درمانگاه در زیر بنر صفحه اصلی نمایش داده خواهد شد.</p>
 
-                <h3>تصویر معرفی درمانگاه</h3>
+                <h3>رسانه معرفی درمانگاه</h3>
+
+                <p>برای این بخش می‌توانید تصویر یا ویدئو انتخاب کنید. ویدئو باید بین ۱ تا ۵ دقیقه باشد؛ فرمت MP4 با کُدک H.264 پیشنهاد می‌شود. در صورت انتخاب ویدئو، ویدئو در صفحه اصلی نمایش داده می‌شود.</p>
 
                 <input
                     type="hidden"
@@ -288,13 +261,11 @@ function clinic_website_render_home_settings($section = 'hero')
                     value="<?php echo esc_attr($settings['about_image']); ?>">
 
                 <div id="clinic_home_about_image_preview" class="cws-image-preview">
-
                     <?php if ($about_image_url) : ?>
                         <img src="<?php echo esc_url($about_image_url); ?>" alt="">
                     <?php else : ?>
                         <span>هنوز تصویری انتخاب نشده است</span>
                     <?php endif; ?>
-
                 </div>
 
                 <button
@@ -309,6 +280,36 @@ function clinic_website_render_home_settings($section = 'hero')
                     class="button cws-remove-image"
                     data-target="clinic_home_about_image">
                     حذف تصویر
+                </button>
+
+                <hr>
+
+                <input
+                    type="hidden"
+                    id="clinic_home_about_video"
+                    name="clinic_website_home_settings[about_video]"
+                    value="<?php echo esc_attr($about_video_id); ?>">
+
+                <div id="clinic_home_about_video_preview" class="cws-image-preview">
+                    <?php if ($about_video_url) : ?>
+                        <video src="<?php echo esc_url($about_video_url); ?>" controls muted playsinline preload="metadata" style="max-width:100%;height:auto;"></video>
+                    <?php else : ?>
+                        <span>هنوز ویدئویی انتخاب نشده است</span>
+                    <?php endif; ?>
+                </div>
+
+                <button
+                    type="button"
+                    class="button button-primary cws-select-video"
+                    data-target="clinic_home_about_video">
+                    انتخاب ویدئوی معرفی
+                </button>
+
+                <button
+                    type="button"
+                    class="button cws-remove-video"
+                    data-target="clinic_home_about_video">
+                    حذف ویدئو
                 </button>
 
                 <hr>
@@ -587,73 +588,68 @@ function clinic_website_sanitize_home_settings($input)
         $image_id && wp_attachment_is_image($image_id)
     ) ? $image_id : 0;
 
-    // ویدئوی بنر اصلی: فقط ویدئوهای ۶۰ تا ۳۰۰ ثانیه پذیرفته می‌شوند.
-    $hero_video_id = absint($input['hero_video'] ?? 0);
-    $hero_video_mime = $hero_video_id ? get_post_mime_type($hero_video_id) : '';
-    $hero_video_valid = (
-        $hero_video_id &&
-        get_post_type($hero_video_id) === 'attachment' &&
-        is_string($hero_video_mime) &&
-        strpos($hero_video_mime, 'video/') === 0
-    );
-
-    $hero_video_duration = 0;
-    if ($hero_video_valid) {
-        $video_metadata = wp_get_attachment_metadata($hero_video_id);
-        if (is_array($video_metadata) && !empty($video_metadata['length'])) {
-            $hero_video_duration = (float) $video_metadata['length'];
-        }
-
-        if ($hero_video_duration <= 0 && function_exists('wp_read_video_metadata')) {
-            $video_file = get_attached_file($hero_video_id);
-            if ($video_file && file_exists($video_file)) {
-                $read_metadata = wp_read_video_metadata($video_file);
-                if (is_array($read_metadata) && !empty($read_metadata['length'])) {
-                    $hero_video_duration = (float) $read_metadata['length'];
-                }
-            }
-        }
-    }
-
-    if (!$hero_video_id) {
-        // خالی‌کردن فیلد به معنی حذف عمدی ویدئو است.
-        $output['hero_video'] = 0;
-    } elseif ($hero_video_valid && $hero_video_duration >= 60 && $hero_video_duration <= 300) {
-        $output['hero_video'] = $hero_video_id;
-    } else {
-        $previous_video_id = absint($existing['hero_video'] ?? 0);
-        $previous_video_mime = $previous_video_id ? get_post_mime_type($previous_video_id) : '';
-        $previous_video_valid = (
-            $previous_video_id &&
-            get_post_type($previous_video_id) === 'attachment' &&
-            is_string($previous_video_mime) &&
-            strpos($previous_video_mime, 'video/') === 0
-        );
-        $previous_metadata = $previous_video_valid ? wp_get_attachment_metadata($previous_video_id) : [];
-        $previous_duration = (is_array($previous_metadata) && !empty($previous_metadata['length']))
-            ? (float) $previous_metadata['length']
-            : 0;
-
-        $output['hero_video'] = (
-            $previous_video_valid &&
-            $previous_duration >= 60 &&
-            $previous_duration <= 300
-        ) ? $previous_video_id : 0;
-
-        add_settings_error(
-            'clinic_website_home_settings',
-            'hero_video_duration',
-            'ویدئوی انتخاب‌شده باید بین ۱ تا ۵ دقیقه باشد. ویدئوی قبلی در صورت معتبر بودن حفظ شد.',
-            'error'
-        );
-    }
-
     // تصویر معرفی
     $about_image_id = absint($input['about_image'] ?? 0);
 
     $output['about_image'] = (
         $about_image_id && wp_attachment_is_image($about_image_id)
     ) ? $about_image_id : 0;
+
+    // ویدئوی بخش معرفی درمانگاه: فقط ویدئوهای ۶۰ تا ۳۰۰ ثانیه پذیرفته می‌شوند.
+    $about_video_id = absint($input['about_video'] ?? 0);
+    $about_video_mime = $about_video_id ? get_post_mime_type($about_video_id) : '';
+    $about_video_valid = (
+        $about_video_id &&
+        get_post_type($about_video_id) === 'attachment' &&
+        is_string($about_video_mime) &&
+        strpos($about_video_mime, 'video/') === 0
+    );
+
+    $about_video_duration = 0;
+    if ($about_video_valid) {
+        $video_metadata = wp_get_attachment_metadata($about_video_id);
+        if (is_array($video_metadata) && !empty($video_metadata['length'])) {
+            $about_video_duration = (float) $video_metadata['length'];
+        }
+        if ($about_video_duration <= 0 && function_exists('wp_read_video_metadata')) {
+            $video_file = get_attached_file($about_video_id);
+            if ($video_file && file_exists($video_file)) {
+                $read_metadata = wp_read_video_metadata($video_file);
+                if (is_array($read_metadata) && !empty($read_metadata['length'])) {
+                    $about_video_duration = (float) $read_metadata['length'];
+                }
+            }
+        }
+    }
+
+    if (!$about_video_id) {
+        $output['about_video'] = 0;
+    } elseif ($about_video_valid && $about_video_duration >= 60 && $about_video_duration <= 300) {
+        $output['about_video'] = $about_video_id;
+    } else {
+        $previous_video_id = absint($existing['about_video'] ?? 0);
+        $previous_mime = $previous_video_id ? get_post_mime_type($previous_video_id) : '';
+        $previous_valid = (
+            $previous_video_id &&
+            get_post_type($previous_video_id) === 'attachment' &&
+            is_string($previous_mime) &&
+            strpos($previous_mime, 'video/') === 0
+        );
+        $previous_metadata = $previous_valid ? wp_get_attachment_metadata($previous_video_id) : [];
+        $previous_duration = (is_array($previous_metadata) && !empty($previous_metadata['length']))
+            ? (float) $previous_metadata['length']
+            : 0;
+        $output['about_video'] = (
+            $previous_valid && $previous_duration >= 60 && $previous_duration <= 300
+        ) ? $previous_video_id : 0;
+
+        add_settings_error(
+            'clinic_website_home_settings',
+            'about_video_duration',
+            'ویدئوی بخش معرفی باید بین ۱ تا ۵ دقیقه باشد. ویدئوی قبلی در صورت معتبر بودن حفظ شد.',
+            'error'
+        );
+    }
 
     // اعتبارسنجی حداکثر سه اسلاید
     $output['slides'] = [];
