@@ -40,6 +40,45 @@ jQuery(function ($) {
         frame.open();
     });
 
+    // انتخاب ویدئوی بنر اصلی از کتابخانه رسانه وردپرس
+    $(document).on('click', '.cws-select-video', function (e) {
+        e.preventDefault();
+        const target = $(this).data('target');
+        const frame = wp.media({
+            title: 'انتخاب ویدئوی بنر',
+            button: { text: 'استفاده از این ویدئو' },
+            multiple: false,
+            library: { type: 'video' }
+        });
+        frame.on('select', function () {
+            const attachment = frame.state().get('selection').first().toJSON();
+            if (!attachment.mime || attachment.mime.indexOf('video/') !== 0) {
+                window.alert('لطفاً یک فایل ویدئویی معتبر انتخاب کنید.');
+                return;
+            }
+            $('#' + target).val(attachment.id);
+            $('#' + target + '_preview').empty().append(
+                $('<video>', {
+                    src: attachment.url,
+                    controls: true,
+                    muted: true,
+                    playsinline: true,
+                    css: { maxWidth: '100%', height: 'auto' }
+                })
+            );
+        });
+        frame.open();
+    });
+
+    $(document).on('click', '.cws-remove-video', function (e) {
+        e.preventDefault();
+        const target = $(this).data('target');
+        $('#' + target).val('');
+        $('#' + target + '_preview').empty().append(
+            $('<span>').text('هنوز ویدئویی انتخاب نشده است')
+        );
+    });
+
     $(document).on('click', '.cws-remove-image', function (e) {
 
         e.preventDefault();
