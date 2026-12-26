@@ -51,3 +51,7 @@
 .cw-about-extension-list strong{padding:4px 8px;border-radius:6px;background:#fff4dc;color:#9a7025;font-size:12px;font-weight:800;white-space:nowrap}
 .cw-about-page[dir=ltr] .cw-about-phone-main>a{direction:ltr}
 @media(max-width:700px){.cw-about-phone-group{padding:15px}.cw-about-phone-main{align-items:flex-start}.cw-about-phone-main>a{min-width:0;font-size:15px}.cw-about-extension-list{grid-template-columns:1fr;gap:7px}}
+
+.cw-about-phone-copy-status{color:#16805d;font-size:12px;font-weight:700;min-width:64px}
+.cw-about-phone-number{cursor:pointer}
+@media(max-width:700px){.cw-about-phone-copy-status{display:none}}
