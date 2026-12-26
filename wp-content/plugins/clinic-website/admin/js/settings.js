@@ -56,6 +56,7 @@ jQuery(function ($) {
                 window.alert('لطفاً یک فایل ویدئویی معتبر انتخاب کنید.');
                 return;
             }
+            const previousVideoId = $('#' + target).val();
             const preview = $('<video>', {
                 controls: true,
                 muted: true,
@@ -67,10 +68,12 @@ jQuery(function ($) {
             preview.on('loadedmetadata', function () {
                 const duration = this.duration;
                 if (!Number.isFinite(duration) || duration < 60 || duration > 300) {
-                    $('#' + target).val('');
-                    $('#' + target + '_preview').empty().append(
-                        $('<span>').text('مدت ویدئو باید بین ۱ تا ۵ دقیقه باشد. لطفاً فایل دیگری انتخاب کنید.')
-                    );
+                    $('#' + target).val(previousVideoId);
+                    if (!previousVideoId) {
+                        $('#' + target + '_preview').empty().append(
+                            $('<span>').text('مدت ویدئو باید بین ۱ تا ۵ دقیقه باشد. لطفاً فایل دیگری انتخاب کنید.')
+                        );
+                    }
                     window.alert('مدت ویدئوی انتخابی باید حداقل ۱ دقیقه و حداکثر ۵ دقیقه باشد.');
                     return;
                 }
@@ -80,7 +83,7 @@ jQuery(function ($) {
             });
 
             preview.on('error', function () {
-                $('#' + target).val('');
+                $('#' + target).val(previousVideoId);
                 window.alert('مدت ویدئو قابل تشخیص نیست. لطفاً فایل ویدئویی دیگری انتخاب کنید.');
             });
 
