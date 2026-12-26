@@ -29,7 +29,6 @@ $clinic_website_files = [
     'includes/page-translations.php',
     'includes/admin-menu.php',
     'includes/pages-manager.php',
-    'includes/showcase-slider.php',
     'includes/site-settings.php',
     'includes/about-settings.php',
     'includes/theme-settings.php',
@@ -263,12 +262,6 @@ function clinic_website_home_styles()
         CLINIC_WEBSITE_VERSION
     );
 
-    wp_enqueue_style(
-        'clinic-website-showcase',
-        CLINIC_WEBSITE_URL . 'frontend/css/showcase-slider.css',
-        ['clinic-website-home'],
-        CLINIC_WEBSITE_VERSION
-    );
 }
 add_action('wp_enqueue_scripts', 'clinic_website_home_styles');
 
@@ -289,13 +282,6 @@ function clinic_website_slider_scripts()
         true
     );
 
-    wp_enqueue_script(
-        'clinic-website-showcase-slider',
-        CLINIC_WEBSITE_URL . 'frontend/js/showcase-slider.js',
-        [],
-        CLINIC_WEBSITE_VERSION,
-        true
-    );
 }
 add_action('wp_enqueue_scripts', 'clinic_website_slider_scripts');
 
