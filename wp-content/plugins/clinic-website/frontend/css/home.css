@@ -1733,3 +1733,14 @@ html[data-theme="dark"] body .cw-homepage .cw-services-footer a:hover{
         min-height: 430px;
     }
 }
+
+
+/* Homepage introduction video */
+.cw-homepage .cw-about-image .cw-about-video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: #000;
+    border-radius: inherit;
+}
