@@ -217,3 +217,40 @@
     border-radius: 0;
     padding: 22px;
 }
+
+
+/* Compact social media editor actions */
+.cws-social-setting-card {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.cws-social-setting-card .button,
+.cws-add-social {
+    min-height: 28px;
+    height: 28px;
+    line-height: 26px;
+    padding: 0 9px;
+    font-size: 12px;
+    border-radius: 6px;
+    margin: 0 0 0 5px;
+}
+
+.cws-social-setting-card .cws-select-image,
+.cws-social-setting-card .cws-remove-image,
+.cws-social-setting-card .cws-remove-social {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+}
+
+.cws-social-setting-card .cws-remove-social {
+    color: #a12626;
+    border-color: #e2bcbc;
+}
+
+.cws-add-social {
+    margin-top: 8px;
+}
