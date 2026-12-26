@@ -615,7 +615,10 @@ function clinic_website_sanitize_home_settings($input)
         }
     }
 
-    if ($hero_video_valid && $hero_video_duration >= 60 && $hero_video_duration <= 300) {
+    if (!$hero_video_id) {
+        // خالی‌کردن فیلد به معنی حذف عمدی ویدئو است.
+        $output['hero_video'] = 0;
+    } elseif ($hero_video_valid && $hero_video_duration >= 60 && $hero_video_duration <= 300) {
         $output['hero_video'] = $hero_video_id;
     } else {
         $previous_video_id = absint($existing['hero_video'] ?? 0);
@@ -637,14 +640,12 @@ function clinic_website_sanitize_home_settings($input)
             $previous_duration <= 300
         ) ? $previous_video_id : 0;
 
-        if ($hero_video_id) {
-            add_settings_error(
-                'clinic_website_home_settings',
-                'hero_video_duration',
-                'ویدئوی انتخاب‌شده باید بین ۱ تا ۵ دقیقه باشد. ویدئوی قبلی در صورت معتبر بودن حفظ شد.',
-                'error'
-            );
-        }
+        add_settings_error(
+            'clinic_website_home_settings',
+            'hero_video_duration',
+            'ویدئوی انتخاب‌شده باید بین ۱ تا ۵ دقیقه باشد. ویدئوی قبلی در صورت معتبر بودن حفظ شد.',
+            'error'
+        );
     }
 
     // تصویر معرفی
