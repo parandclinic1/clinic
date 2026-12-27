@@ -344,3 +344,16 @@
 @media (max-width: 380px) {
     .cw-services-grid { grid-template-columns: 1fr; }
 }
+
+
+/* Dark theme: service archive card typography */
+html[data-theme="dark"] .cw-service-card-body h2,
+html[data-theme="dark"] .cw-service-card-body h2 a {
+    color: #EAF1F4 !important;
+}
+html[data-theme="dark"] .cw-service-card-body h2 a:hover {
+    color: #D8BC82 !important;
+}
+html[data-theme="dark"] .cw-service-card-excerpt {
+    color: #A9BBC4;
+}
