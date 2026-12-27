@@ -346,14 +346,14 @@
 }
 
 
-/* Dark theme: service archive card typography */
-html[data-theme="dark"] .cw-service-card-body h2,
-html[data-theme="dark"] .cw-service-card-body h2 a {
+/* Dark theme: enforce readable service titles in archive cards. */
+html[data-theme="dark"] body .cw-services-archive .cw-service-card .cw-service-card-body h2,
+html[data-theme="dark"] body .cw-services-archive .cw-service-card .cw-service-card-body h2 a {
     color: #EAF1F4 !important;
 }
-html[data-theme="dark"] .cw-service-card-body h2 a:hover {
+html[data-theme="dark"] body .cw-services-archive .cw-service-card .cw-service-card-body h2 a:hover {
     color: #D8BC82 !important;
 }
-html[data-theme="dark"] .cw-service-card-excerpt {
-    color: #A9BBC4;
+html[data-theme="dark"] body .cw-services-archive .cw-service-card .cw-service-card-excerpt {
+    color: #A9BBC4 !important;
 }
