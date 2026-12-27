@@ -1888,8 +1888,8 @@ html[data-theme="dark"] body .cw-homepage .cw-services-footer a:hover{
 
 /* Homepage hero reserves space for the Windows taskbar on desktop */
 .cw-homepage .cw-hero {
-    min-height: calc(100vh - 86px - 48px);
-    min-height: calc(100svh - 86px - 48px);
+    min-height: calc(100vh - 86px - 24px);
+    min-height: calc(100svh - 86px - 24px);
 }
 
 .cw-homepage .cw-hero-background,
