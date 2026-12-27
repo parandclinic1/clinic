@@ -2047,3 +2047,16 @@ html[data-theme="dark"] body .cw-homepage .cw-services-footer a:hover{
         transform: none !important;
     }
 }
+
+
+/* Pointer-driven 3D movement for the glass hero panel */
+@media (hover: hover) and (pointer: fine) and (min-width: 769px) {
+    .cw-homepage .cw-hero-content.cw-hero-pointer-active {
+        transform:
+            perspective(1300px)
+            rotateX(var(--cw-hero-tilt-x, 0deg))
+            rotateY(var(--cw-hero-tilt-y, 0deg))
+            translate3d(var(--cw-hero-shift-x, 0px), var(--cw-hero-shift-y, 0px), 30px);
+        will-change: transform;
+    }
+}
