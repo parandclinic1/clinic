@@ -404,6 +404,58 @@ $current_url = remove_query_arg('week', get_permalink());
             .cw-schedules-week-current {order:-1;width:100%;padding-bottom:5px}
             .cw-schedules-day-date {display:block;margin:4px 0 0}
         }
+
+        /* Dark theme: week navigation and schedule filters */
+        html[data-theme="dark"] .cw-schedules-week-nav,
+        html[data-theme="dark"] .cw-schedules-filters {
+            background: #192D3B;
+            border-color: rgba(169,187,196,.18);
+            color: #EAF1F4;
+        }
+        html[data-theme="dark"] .cw-schedules-week-current {
+            color: #EAF1F4;
+        }
+        html[data-theme="dark"] .cw-schedules-week-current span,
+        html[data-theme="dark"] .cw-schedules-day-date {
+            color: #A9BBC4;
+        }
+        html[data-theme="dark"] .cw-schedules-week-nav a {
+            color: #DCE8ED;
+            background: #213A4B;
+            border-color: #3A5668;
+        }
+        html[data-theme="dark"] .cw-schedules-week-nav a:hover {
+            color: #FFFFFF;
+            background: #2A485B;
+            border-color: #78B8C6;
+        }
+        html[data-theme="dark"] .cw-schedules-filter-field label {
+            color: #DCE8ED;
+        }
+        html[data-theme="dark"] .cw-schedules-filter-field input,
+        html[data-theme="dark"] .cw-schedules-filter-field select {
+            color: #EAF1F4;
+            background: #152A38;
+            border-color: #3A5668;
+            color-scheme: dark;
+        }
+        html[data-theme="dark"] .cw-schedules-filter-field input::placeholder {
+            color: #91A7B3;
+        }
+        html[data-theme="dark"] .cw-schedules-filter-reset {
+            color: #EAF1F4;
+            background: #2A4353;
+            border-color: #486273;
+        }
+        html[data-theme="dark"] .cw-schedules-filter-no-results,
+        html[data-theme="dark"] .cw-schedules-empty-day {
+            color: #A9BBC4;
+            background: #1D3443;
+            border-color: #3A5668;
+        }
+        html[data-theme="dark"] .cw-schedule-status-detail {
+            color: #E2BC83;
+        }
     </style>
 
     <section class="cw-schedules-hero">
