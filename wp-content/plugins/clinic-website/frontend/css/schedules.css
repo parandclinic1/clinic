@@ -380,3 +380,56 @@
         font-size: 12px;
     }
 }
+
+
+/* Dark theme support for weekly doctors schedule */
+html[data-theme="dark"] .cw-schedules-page {
+    color: var(--cw-text, #EAF1F4);
+    background: var(--cw-background, #101F2B);
+}
+html[data-theme="dark"] .cw-schedules-day,
+html[data-theme="dark"] .cw-schedules-empty {
+    background: var(--cw-surface, #192D3B);
+    border-color: rgba(169,187,196,.16);
+    box-shadow: 0 8px 26px rgba(0,0,0,.18);
+}
+html[data-theme="dark"] .cw-schedules-day-heading {
+    background: #203747;
+    border-bottom-color: rgba(169,187,196,.16);
+}
+html[data-theme="dark"] .cw-schedules-day-heading h2,
+html[data-theme="dark"] .cw-schedule-doctor-details h3,
+html[data-theme="dark"] .cw-schedule-doctor-details h3 a,
+html[data-theme="dark"] .cw-schedules-empty h2 {
+    color: #EAF1F4 !important;
+}
+html[data-theme="dark"] .cw-schedules-doctors .cw-schedule-doctor {
+    border-bottom-color: rgba(169,187,196,.14);
+}
+html[data-theme="dark"] .cw-schedule-doctor-image {
+    color: #D8BC82;
+    background: #263F50;
+}
+html[data-theme="dark"] .cw-schedule-specialties span {
+    color: #C3D2DA;
+    background: #263F50;
+}
+html[data-theme="dark"] .cw-schedule-time {
+    color: #DCE8ED;
+    background: #213A4B;
+    border-color: rgba(169,187,196,.18);
+}
+html[data-theme="dark"] .cw-schedule-time-icon,
+html[data-theme="dark"] .cw-schedules-day-icon {
+    color: #D8BC82;
+}
+html[data-theme="dark"] .cw-schedules-day-icon {
+    background: #354454;
+}
+html[data-theme="dark"] .cw-schedules-doctor-count {
+    color: #D1DEE4;
+    background: #2A4353;
+}
+html[data-theme="dark"] .cw-schedules-empty p {
+    color: #A9BBC4;
+}
