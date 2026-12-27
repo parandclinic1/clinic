@@ -34,6 +34,7 @@ function clinic_website_mark_appointment_menu_item($classes, $item, $args, $dept
         'نوبتدهیآنلاین',
         'نوبتدهیانلاین',
         'onlineappointment',
+        'onlinereservation',
         'bookappointment',
     ];
 
@@ -54,7 +55,7 @@ function clinic_website_add_appointment_menu_icon($title, $item, $args, $depth)
         $normalized_title = wp_strip_all_tags($item->title);
         $normalized_title = str_replace(['ي', 'ى', 'ك', "\u{200c}", ' '], ['ی', 'ی', 'ک', '', ''], $normalized_title);
         $normalized_title = function_exists('mb_strtolower') ? mb_strtolower($normalized_title, 'UTF-8') : strtolower($normalized_title);
-        $is_appointment = in_array($normalized_title, ['نوبتدهیآنلاین', 'نوبتدهیانلاین', 'onlineappointment', 'bookappointment'], true);
+        $is_appointment = in_array($normalized_title, ['نوبتدهیآنلاین', 'نوبتدهیانلاین', 'onlineappointment', 'onlinereservation', 'bookappointment'], true);
     } else {
         $is_appointment = false;
     }
