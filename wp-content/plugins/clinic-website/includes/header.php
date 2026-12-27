@@ -16,6 +16,48 @@ function clinic_website_register_menus()
     ]);
 }
 
+
+/**
+ * شناسایی آیتم نوبت‌دهی آنلاین در منوی اصلی و افزودن کلاس اختصاصی.
+ */
+function clinic_website_mark_appointment_menu_item($classes, $item, $args, $depth)
+{
+    if ($depth !== 0 || empty($item->title)) {
+        return $classes;
+    }
+
+    $title = wp_strip_all_tags($item->title);
+    $title = str_replace(['ي', 'ى', 'ك', "\u{200c}", ' '], ['ی', 'ی', 'ک', '', ''], $title);
+    $title = function_exists('mb_strtolower') ? mb_strtolower($title, 'UTF-8') : strtolower($title);
+
+    $appointment_titles = [
+        'نوبتدهیآنلاین',
+        'نوبتدهیآنلاین',
+        'onlineappointment',
+        'bookappointment',
+    ];
+
+    if (in_array($title, $appointment_titles, true)) {
+        $classes[] = 'cw-appointment-menu-item';
+    }
+
+    return $classes;
+}
+add_filter('nav_menu_css_class', 'clinic_website_mark_appointment_menu_item', 10, 4);
+
+/**
+ * افزودن آیکون تقویم به لینک نوبت‌دهی آنلاین.
+ */
+function clinic_website_add_appointment_menu_icon($title, $item, $args, $depth)
+{
+    if ($depth === 0 && in_array('cw-appointment-menu-item', (array) $item->classes, true)) {
+        $title = '<span class="cw-appointment-menu-icon" aria-hidden="true"></span>' . $title;
+    }
+
+    return $title;
+}
+add_filter('nav_menu_item_title', 'clinic_website_add_appointment_menu_icon', 10, 4);
+
 /**
  * بارگذاری استایل هدر
  */
