@@ -61,60 +61,74 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 
-/* Mouse-driven 3D movement for the homepage glass hero panel */
+/* Full-banner pointer parallax: background image and glass panel */
 (function () {
   function initHeroPointerMotion() {
     const hero = document.querySelector(".cw-homepage .cw-hero");
     const panel = hero && hero.querySelector(".cw-hero-content");
-    if (!hero || !panel || window.innerWidth <= 768) return;
+    const backgroundImage = hero && hero.querySelector(".cw-hero-background img");
+    if (!hero || !panel || !backgroundImage || window.innerWidth <= 768) return;
 
     const reduceMotion = window.matchMedia &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduceMotion) return;
 
     let frame = 0;
-    let pointerInside = false;
-    let latestX = 0;
-    let latestY = 0;
+    let active = false;
+    let pointerX = 0;
+    let pointerY = 0;
 
-    function resetPanel() {
-      pointerInside = false;
+    function resetMotion() {
+      active = false;
       if (frame) window.cancelAnimationFrame(frame);
       panel.style.removeProperty("transform");
       panel.style.removeProperty("will-change");
+      backgroundImage.style.removeProperty("transform");
+      backgroundImage.style.removeProperty("will-change");
     }
 
-    function updatePanel(event) {
-      if (event.pointerType === "touch" || window.innerWidth <= 768) return;
+    function handlePointerMove(event) {
+      if ((event.pointerType && event.pointerType === "touch") || window.innerWidth <= 768) return;
+
       const rect = hero.getBoundingClientRect();
       const inside = event.clientX >= rect.left && event.clientX <= rect.right &&
         event.clientY >= rect.top && event.clientY <= rect.bottom;
 
       if (!inside) {
-        if (pointerInside) resetPanel();
+        if (active) resetMotion();
         return;
       }
 
-      pointerInside = true;
-      latestX = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width) * 2 - 1));
-      latestY = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height) * 2 - 1));
+      active = true;
+      pointerX = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width) * 2 - 1));
+      pointerY = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height) * 2 - 1));
 
       if (frame) window.cancelAnimationFrame(frame);
       frame = window.requestAnimationFrame(function () {
-        const tiltX = (-latestY * 5).toFixed(2);
-        const tiltY = (latestX * 6).toFixed(2);
-        const shiftX = (latestX * 12).toFixed(1);
-        const shiftY = (latestY * 9).toFixed(1);
+        const panelTiltX = (-pointerY * 7).toFixed(2);
+        const panelTiltY = (pointerX * 8).toFixed(2);
+        const panelShiftX = (pointerX * 18).toFixed(1);
+        const panelShiftY = (pointerY * 13).toFixed(1);
+        const imageShiftX = (-pointerX * 15).toFixed(1);
+        const imageShiftY = (-pointerY * 11).toFixed(1);
+
         panel.style.willChange = "transform";
         panel.style.transform =
-          "perspective(1300px) rotateX(" + tiltX + "deg) rotateY(" + tiltY +
-          "deg) translate3d(" + shiftX + "px," + shiftY + "px,42px)";
+          "perspective(1300px) rotateX(" + panelTiltX + "deg) rotateY(" + panelTiltY +
+          "deg) translate3d(" + panelShiftX + "px," + panelShiftY + "px,48px)";
+
+        backgroundImage.style.willChange = "transform";
+        backgroundImage.style.transform =
+          "scale(1.085) translate3d(" + imageShiftX + "px," + imageShiftY + "px,0)";
       });
     }
 
-    hero.addEventListener("pointermove", updatePanel, { passive: true });
-    hero.addEventListener("pointerleave", resetPanel, { passive: true });
-    window.addEventListener("blur", resetPanel);
+    // Listen at window level so movement is detected over every layer of the banner.
+    window.addEventListener("pointermove", handlePointerMove, { passive: true });
+    window.addEventListener("blur", resetMotion);
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) resetMotion();
+    });
   }
 
   if (document.readyState === "loading") {
