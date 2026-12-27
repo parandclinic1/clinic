@@ -1885,3 +1885,25 @@ html[data-theme="dark"] body .cw-homepage .cw-services-footer a:hover{
         transform: none !important;
     }
 }
+
+/* Homepage hero fills the visible area below the fixed header */
+.cw-homepage .cw-hero {
+    min-height: calc(100vh - 86px);
+    min-height: calc(100svh - 86px);
+}
+
+.cw-homepage .cw-hero-background,
+.cw-homepage .cw-hero-background img {
+    height: 100%;
+}
+
+.cw-homepage .cw-hero-background img {
+    min-height: 0;
+}
+
+@media (max-width: 768px) {
+    .cw-homepage .cw-hero {
+        min-height: calc(100vh - 82px);
+        min-height: calc(100svh - 82px);
+    }
+}
