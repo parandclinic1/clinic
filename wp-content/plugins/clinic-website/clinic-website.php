@@ -3,7 +3,7 @@
  * Plugin Name: Clinic Website
  * Plugin URI: https://clinic20ramezan.ir
  * Description: سیستم اختصاصی طراحی، مدیریت صفحات و محتوای وب‌سایت درمانگاه ۲۰ رمضان.
- * Version: 1.4.9
+ * Version: 1.5.0
  * Author: Clinic Development Team
  * Text Domain: clinic-website
  */
@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
 /**
  * اطلاعات و مسیرهای اصلی افزونه
  */
-define('CLINIC_WEBSITE_VERSION', '1.4.9');
+define('CLINIC_WEBSITE_VERSION', '1.5.0');
 define('CLINIC_WEBSITE_FILE', __FILE__);
 define('CLINIC_WEBSITE_PATH', plugin_dir_path(__FILE__));
 define('CLINIC_WEBSITE_URL', plugin_dir_url(__FILE__));
@@ -153,6 +153,14 @@ add_action('admin_enqueue_scripts', 'clinic_website_enqueue_dashboard_styles');
  */
 function clinic_website_enqueue_frontend_styles()
 {
+    // اسکرول‌بار شیشه‌ای و باریک در تمام صفحات سایت
+    wp_enqueue_style(
+        'clinic-website-scrollbar',
+        CLINIC_WEBSITE_URL . 'frontend/css/scrollbar.css',
+        [],
+        CLINIC_WEBSITE_VERSION
+    );
+
     // استایل فوتر
     wp_enqueue_style(
         'clinic-website-footer',
