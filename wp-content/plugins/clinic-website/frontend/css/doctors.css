@@ -396,3 +396,21 @@
 @media (max-width: 380px) {
     .cw-doctors-grid { grid-template-columns: 1fr; }
 }
+
+
+/* Dark theme: doctor archive card typography */
+html[data-theme="dark"] .cw-doctor-card-body h2,
+html[data-theme="dark"] .cw-doctor-card-body h2 a {
+    color: #EAF1F4 !important;
+}
+html[data-theme="dark"] .cw-doctor-card-body h2 a:hover {
+    color: #D8BC82 !important;
+}
+html[data-theme="dark"] .cw-doctor-card-specialties span {
+    color: #C7D7E0;
+    background: #243B4A;
+    border-color: #344D5D;
+}
+html[data-theme="dark"] .cw-doctor-card-excerpt {
+    color: #A9BBC4;
+}
