@@ -631,3 +631,59 @@
     object-fit: contain;
     object-position: center;
 }
+
+/* Dark theme: single doctor profile content panels */
+html[data-theme="dark"] .cw-single-doctor {
+    --doctor-text: #EAF1F4;
+    --doctor-muted: #A9BBC4;
+    --doctor-border: #2B4352;
+    --doctor-background: #101F2B;
+    color: #EAF1F4;
+    background: #101F2B;
+}
+
+html[data-theme="dark"] .cw-single-doctor .cw-doctor-content {
+    background: #101F2B;
+}
+
+html[data-theme="dark"] .cw-single-doctor .cw-doctor-description,
+html[data-theme="dark"] .cw-single-doctor .cw-doctor-schedule,
+html[data-theme="dark"] .cw-single-doctor .cw-doctor-services {
+    background: #192D3B;
+    border-color: #2B4352;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, .16);
+}
+
+html[data-theme="dark"] .cw-single-doctor .cw-doctor-section-heading h2,
+html[data-theme="dark"] .cw-single-doctor .cw-doctor-description-text h2,
+html[data-theme="dark"] .cw-single-doctor .cw-doctor-description-text h3,
+html[data-theme="dark"] .cw-single-doctor .cw-doctor-description-text h4 {
+    color: #EAF1F4;
+}
+
+html[data-theme="dark"] .cw-single-doctor .cw-doctor-description-text {
+    color: #C5D1D8;
+}
+
+html[data-theme="dark"] .cw-single-doctor .cw-doctor-schedule-day,
+html[data-theme="dark"] .cw-single-doctor .cw-doctor-service-card {
+    background: #152A38;
+    border-color: #304958;
+}
+
+html[data-theme="dark"] .cw-single-doctor .cw-doctor-schedule-day h3,
+html[data-theme="dark"] .cw-single-doctor .cw-doctor-service-info h3 a {
+    color: #EAF1F4;
+}
+
+html[data-theme="dark"] .cw-single-doctor .cw-doctor-time {
+    color: #DCE7EC;
+    background: #203847;
+}
+
+html[data-theme="dark"] .cw-single-doctor .cw-doctor-empty {
+    color: #B9C9D1;
+    background: #152A38;
+    border-color: #405766;
+}
+
