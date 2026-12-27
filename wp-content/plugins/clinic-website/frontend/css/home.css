@@ -1744,3 +1744,144 @@ html[data-theme="dark"] body .cw-homepage .cw-services-footer a:hover{
     background: #000;
     border-radius: inherit;
 }
+
+
+/* =====================================
+   3D Hero Banner — layered depth treatment
+   Scoped only to the homepage hero
+===================================== */
+.cw-homepage .cw-hero {
+    position: relative;
+    isolation: isolate;
+    perspective: 1400px;
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.32),
+        inset 0 -18px 34px rgba(4,22,36,.22),
+        0 18px 42px -26px rgba(7,32,49,.55);
+}
+.cw-homepage .cw-hero-background {
+    transform: translateZ(-18px) scale(1.045);
+    transform-origin: center;
+}
+.cw-homepage .cw-hero-background img {
+    filter: saturate(1.06) contrast(1.035);
+}
+.cw-homepage .cw-hero::before {
+    background:
+        radial-gradient(ellipse at 18% 18%, rgba(216,188,130,.20), transparent 38%),
+        linear-gradient(90deg, rgba(7,25,43,.86), rgba(10,35,54,.63) 48%, rgba(10,29,52,.24));
+}
+.cw-homepage .cw-hero::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: 14px;
+    border: 1px solid rgba(255,255,255,.20);
+    border-radius: 20px;
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.12),
+        0 0 0 1px rgba(197,164,109,.10);
+    pointer-events: none;
+}
+.cw-homepage .cw-hero-content {
+    z-index: 1;
+    width: min(1200px, 90%);
+    padding: 48px 42px;
+    border: 1px solid rgba(255,255,255,.24);
+    border-inline-start: 4px solid rgba(216,188,130,.95);
+    border-radius: 22px;
+    background:
+        linear-gradient(135deg, rgba(20,54,75,.72), rgba(12,35,53,.42));
+    box-shadow:
+        0 24px 48px rgba(2,18,31,.28),
+        0 8px 18px rgba(2,18,31,.16),
+        inset 0 1px 0 rgba(255,255,255,.20),
+        inset 0 -1px 0 rgba(255,255,255,.06);
+    -webkit-backdrop-filter: blur(9px);
+    backdrop-filter: blur(9px);
+    transform: perspective(1200px) rotateY(-1.6deg) translateZ(24px);
+    transform-origin: center;
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+.cw-homepage .cw-hero-content:hover {
+    transform: perspective(1200px) rotateY(0deg) translateZ(34px) translateY(-2px);
+    box-shadow:
+        0 30px 56px rgba(2,18,31,.32),
+        0 10px 22px rgba(2,18,31,.18),
+        inset 0 1px 0 rgba(255,255,255,.24);
+}
+.cw-homepage .cw-hero-content h1 {
+    text-shadow: 0 3px 14px rgba(0,0,0,.32), 0 1px 1px rgba(0,0,0,.24);
+}
+.cw-homepage .cw-hero-content p {
+    text-shadow: 0 2px 8px rgba(0,0,0,.28);
+}
+.cw-homepage .cw-hero-button {
+    border: 1px solid rgba(255,235,190,.65);
+    border-radius: 12px;
+    background: linear-gradient(145deg, #e5ca91 0%, #c5a46d 58%, #b18e54 100%);
+    color: #123b53;
+    box-shadow:
+        0 5px 0 #987744,
+        0 11px 20px rgba(0,0,0,.24),
+        inset 0 1px 0 rgba(255,255,255,.48);
+    transform: translateY(-2px);
+}
+.cw-homepage .cw-hero-button:hover {
+    background: linear-gradient(145deg, #f0d9a8, #d6b77d);
+    color: #123b53;
+    box-shadow:
+        0 7px 0 #987744,
+        0 15px 24px rgba(0,0,0,.28),
+        inset 0 1px 0 rgba(255,255,255,.58);
+    transform: translateY(-4px);
+}
+.cw-homepage[dir="ltr"] .cw-hero::before {
+    background:
+        radial-gradient(ellipse at 82% 18%, rgba(216,188,130,.20), transparent 38%),
+        linear-gradient(270deg, rgba(7,25,43,.86), rgba(10,35,54,.63) 48%, rgba(10,29,52,.24));
+}
+.cw-homepage[dir="ltr"] .cw-hero-content {
+    border-inline-start: 1px solid rgba(255,255,255,.24);
+    border-inline-end: 4px solid rgba(216,188,130,.95);
+    transform: perspective(1200px) rotateY(1.6deg) translateZ(24px);
+}
+.cw-homepage[dir="ltr"] .cw-hero-content:hover {
+    transform: perspective(1200px) rotateY(0deg) translateZ(34px) translateY(-2px);
+}
+@media (max-width: 768px) {
+    .cw-homepage .cw-hero {
+        perspective: none;
+    }
+    .cw-homepage .cw-hero::after {
+        inset: 8px;
+        border-radius: 14px;
+    }
+    .cw-homepage .cw-hero-content,
+    .cw-homepage[dir="ltr"] .cw-hero-content {
+        width: 84%;
+        padding: 28px 22px;
+        border-radius: 16px;
+        transform: none;
+        -webkit-backdrop-filter: blur(7px);
+        backdrop-filter: blur(7px);
+    }
+    .cw-homepage .cw-hero-content:hover,
+    .cw-homepage[dir="ltr"] .cw-hero-content:hover {
+        transform: none;
+    }
+    .cw-homepage .cw-hero-button {
+        min-height: 46px;
+        padding: 10px 24px;
+        box-shadow: 0 4px 0 #987744, 0 8px 15px rgba(0,0,0,.22);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .cw-homepage .cw-hero-content,
+    .cw-homepage .cw-hero-button {
+        transition: none !important;
+    }
+    .cw-homepage .cw-hero-content:hover {
+        transform: none !important;
+    }
+}
