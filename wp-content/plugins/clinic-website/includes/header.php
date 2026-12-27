@@ -32,7 +32,7 @@ function clinic_website_mark_appointment_menu_item($classes, $item, $args, $dept
 
     $appointment_titles = [
         'نوبتدهیآنلاین',
-        'نوبتدهیآنلاین',
+        'نوبتدهیانلاین',
         'onlineappointment',
         'bookappointment',
     ];
@@ -50,7 +50,16 @@ add_filter('nav_menu_css_class', 'clinic_website_mark_appointment_menu_item', 10
  */
 function clinic_website_add_appointment_menu_icon($title, $item, $args, $depth)
 {
-    if ($depth === 0 && in_array('cw-appointment-menu-item', (array) $item->classes, true)) {
+    if ($depth === 0 && !empty($item->title)) {
+        $normalized_title = wp_strip_all_tags($item->title);
+        $normalized_title = str_replace(['ي', 'ى', 'ك', "\\u{200c}", ' '], ['ی', 'ی', 'ک', '', ''], $normalized_title);
+        $normalized_title = function_exists('mb_strtolower') ? mb_strtolower($normalized_title, 'UTF-8') : strtolower($normalized_title);
+        $is_appointment = in_array($normalized_title, ['نوبتدهیآنلاین', 'نوبتدهیانلاین', 'onlineappointment', 'bookappointment'], true);
+    } else {
+        $is_appointment = false;
+    }
+
+    if ($is_appointment) {
         $title = '<span class="cw-appointment-menu-icon" aria-hidden="true"></span>' . $title;
     }
 
