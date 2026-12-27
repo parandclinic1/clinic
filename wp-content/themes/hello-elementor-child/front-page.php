@@ -79,6 +79,65 @@ $services_query = new WP_Query([
 
     </section>
 
+    <script>
+    (function () {
+        var hero = document.querySelector('.cw-homepage .cw-hero');
+        if (!hero || window.innerWidth <= 768) return;
+
+        var panel = hero.querySelector('.cw-hero-content');
+        var image = hero.querySelector('.cw-hero-background img');
+        if (!panel || !image) return;
+
+        var frame = 0;
+        var lastX = 0;
+        var lastY = 0;
+        var active = false;
+        var isLtr = document.querySelector('.cw-homepage').getAttribute('dir') === 'ltr';
+
+        function resetHeroMotion() {
+            active = false;
+            if (frame) {
+                window.cancelAnimationFrame(frame);
+                frame = 0;
+            }
+            panel.style.transform = '';
+            image.style.transform = '';
+        }
+
+        document.addEventListener('mousemove', function (event) {
+            var rect = hero.getBoundingClientRect();
+            var inside = event.clientX >= rect.left && event.clientX <= rect.right &&
+                         event.clientY >= rect.top && event.clientY <= rect.bottom;
+
+            if (!inside) {
+                if (active) resetHeroMotion();
+                return;
+            }
+
+            active = true;
+            lastX = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width) * 2 - 1));
+            lastY = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height) * 2 - 1));
+
+            if (frame) window.cancelAnimationFrame(frame);
+            frame = window.requestAnimationFrame(function () {
+                var baseYaw = isLtr ? 4 : -4;
+                panel.style.transform =
+                    'perspective(1300px) rotateX(' + (-lastY * 7).toFixed(2) +
+                    'deg) rotateY(' + (baseYaw + lastX * 8).toFixed(2) +
+                    'deg) translate3d(' + (lastX * 22).toFixed(1) +
+                    'px,' + (lastY * 16).toFixed(1) + 'px,48px)';
+
+                image.style.transform =
+                    'scale(1.10) translate3d(' + (-lastX * 28).toFixed(1) +
+                    'px,' + (-lastY * 20).toFixed(1) + 'px,0)';
+                frame = 0;
+            });
+        }, { passive: true });
+
+        window.addEventListener('blur', resetHeroMotion);
+    })();
+    </script>
+
     <!-- معرفی درمانگاه -->
     <?php if ($about_title || $about_description || $about_image_url || $about_video_url) : ?>
 
