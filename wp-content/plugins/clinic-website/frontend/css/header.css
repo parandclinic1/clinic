@@ -1113,3 +1113,110 @@ html[data-theme="dark"] body .cw-site-header .cw-mobile-menu-toggle:active {
 html[data-theme="dark"] body .cw-site-header .cw-mobile-menu-toggle .cw-mobile-menu-toggle-lines span {
     background: currentColor !important;
 }
+
+
+/* Online appointment — glass CTA with a gold outline */
+.cw-primary-menu > li.cw-appointment-menu-item > a,
+.cw-primary-menu > li.cw-appointment-menu-item.current-menu-item > a,
+.cw-primary-menu > li.cw-appointment-menu-item.current_page_item > a,
+.cw-primary-menu > li.cw-appointment-menu-item.current-menu-ancestor > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 9px 16px;
+    color: #164a68;
+    border: 1px solid rgba(197,164,109,.9);
+    border-radius: 13px;
+    background: linear-gradient(135deg, rgba(255,255,255,.52), rgba(255,255,255,.18));
+    box-shadow: 0 4px 16px rgba(22,74,104,.07), inset 0 1px 0 rgba(255,255,255,.65);
+    -webkit-backdrop-filter: blur(12px) saturate(150%);
+    backdrop-filter: blur(12px) saturate(150%);
+    font-weight: 750;
+    transform: none;
+    transition: color .24s ease, border-color .24s ease, background .24s ease, box-shadow .24s ease, transform .24s ease;
+}
+
+.cw-appointment-menu-icon {
+    position: relative;
+    display: inline-block;
+    flex: 0 0 14px;
+    width: 14px;
+    height: 13px;
+    box-sizing: border-box;
+    border: 1.5px solid currentColor;
+    border-radius: 3px;
+    opacity: .9;
+}
+.cw-appointment-menu-icon::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    inset-inline: 0;
+    border-top: 1px solid currentColor;
+}
+.cw-appointment-menu-icon::after {
+    content: "";
+    position: absolute;
+    top: -3px;
+    inset-inline-start: 3px;
+    width: 5px;
+    height: 4px;
+    border-left: 1.5px solid currentColor;
+    border-right: 1.5px solid currentColor;
+}
+
+.cw-primary-menu > li.cw-appointment-menu-item > a::before,
+.cw-primary-menu > li.cw-appointment-menu-item > a::after {
+    display: none;
+}
+
+.cw-primary-menu > li.cw-appointment-menu-item > a:hover,
+.cw-primary-menu > li.cw-appointment-menu-item > a:focus-visible {
+    color: #164a68;
+    border-color: #c5a46d;
+    background: linear-gradient(135deg, rgba(255,255,255,.78), rgba(216,188,130,.20));
+    box-shadow: 0 7px 22px rgba(22,74,104,.13), 0 0 0 3px rgba(197,164,109,.12), inset 0 1px 0 rgba(255,255,255,.8);
+    transform: translateY(-2px);
+    outline: none;
+}
+
+html[data-theme="dark"] .cw-primary-menu > li.cw-appointment-menu-item > a,
+html[data-theme="dark"] .cw-primary-menu > li.cw-appointment-menu-item.current-menu-item > a,
+html[data-theme="dark"] .cw-primary-menu > li.cw-appointment-menu-item.current_page_item > a,
+html[data-theme="dark"] .cw-primary-menu > li.cw-appointment-menu-item.current-menu-ancestor > a {
+    color: #f0d9a5;
+    border-color: rgba(216,188,130,.88);
+    background: linear-gradient(135deg, rgba(120,184,198,.10), rgba(29,52,67,.42));
+    box-shadow: 0 4px 17px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.07);
+}
+
+html[data-theme="dark"] .cw-primary-menu > li.cw-appointment-menu-item > a:hover,
+html[data-theme="dark"] .cw-primary-menu > li.cw-appointment-menu-item > a:focus-visible {
+    color: #fff1cd;
+    border-color: #e4c98e;
+    background: linear-gradient(135deg, rgba(216,188,130,.20), rgba(29,52,67,.72));
+    box-shadow: 0 7px 22px rgba(0,0,0,.28), 0 0 0 3px rgba(216,188,130,.12);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    .cw-primary-menu > li.cw-appointment-menu-item > a {
+        display: flex;
+        width: 100%;
+        min-height: 44px;
+        box-sizing: border-box;
+        justify-content: flex-start;
+        padding-inline: 14px;
+    }
+    .cw-primary-menu > li.cw-appointment-menu-item > a:hover {
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cw-primary-menu > li.cw-appointment-menu-item > a {
+        transition: none;
+    }
+}
